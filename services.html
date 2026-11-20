@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez tous les services M.N.A BATI : maçonnerie générale, construction de villas, piscines sur-mesure, extensions et aménagements extérieurs à Salaise-sur-Sanne et ses environs (Vienne, Annonay, Chanas, Valence).">
+  <title>Nos Services · M.N.A BATI — Maçonnerie, Villas, Piscines à Salaise-sur-Sanne</title>
+
+  <!-- ============================================================
+       🔒 ANTI-FLASH : Appliquer le thème AVANT tout le reste
+       ============================================================ -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mna-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Placeholder favicon (remplacé par config.js) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>M</text></svg>">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- ✅ Supabase SDK + config.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <style>
+    /* ============================================================
+       🎨 VARIABLES DE THÈME — ALIGNÉES SUR footer.html (--mna-*)
+       Ces variables sont utilisées PARTOUT dans la page.
+       Le footer les définit globalement, mais on les duplique ici
+       pour que la page reste stylée même si le footer n'est pas
+       encore chargé (évite le FOUC).
+       ============================================================ */
+    :root,
+    [data-theme="dark"] {
+      /* ----- Fonds & sections ----- */
+      --mna-footer-bg: #082c47;
+      --mna-footer-bg-alt: #0d3b5c;
+      --mna-section-alt: linear-gradient(180deg, #051c2e 0%, #02111d 100%);
+      --mna-section-dark: linear-gradient(180deg, #02111d 0%, #051c2e 100%);
+      --mna-section-black: #02111d;
+
+      /* ----- Cartes & inputs ----- */
+      --mna-card-bg: rgba(13, 59, 92, 0.55);
+      --mna-card-bg-hover: rgba(13, 59, 92, 0.75);
+      --mna-input-bg: rgba(2, 17, 29, 0.5);
+      --mna-input-bg-focus: rgba(2, 17, 29, 0.7);
+
+      /* ----- Couleurs de marque ----- */
+      --mna-teal: #0096ab;
+      --mna-teal-hover: #00b4cc;
+      --mna-coral: #eb4046;
+      --mna-coral-hover: #ff5a60;
+      --mna-gold: #f4b942;
+      --mna-gold-light: #ffd76e;
+
+      /* ----- Textes ----- */
+      --mna-white: #ffffff;
+      --mna-text-light: #94a3b8;
+      --mna-text-lighter: #cbd5e1;
+
+      /* ----- Bordures ----- */
+      --mna-border: rgba(255, 255, 255, 0.08);
+      --mna-border-teal: rgba(0, 150, 171, 0.25);
+      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+
+      /* ----- Ombres ----- */
+      --mna-shadow-card: 0 25px 60px rgba(0, 0, 0, 0.4);
+      --mna-shadow-hover: 0 30px 70px rgba(0, 0, 0, 0.5);
+
+      /* ----- Typo & transitions ----- */
+      --mna-font: 'Poppins', system-ui, sans-serif;
+      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    [data-theme="light"] {
+      /* ----- Fonds & sections ----- */
+      --mna-footer-bg: #f8fafc;
+      --mna-footer-bg-alt: #eef2f7;
+      --mna-section-alt: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      --mna-section-dark: linear-gradient(180deg, #eef2f7 0%, #f8fafc 100%);
+      --mna-section-black: #f8fafc;
+
+      /* ----- Cartes & inputs ----- */
+      --mna-card-bg: #ffffff;
+      --mna-card-bg-hover: #f1f5f9;
+      --mna-input-bg: #ffffff;
+      --mna-input-bg-focus: #f8fafc;
+
+      /* ----- Couleurs de marque ----- */
+      --mna-teal: #0096ab;
+      --mna-teal-hover: #007a8f;
+      --mna-coral: #eb4046;
+      --mna-coral-hover: #d13540;
+      --mna-gold: #d99f1f;
+      --mna-gold-light: #f4b942;
+
+      /* ----- Textes ----- */
+      --mna-white: #082c47;
+      --mna-text-light: #64748b;
+      --mna-text-lighter: #334155;
+
+      /* ----- Bordures ----- */
+      --mna-border: rgba(0, 150, 171, 0.15);
+      --mna-border-teal: rgba(0, 150, 171, 0.25);
+      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+
+      /* ----- Ombres ----- */
+      --mna-shadow-card: 0 15px 40px rgba(8, 44, 71, 0.08);
+      --mna-shadow-hover: 0 25px 55px rgba(8, 44, 71, 0.12);
+
+      /* ----- Typo & transitions ----- */
+      --mna-font: 'Poppins', system-ui, sans-serif;
+      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--mna-font);
+      background: var(--mna-section-black);
+      color: var(--mna-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      z-index: 1;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    button { font-family: var(--mna-font); cursor: pointer; border: none; background: none; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--mna-section-black); }
+    ::-webkit-scrollbar-thumb { background: var(--mna-teal); border-radius: 4px; }
+
+    .mna-alert {
+      display: none;
+      background: #fde68a; color: #78350f;
+      padding: 0.7rem 1rem; font-size: 0.82rem;
+      text-align: center; border-bottom: 2px solid #f59e0b;
+    }
+    .mna-alert.show { display: block; }
+    .mna-alert code {
+      background: rgba(146,64,14,0.1);
+      padding: 0.1rem 0.3rem; border-radius: 3px;
+    }
+
+    #header-placeholder {
+      position: relative; z-index: 99999; isolation: isolate;
+    }
+    #header-placeholder.loaded { min-height: 0; }
+
+    .loading-screen {
+      min-height: 40vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.5rem; color: var(--mna-text-light);
+    }
+    .loading-screen .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid var(--mna-border-teal);
+      border-top-color: var(--mna-teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero-services {
+      position: relative;
+      padding: 5rem 1.5rem 4rem;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.12) 0%, transparent 50%),
+        var(--mna-section-alt);
+      overflow: hidden;
+      text-align: center;
+      transition: background 0.4s ease;
+    }
+    [data-theme="light"] .hero-services {
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.07) 0%, transparent 50%),
+        var(--mna-section-alt);
+    }
+    .hero-services::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,150,171,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,150,171,0.04) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-services-inner {
+      position: relative; z-index: 2;
+      max-width: 900px; margin: 0 auto;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1.5rem;
+    }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,150,171,0.1);
+      border: 1px solid var(--mna-border-teal-strong);
+      border-radius: 9999px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--mna-text-lighter);
+      opacity: 0; animation: fadeInDown 0.6s 0.1s ease forwards;
+    }
+    .breadcrumb a { color: var(--mna-text-light); transition: var(--mna-transition); }
+    .breadcrumb a:hover { color: var(--mna-teal-hover); }
+    .breadcrumb .sep { color: var(--mna-text-light); opacity: 0.4; font-size: 0.6rem; }
+    .breadcrumb .current { color: var(--mna-teal-hover); font-weight: 700; }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-services h1 {
+      font-family: var(--mna-font-display);
+      font-size: clamp(2rem, 5.2vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 850px;
+      color: var(--mna-white);
+      opacity: 0; animation: fadeInUp 0.9s 0.25s ease forwards;
+    }
+    .hero-services h1 .accent {
+      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #4dd0e1 50%, var(--mna-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-typing {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.6rem;
+      font-size: clamp(1rem, 2.4vw, 1.4rem);
+      font-weight: 600;
+      color: var(--mna-text-lighter);
+      opacity: 0;
+      animation: fadeInUp 0.9s 0.4s ease forwards;
+      flex-wrap: wrap;
+    }
+    .hero-typing .label { color: var(--mna-text-light); font-weight: 500; }
+    .hero-typing .city-wrap {
+      position: relative;
+      display: inline-block;
+      min-width: 200px;
+      text-align: left;
+      color: var(--mna-teal-hover);
+      font-weight: 700;
+      font-family: var(--mna-font-display);
+    }
+    .hero-typing .city-text {
+      border-right: 3px solid var(--mna-teal-hover);
+      padding-right: 4px;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .hero-services p.lead {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--mna-text-light);
+      max-width: 680px;
+      line-height: 1.75;
+      opacity: 0; animation: fadeInUp 0.9s 0.55s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-trust {
+      display: flex; flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+      opacity: 0; animation: fadeInUp 0.9s 0.7s ease forwards;
+    }
+    .hero-trust-item {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border);
+      border-radius: 9999px;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--mna-text-lighter);
+      backdrop-filter: blur(10px);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .hero-trust-item i { color: #25d366; font-size: 0.85rem; }
+
+    /* ============================================================
+       ZONE D'INTERVENTION
+       ============================================================ */
+    .zone-section {
+      position: relative;
+      background: var(--mna-section-dark);
+      padding: 1.8rem 1.5rem;
+      border-top: 1px solid var(--mna-border-teal);
+      border-bottom: 1px solid var(--mna-border-teal);
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+    .zone-section::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mna-teal), transparent);
+      animation: scanLine 4s linear infinite;
+    }
+    @keyframes scanLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .zone-inner {
+      position: relative;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; gap: 1.5rem;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .zone-label {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--mna-teal-hover); font-weight: 700;
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px;
+      position: relative;
+    }
+    .zone-label .pulse-dot {
+      position: relative;
+      width: 10px; height: 10px;
+      background: var(--mna-teal-hover);
+      border-radius: 50%;
+    }
+    .zone-label .pulse-dot::after {
+      content: '';
+      position: absolute; inset: -4px;
+      border: 2px solid var(--mna-teal-hover);
+      border-radius: 50%;
+      animation: radar 1.8s ease-out infinite;
+    }
+    @keyframes radar {
+      0% { transform: scale(0.6); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .zone-cities { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+    .zone-city {
+      position: relative;
+      padding: 0.5rem 1.1rem;
+      background: rgba(0,150,171,0.08);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 9999px;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--mna-text-lighter);
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .zone-city:hover {
+      background: var(--mna-teal);
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,150,171,0.45);
+      border-color: var(--mna-teal-hover);
+    }
+    .zone-city.active {
+      background: linear-gradient(135deg, var(--mna-teal), var(--mna-teal-hover));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(0,150,171,0.5);
+    }
+    .zone-city.active::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: -3px; right: -3px; bottom: -3px;
+      border: 1px solid var(--mna-teal-hover);
+      border-radius: 9999px;
+      animation: radar 2s ease-out infinite;
+    }
+
+    /* ============================================================
+       STATS
+       ============================================================ */
+    .stats-section {
+      background: var(--mna-section-dark);
+      padding: 3rem 1.5rem;
+      position: relative;
+      transition: background 0.4s ease;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 18px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--mna-teal), transparent);
+      transition: left 0.6s ease;
+    }
+    .stat-card:hover::before { left: 100%; }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--mna-border-teal-strong);
+      box-shadow: var(--mna-shadow-card);
+    }
+    .stat-icon {
+      width: 50px; height: 50px;
+      margin: 0 auto 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(0,150,171,0.2), rgba(0,150,171,0.05));
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 14px;
+      color: var(--mna-teal-hover);
+      font-size: 1.3rem;
+    }
+    .stat-number {
+      font-family: var(--mna-font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--mna-white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-number .suffix {
+      color: var(--mna-teal-hover);
+      font-size: 0.8em;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--mna-text-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* ============================================================
+       SECTION SERVICES
+       ============================================================ */
+    .services-section {
+      background: var(--mna-section-black);
+      padding: 5rem 1.5rem 6rem;
+      position: relative;
+      transition: background 0.4s ease;
+    }
+    .services-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(0,150,171,0.1);
+      border: 1px solid var(--mna-border-teal-strong);
+      color: var(--mna-teal-hover);
+      padding: 0.3rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 1.8px; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--mna-font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+      line-height: 1.15;
+      color: var(--mna-white);
+    }
+    .section-title .accent { color: var(--mna-teal-hover); }
+    .section-subtitle {
+      color: var(--mna-text-light);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      position: relative;
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: var(--mna-transition);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .service-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--mna-teal), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+      z-index: 4;
+    }
+    .service-card:hover::before { transform: translateX(100%); }
+    .service-card:hover {
+      border-color: var(--mna-border-teal-strong);
+      transform: translateY(-8px);
+      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(0,150,171,0.15);
+    }
+
+    .service-image {
+      position: relative;
+      aspect-ratio: 16/10;
+      background: var(--mna-section-black);
+      overflow: hidden;
+    }
+    .service-image .service-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s ease;
+    }
+    .service-card:hover .service-image .service-bg {
+      transform: scale(1.08);
+    }
+    .service-image::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg,
+        rgba(2,17,29,0.05) 0%,
+        rgba(2,17,29,0.4) 60%,
+        rgba(2,17,29,0.9) 100%);
+      z-index: 1;
+    }
+
+    .service-image .blueprint {
+      position: absolute; inset: 0;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,180,204,0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,180,204,0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .service-image .blueprint::before,
+    .service-image .blueprint::after {
+      content: '';
+      position: absolute;
+      background: var(--mna-teal-hover);
+      opacity: 0.9;
+    }
+    .service-image .blueprint::before {
+      top: 15%; left: 10%;
+      width: 40px; height: 1px;
+    }
+    .service-image .blueprint::after {
+      top: 15%; left: 10%;
+      width: 1px; height: 40px;
+    }
+    .service-card:hover .service-image .blueprint { opacity: 1; }
+
+    .service-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      z-index: 3;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(0,150,171,0.95);
+      color: #ffffff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .service-body {
+      padding: 1.6rem 1.6rem 1.8rem;
+      display: flex; flex-direction: column;
+      flex-grow: 1; gap: 0.9rem;
+    }
+    .service-body h3 {
+      font-family: var(--mna-font-display);
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--mna-white); line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .service-body p {
+      font-size: 0.87rem;
+      color: var(--mna-text-light);
+      line-height: 1.65;
+      flex-grow: 1;
+    }
+
+    .service-features {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--mna-border-teal);
+    }
+    .service-feature {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--mna-text-lighter);
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      background: rgba(0,150,171,0.08);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 9999px;
+    }
+    .service-feature i { color: var(--mna-teal-hover); font-size: 0.65rem; }
+
+    .service-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 0.6rem;
+      color: var(--mna-teal-hover);
+      font-weight: 700; font-size: 0.88rem;
+      transition: gap 0.25s ease;
+      width: fit-content;
+    }
+    .service-link i { transition: transform 0.25s ease; }
+    .service-card:hover .service-link { gap: 0.8rem; }
+    .service-card:hover .service-link i { transform: translateX(3px); }
+
+    /* ============================================================
+       CTA FINAL
+       ============================================================ */
+    .cta-section {
+      background: var(--mna-section-dark);
+      padding: 5rem 1.5rem;
+      transition: background 0.4s ease;
+    }
+    .cta-box {
+      position: relative;
+      max-width: 1200px; margin: 0 auto;
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal-strong);
+      border-radius: 28px;
+      padding: 4rem 2.5rem;
+      text-align: center;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(0,150,171,0.12) 0%, transparent 40%);
+      animation: rotateGlow 25s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .cta-box > * { position: relative; z-index: 2; }
+
+    .cta-icon {
+      width: 70px; height: 70px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 1.8rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 15px 35px rgba(0,150,171,0.4);
+      animation: pulseIcon 3s ease-in-out infinite;
+    }
+    @keyframes pulseIcon {
+      0%, 100% { box-shadow: 0 15px 35px rgba(0,150,171,0.4); transform: scale(1); }
+      50% { box-shadow: 0 15px 50px rgba(0,150,171,0.6); transform: scale(1.03); }
+    }
+
+    .cta-box h2 {
+      font-family: var(--mna-font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700; line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin-left: auto; margin-right: auto;
+      color: var(--mna-white);
+    }
+    .cta-box h2 .accent {
+      background: linear-gradient(135deg, var(--mna-teal-hover), #4dd0e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-box p {
+      color: var(--mna-text-light);
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    .cta-buttons {
+      display: flex; flex-wrap: wrap;
+      gap: 1rem; justify-content: center;
+    }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      color: #ffffff;
+      font-weight: 700; font-size: 0.98rem;
+      padding: 1.1rem 2.4rem;
+      border-radius: 9999px;
+      transition: var(--mna-transition);
+      box-shadow: 0 12px 28px rgba(0,150,171,0.4);
+      white-space: nowrap;
+      position: relative; overflow: hidden;
+    }
+    .btn-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transition: left 0.6s ease;
+    }
+    .btn-cta:hover::before { left: 100%; }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0,150,171,0.55);
+      background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
+    }
+    .btn-cta i { transition: transform 0.25s ease; }
+    .btn-cta:hover i { transform: translateX(5px); }
+
+    .btn-cta-secondary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--mna-card-bg);
+      border: 1.5px solid var(--mna-border-teal-strong);
+      color: var(--mna-white);
+      font-weight: 600; font-size: 0.95rem;
+      padding: 1.1rem 2rem;
+      border-radius: 9999px;
+      transition: var(--mna-transition);
+      white-space: nowrap;
+    }
+    .btn-cta-secondary:hover {
+      background: var(--mna-card-bg-hover);
+      border-color: var(--mna-teal);
+      transform: translateY(-3px);
+    }
+    .btn-cta-secondary i { color: var(--mna-teal-hover); }
+
+    /* ============================================================
+       EMPTY STATE
+       ============================================================ */
+    .empty-services {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--mna-card-bg);
+      border: 1px dashed var(--mna-border-teal-strong);
+      border-radius: 22px;
+    }
+    .empty-services i {
+      font-size: 3rem;
+      color: var(--mna-teal-hover);
+      opacity: 0.5;
+      margin-bottom: 1rem;
+    }
+    .empty-services h3 {
+      font-family: var(--mna-font-display);
+      font-size: 1.3rem;
+      color: var(--mna-white);
+      margin-bottom: 0.5rem;
+    }
+    .empty-services p {
+      color: var(--mna-text-light);
+      font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.3rem; }
+      .zone-inner { flex-direction: column; gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .hero-services { padding: 2.5rem 1rem 3rem; }
+      .hero-services h1 { font-size: 1.9rem; }
+      .services-section, .cta-section { padding: 3rem 1rem 4rem; }
+      .stats-section { padding: 2rem 1rem; }
+      .section-header { margin-bottom: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-body { padding: 1.4rem 1.4rem 1.5rem; }
+      .cta-box { padding: 2.8rem 1.4rem; }
+      .cta-buttons { flex-direction: column; width: 100%; }
+      .btn-cta, .btn-cta-secondary { width: 100%; justify-content: center; }
+      .hero-trust { flex-direction: column; align-items: center; }
+      .hero-typing { flex-direction: column; gap: 0.3rem; }
+      .hero-typing .city-wrap { text-align: center; min-width: auto; }
+      .zone-city { font-size: 0.75rem; padding: 0.4rem 0.85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mna-alert" id="mnaAlert">
+    ⚠️ <strong>Header/Footer non chargés.</strong> Ouvrez avec un serveur local :
+    <code>Live Server</code>, <code>python -m http.server</code> ou <code>npx serve</code>.
+  </div>
+
+  <!-- HEADER DYNAMIQUE -->
+  <div id="header-placeholder"></div>
+
+  <!-- HERO -->
+  <section class="hero-services">
+    <div class="hero-services-inner">
+
+      <nav class="breadcrumb">
+        <a href="index.html"><i class="fas fa-home" style="font-size:0.7rem; margin-right:0.2rem;"></i> Accueil</a>
+        <span class="sep">›</span>
+        <span class="current">Nos Services</span>
+      </nav>
+
+      <h1>
+        Des Solutions <span class="accent">Complètes</span><br>
+        Pour Tous Vos Projets
+      </h1>
+
+      <div class="hero-typing">
+        <span class="label">Nous construisons à</span>
+        <span class="city-wrap">
+          <span class="city-text" id="cityTyping">Salaise-sur-Sanne</span>
+        </span>
+      </div>
+
+      <p class="lead">
+        Maçonnerie générale, construction de villas, piscines sur-mesure,
+        extensions et aménagements extérieurs : un seul interlocuteur pour
+        donner vie à vos projets.
+      </p>
+
+      <div class="hero-trust">
+        <span class="hero-trust-item"><i class="fas fa-check-circle"></i> Garantie décennale</span>
+        <span class="hero-trust-item"><i class="fas fa-check-circle"></i> Devis gratuit sous 48h</span>
+        <span class="hero-trust-item"><i class="fas fa-check-circle"></i> Artisans qualifiés</span>
+        <span class="hero-trust-item"><i class="fas fa-map-marker-alt" style="color:var(--mna-teal-hover);"></i> Salaise-sur-Sanne & environs</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ZONE D'INTERVENTION -->
+  <section class="zone-section">
+    <div class="zone-inner">
+      <div class="zone-label">
+        <span class="pulse-dot"></span>
+        <span>Notre zone d'intervention</span>
+      </div>
+      <div class="zone-cities" id="zoneCities">
+        <span class="zone-city active" data-city="Salaise-sur-Sanne">📍 Salaise-sur-Sanne</span>
+        <span class="zone-city" data-city="Vienne">Vienne</span>
+        <span class="zone-city" data-city="Annonay">Annonay</span>
+        <span class="zone-city" data-city="Chanas">Chanas</span>
+        <span class="zone-city" data-city="Valence">Valence</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-inner">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-hard-hat"></i></div>
+        <div class="stat-number" data-target="150">0<span class="suffix">+</span></div>
+        <div class="stat-label">Chantiers réalisés</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-star"></i></div>
+        <div class="stat-number" data-target="49" data-decimal="true">0<span class="suffix">/5</span></div>
+        <div class="stat-label">Note moyenne clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="stat-number" data-target="15">0<span class="suffix"> ans</span></div>
+        <div class="stat-label">D'expérience métier</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="stat-number" data-target="100">0<span class="suffix">%</span></div>
+        <div class="stat-label">Garantie décennale</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="services-container">
+
+      <div class="section-header">
+        <div class="section-badge"><i class="fas fa-th-large"></i> Notre expertise</div>
+        <h2 class="section-title">Découvrez nos <span class="accent">prestations</span></h2>
+        <p class="section-subtitle">
+          De la première esquisse à la remise des clés, nous vous accompagnons
+          à chaque étape — partout autour de Salaise-sur-Sanne.
+        </p>
+      </div>
+
+      <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p>Chargement des services…</p>
+      </div>
+
+      <div class="services-grid" id="servicesGrid" style="display:none;"></div>
+
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-box">
+
+      <div class="cta-icon"><i class="fas fa-drafting-compass"></i></div>
+
+      <h2>
+        Un projet en tête ?<br>
+        <span class="accent">Parlons-en dès aujourd'hui.</span>
+      </h2>
+
+      <p>
+        Devis gratuit sous 48h, visite technique offerte dans un rayon de 40 km
+        autour de Salaise-sur-Sanne, et accompagnement personnalisé de A à Z.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="devis.html" class="btn-cta">
+          Obtenir mon devis gratuit <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="contact.html" class="btn-cta-secondary">
+          <i class="fas fa-phone"></i> Nous contacter
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER DYNAMIQUE -->
+  <div id="footer-placeholder"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. CHARGEMENT HEADER / FOOTER
+         ============================================================ */
+      const isFileProtocol = window.location.protocol === 'file:';
+
+      function loadComponent(id, path) {
+        const placeholder = document.getElementById(id);
+        if (!placeholder) return;
+
+        if (isFileProtocol) {
+          document.getElementById('mnaAlert').classList.add('show');
+          return;
+        }
+
+        fetch(path)
+          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+          .then(html => {
+            placeholder.innerHTML = html;
+            placeholder.classList.add('loaded');
+            placeholder.querySelectorAll('script').forEach(oldScript => {
+              const s = document.createElement('script');
+              Array.from(oldScript.attributes).forEach(a => s.setAttribute(a.name, a.value));
+              s.appendChild(document.createTextNode(oldScript.innerHTML));
+              oldScript.parentNode.replaceChild(s, oldScript);
+            });
+
+            // ✅ Sync le thème après chargement du footer
+            const savedTheme = localStorage.getItem('mna-theme') || 'dark';
+            if (document.documentElement.getAttribute('data-theme') !== savedTheme) {
+              document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+          })
+          .catch(err => {
+            console.error('Erreur ' + path, err);
+            document.getElementById('mnaAlert').classList.add('show');
+          });
+      }
+
+      loadComponent('header-placeholder', 'header.html');
+      loadComponent('footer-placeholder', 'footer.html');
+
+      /* ============================================================
+         2. ICÔNES PAR SLUG (fallback)
+         ============================================================ */
+      const ICONS = {
+        maconnerie: 'fas fa-hard-hat',
+        villa: 'fas fa-home',
+        piscine: 'fas fa-swimmer',
+        extension: 'fas fa-expand-arrows-alt',
+        amenagement: 'fas fa-tree'
+      };
+
+      /* ============================================================
+         3. MACHINE À ÉCRIRE — VILLES
+         ============================================================ */
+      const CITIES = ['Salaise-sur-Sanne', 'Vienne', 'Annonay', 'Chanas', 'Valence'];
+      const typeEl = document.getElementById('cityTyping');
+      let cityIndex = 0, charIndex = 0, deleting = false;
+
+      function typeCity() {
+        const current = CITIES[cityIndex];
+
+        if (!deleting) {
+          charIndex++;
+          typeEl.textContent = current.slice(0, charIndex);
+          if (charIndex === current.length) {
+            deleting = true;
+            setTimeout(typeCity, 1800);
+            return;
+          }
+          setTimeout(typeCity, 80);
+        } else {
+          charIndex--;
+          typeEl.textContent = current.slice(0, charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            cityIndex = (cityIndex + 1) % CITIES.length;
+            setTimeout(typeCity, 300);
+            return;
+          }
+          setTimeout(typeCity, 40);
+        }
+      }
+      setTimeout(typeCity, 1200);
+
+      /* ============================================================
+         4. VILLES CLIQUABLES
+         ============================================================ */
+      const zoneCities = document.querySelectorAll('.zone-city');
+      zoneCities.forEach(city => {
+        city.addEventListener('click', () => {
+          zoneCities.forEach(c => c.classList.remove('active'));
+          city.classList.add('active');
+        });
+      });
+
+      /* ============================================================
+         5. COMPTEURS ANIMÉS
+         ============================================================ */
+      function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+          const target = parseFloat(counter.dataset.target);
+          const isDecimal = counter.dataset.decimal === 'true';
+          const suffixHTML = counter.querySelector('.suffix')?.outerHTML || '';
+          const duration = 1800;
+          const startTime = performance.now();
+
+          function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            let value = target * eased;
+
+            if (isDecimal) {
+              value = (value / 10).toFixed(1);
+            } else {
+              value = Math.floor(value);
+            }
+
+            counter.innerHTML = value + suffixHTML;
+
+            if (progress < 1) requestAnimationFrame(update);
+          }
+          requestAnimationFrame(update);
+        });
+      }
+
+      const statsSection = document.querySelector('.stats-section');
+      if (statsSection) {
+        const statsObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounters();
+              statsObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        statsObs.observe(statsSection);
+      }
+
+      /* ============================================================
+         6. ✅ CHARGEMENT DES SERVICES DEPUIS SUPABASE
+         ============================================================ */
+      const loadingScreen = document.getElementById('loadingScreen');
+      const servicesGrid = document.getElementById('servicesGrid');
+
+      function showError(message) {
+        loadingScreen.innerHTML = `
+          <div style="text-align:center;">
+            <i class="fas fa-exclamation-triangle" style="font-size:2.5rem; color:var(--mna-coral);"></i>
+            <p style="margin-top:1rem;">${message}</p>
+          </div>
+        `;
+      }
+
+      function waitForMNA(callback, attempts = 0) {
+        if (window.MNA && typeof window.MNA.getClient === 'function') {
+          callback(window.MNA.getClient());
+          return;
+        }
+        if (attempts > 50) {
+          console.warn('⚠️ window.MNA non disponible');
+          showError('Impossible de se connecter à la base de données');
+          return;
+        }
+        setTimeout(() => waitForMNA(callback, attempts + 1), 100);
+      }
+
+      async function loadServicesFromSupabase() {
+        waitForMNA(async (supabase) => {
+          if (!supabase) {
+            showError('Supabase non configuré');
+            return;
+          }
+
+          try {
+            const { data, error } = await supabase
+              .from('services')
+              .select('id, slug, title, short_description, description, image, badge, status, sort_order, created_at')
+              .eq('status', 'published')
+              .order('sort_order', { ascending: true })
+              .order('created_at', { ascending: true });
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+              loadingScreen.style.display = 'none';
+              servicesGrid.style.display = 'grid';
+              servicesGrid.innerHTML = `
+                <div class="empty-services">
+                  <i class="fas fa-inbox"></i>
+                  <h3>Aucun service disponible</h3>
+                  <p>Les services apparaîtront ici dès qu'ils seront publiés.</p>
+                </div>
+              `;
+              return;
+            }
+
+            renderServices(data);
+          } catch (err) {
+            console.error('Erreur chargement services :', err);
+            showError('Impossible de charger les services');
+          }
+        });
+      }
+
+      /* ============================================================
+         7. RENDU DES SERVICES
+         ============================================================ */
+      function renderServices(services) {
+        servicesGrid.innerHTML = services.map(service => {
+          const image = service.image || 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800';
+          const badge = service.badge || 'Service';
+          const shortDesc = service.short_description || service.description || 'Découvrez ce service en détail.';
+
+          return `
+            <a class="service-card" href="service.html?slug=${encodeURIComponent(service.slug)}">
+              <div class="service-image">
+                <div class="service-bg" style="background-image: url('${image}');"></div>
+                <div class="blueprint"></div>
+                ${badge ? `<span class="service-badge">${badge}</span>` : ''}
+              </div>
+              <div class="service-body">
+                <h3>${service.title}</h3>
+                <p>${shortDesc}</p>
+                <span class="service-link">
+                  Découvrir <i class="fas fa-arrow-right"></i>
+                </span>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        loadingScreen.style.display = 'none';
+        servicesGrid.style.display = 'grid';
+
+        revealOnScroll();
+      }
+
+      /* ============================================================
+         8. RÉVÉLATION AU SCROLL
+         ============================================================ */
+      function revealOnScroll() {
+        const cards = document.querySelectorAll('.service-card');
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => entry.target.classList.add('visible'), i * 80);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => obs.observe(card));
+      }
+
+      /* ============================================================
+         9. ✅ ÉCOUTE DES CHANGEMENTS DE THÈME
+         (Bonus : synchronise les composants si besoin)
+         ============================================================ */
+      document.addEventListener('mna:themechange', (e) => {
+        console.log('🎨 Thème changé :', e.detail.theme);
+        // Les variables CSS --mna-* s'appliquent automatiquement.
+        // Si tu as des composants custom qui ne réagissent pas,
+        // tu peux les mettre à jour ici.
+      });
+
+      /* ============================================================
+         10. LANCEMENT
+         ============================================================ */
+      loadServicesFromSupabase();
+
+    })();
+  </script>
+
+</body>
+</html>

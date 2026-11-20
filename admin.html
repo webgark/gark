@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · M.N.A BATI</title>
+  <meta name="robots" content="noindex, nofollow">
+<!-- Placeholder temporaire (remplacé par config.js) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>M</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --navy: #0d3b5c;
+      --navy-dark: #082c47;
+      --navy-deep: #051c2e;
+      --navy-black: #02111d;
+      --teal: #0096ab;
+      --teal-light: #00b4cc;
+      --gold: #f4b942;
+      --coral: #eb4046;
+      --green: #25d366;
+      --white: #ffffff;
+      --text-light: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(0,150,171,0.2);
+      --font: 'Poppins', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: var(--font); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,150,171,0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+    /* ============================================================
+       AUTH CHECK SCREEN
+       ============================================================ */
+    .auth-check {
+      position: fixed; inset: 0;
+      background: var(--navy-black);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.2rem;
+      z-index: 99999;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .auth-check.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .auth-check .spinner {
+      width: 46px; height: 46px;
+      border: 3px solid rgba(0,150,171,0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .auth-check p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .auth-check .auth-error {
+      display: none;
+      color: #ff8b8f;
+      font-size: 0.85rem;
+      text-align: center;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+    .auth-check .auth-error.show { display: block; }
+    .auth-check .auth-error a {
+      color: var(--teal-light);
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       GLOBAL LOADER
+       ============================================================ */
+    .global-loader {
+      position: fixed; inset: 0;
+      background: rgba(2,17,29,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99998;
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 1rem;
+    }
+    .global-loader.active { display: flex; }
+    .global-loader .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgba(0,150,171,0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .global-loader p { color: var(--text-light); font-size: 0.9rem; }
+
+    /* ============================================================
+       MAIN CONTENT (بدون sidebar — admin-menu.js كيديرها)
+       ============================================================ */
+    .main {
+      padding: 2rem 2.5rem 4rem;
+      overflow-x: hidden;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 1.5rem; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .topbar-title h1 {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 0.2rem;
+    }
+    .topbar-title p { font-size: 0.85rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+
+    .connection-badge {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; color: #4ade80;
+    }
+    .connection-badge i { font-size: 0.5rem; }
+    .connection-badge.offline { background: rgba(235,64,70,0.1); border-color: rgba(235,64,70,0.3); color: #ff8b8f; }
+
+    .user-badge {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.5rem 0.9rem;
+      background: rgba(0,150,171,0.1);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .user-badge .avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #006e82);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 800; color: var(--white);
+    }
+    .user-badge .user-email {
+      max-width: 140px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+    .stat-card {
+      background: linear-gradient(160deg, rgba(13,59,92,0.7), rgba(5,28,46,0.9));
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.6rem 1.4rem;
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .stat-card:hover { border-color: rgba(0,150,171,0.5); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 2px; background: linear-gradient(90deg, var(--teal), transparent); }
+    .stat-card .stat-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(0,150,171,0.15); border: 1px solid rgba(0,150,171,0.3); color: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 1rem; }
+    .stat-card .stat-value {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1;
+      background: linear-gradient(135deg, var(--teal-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.35rem; letter-spacing: -0.03em;
+    }
+    .stat-card .stat-label { font-size: 0.82rem; color: var(--text-light); font-weight: 500; }
+
+    /* Cards */
+    .card { background: rgba(13,59,92,0.4); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem 1.6rem; margin-bottom: 1.5rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    .card-header h2 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
+    .card-header h2 i { color: var(--teal-light); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: 9999px;
+      font-weight: 700; font-size: 0.85rem;
+      transition: var(--transition); cursor: pointer;
+      border: none; font-family: var(--font); white-space: nowrap;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--teal), #006e82); color: var(--white); box-shadow: 0 8px 20px rgba(0,150,171,0.3); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,150,171,0.5); background: linear-gradient(135deg, var(--teal-light), var(--teal)); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: var(--white); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--teal); }
+    .btn-danger { background: linear-gradient(135deg, var(--coral), #d13540); color: var(--white); }
+    .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(235,64,70,0.4); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text-light); padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+    .btn-ghost:hover { background: rgba(0,150,171,0.1); border-color: var(--teal); color: var(--white); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+    .btn-icon { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 9px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin: 0 -0.5rem; padding: 0 0.5rem; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 600px; }
+    table.data-table thead { border-bottom: 1px solid var(--border); }
+    table.data-table th { text-align: left; padding: 0.9rem 0.8rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+    table.data-table td { padding: 0.9rem 0.8rem; border-bottom: 1px solid rgba(0,150,171,0.08); color: var(--text-light); vertical-align: middle; }
+    table.data-table tbody tr { transition: var(--transition); }
+    table.data-table tbody tr:hover { background: rgba(0,150,171,0.05); }
+    table.data-table td strong { color: var(--white); font-weight: 600; }
+    .actions-cell { display: flex; gap: 0.4rem; justify-content: flex-end; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap; }
+    .badge.new { background: rgba(244,185,66,0.15); color: var(--gold); }
+    .badge.read { background: rgba(0,150,171,0.15); color: var(--teal-light); }
+    .badge.draft { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+    .badge.published { background: rgba(37,211,102,0.15); color: #4ade80; }
+
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(2,17,29,0.85); backdrop-filter: blur(8px); z-index: 9999; padding: 2rem 1rem; overflow-y: auto; justify-content: center; align-items: flex-start; }
+    .modal-overlay.active { display: flex; }
+    .modal { width: 100%; max-width: 700px; background: var(--navy-deep); border: 1px solid var(--border); border-radius: 22px; padding: 2rem 1.8rem; box-shadow: 0 40px 80px rgba(0,0,0,0.6); margin: auto; animation: modalIn 0.25s ease; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.2rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .modal-header h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
+    .modal-header h2 i { color: var(--teal-light); }
+    .modal-close { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.06); color: var(--text-light); display: flex; align-items: center; justify-content: center; transition: var(--transition); font-size: 0.95rem; }
+    .modal-close:hover { background: rgba(235,64,70,0.15); color: #ff8b8f; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { margin-bottom: 1.1rem; }
+    .form-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem; }
+    .form-field label .req { color: var(--coral); }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 0.75rem 1rem; background: rgba(2,17,29,0.5); border: 1px solid var(--border); border-radius: 11px; color: var(--white); font-size: 0.88rem; transition: var(--transition); outline: none; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,150,171,0.18); }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .form-field small { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+    .modal-actions { display: flex; gap: 0.7rem; justify-content: flex-end; padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--border); }
+
+    /* Toast */
+    .toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 10000; display: flex; flex-direction: column; gap: 0.6rem; }
+    .toast { background: rgba(13,59,92,0.95); border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 12px; padding: 0.9rem 1.2rem; color: var(--white); font-size: 0.85rem; font-weight: 500; min-width: 260px; max-width: 380px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 0.7rem; animation: toastIn 0.3s ease; backdrop-filter: blur(20px); }
+    @keyframes toastIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--coral); }
+    .toast.warning { border-left-color: var(--gold); }
+    .toast i { font-size: 1rem; }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--coral); }
+    .toast.warning i { color: var(--gold); }
+
+    /* Empty */
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+    .empty-state i { font-size: 2.5rem; color: var(--text-muted); opacity: 0.4; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .empty-state small { font-size: 0.78rem; color: var(--text-muted); opacity: 0.7; }
+
+    /* Info banner */
+    .info-banner { background: rgba(0,150,171,0.08); border: 1px solid rgba(0,150,171,0.25); border-left: 3px solid var(--teal); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+    .info-banner i { color: var(--teal-light); font-size: 1rem; margin-top: 0.15rem; flex-shrink: 0; }
+    .info-banner strong { color: var(--white); }
+
+    /* Pages grid */
+    .pages-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .page-card { background: rgba(13,59,92,0.5); border: 1px solid var(--border); border-radius: 16px; padding: 1.3rem 1.4rem; transition: var(--transition); display: flex; flex-direction: column; gap: 0.8rem; }
+    .page-card:hover { border-color: rgba(0,150,171,0.5); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+    .page-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem; }
+    .page-card-icon { width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, var(--teal), #006e82); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.1rem; flex-shrink: 0; }
+    .page-card-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.3; margin-bottom: 0.2rem; }
+    .page-card-slug { font-size: 0.72rem; color: var(--teal-light); font-family: monospace; background: rgba(0,150,171,0.12); padding: 0.1rem 0.5rem; border-radius: 5px; display: inline-block; }
+    .page-card-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; flex-grow: 1; }
+    .page-card-actions { display: flex; gap: 0.4rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .main { padding: 1.5rem 1.2rem 3rem; }
+      .topbar-title h1 { font-size: 1.3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .modal { padding: 1.5rem 1.2rem; }
+      .toast-container { right: 0.8rem; left: 0.8rem; bottom: 0.8rem; }
+      .toast { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     AUTH CHECK
+     ============================================================ -->
+<div class="auth-check" id="authCheck">
+  <div class="spinner"></div>
+  <p id="authCheckText">Vérification de votre session…</p>
+  <div class="auth-error" id="authError">
+    <p>Vous n'êtes pas connecté.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="login.html"><i class="fas fa-sign-in-alt"></i> Aller à la page de connexion</a>
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
+     GLOBAL LOADER
+     ============================================================ -->
+<div class="global-loader" id="globalLoader">
+  <div class="spinner"></div>
+  <p id="loaderText">Chargement…</p>
+</div>
+
+<!-- ============================================================
+     MAIN CONTENT (بدون sidebar — admin-menu.js كيديرها)
+     ============================================================ -->
+<main class="main" id="mainContent">
+
+  <div class="topbar">
+    <div class="topbar-title">
+      <h1 id="pageTitle">Dashboard</h1>
+      <p id="pageSubtitle">Bienvenue sur votre tableau de bord</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="connection-badge" id="connectionBadge">
+        <i class="fas fa-circle"></i>
+        <span>Supabase</span>
+      </div>
+      <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
+        <i class="fas fa-external-link-alt"></i> Voir le site
+      </a>
+      <div class="user-badge">
+        <div class="avatar" id="userAvatar">A</div>
+        <span class="user-email" id="userEmail">Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="stat-value" id="statPages">0</div>
+        <div class="stat-label">Pages créées</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-file-signature"></i></div>
+        <div class="stat-value" id="statDevis">0</div>
+        <div class="stat-label">Demandes de devis</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+        <div class="stat-value" id="statContacts">0</div>
+        <div class="stat-label">Messages reçus</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total entrées</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-clock"></i> Activité récente</h2>
+        <button class="btn btn-ghost btn-sm" onclick="Admin.refreshAll()">
+          <i class="fas fa-sync-alt"></i> Actualiser
+        </button>
+      </div>
+      <div id="recentActivity">
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>Aucune activité récente</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <div class="page" id="page-pages">
+    <div class="info-banner">
+      <i class="fas fa-database"></i>
+      <div>
+        <strong>Données synchronisées avec Supabase</strong> — Chaque modification est enregistrée dans votre base de données PostgreSQL.
+        Les pages publiées sont accessibles via <code style="color:var(--teal-light);">service.html?slug=votre-slug</code>.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-file-alt"></i> Toutes les pages</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="Admin.exportPages()">
+            <i class="fas fa-download"></i> Exporter
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importPagesFile').click()">
+            <i class="fas fa-upload"></i> Importer
+          </button>
+          <input type="file" id="importPagesFile" accept=".json" style="display:none;" onchange="Admin.importPages(event)">
+          <button class="btn btn-primary btn-sm" onclick="Admin.openPageModal()">
+            <i class="fas fa-plus"></i> Nouvelle page
+          </button>
+        </div>
+      </div>
+
+      <div class="pages-list" id="pagesList"></div>
+    </div>
+  </div>
+
+  <!-- DEVIS -->
+  <div class="page" id="page-devis">
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-file-signature"></i> Demandes de devis</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-secondary btn-sm" onclick="Admin.exportDevis()">
+            <i class="fas fa-download"></i> Exporter
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="Admin.clearDevis()">
+            <i class="fas fa-trash-alt"></i> Tout effacer
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Client</th>
+              <th>Projet</th>
+              <th>Contact</th>
+              <th>Statut</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="devisTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="page" id="page-contacts">
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-envelope"></i> Messages de contact</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-secondary btn-sm" onclick="Admin.exportContacts()">
+            <i class="fas fa-download"></i> Exporter
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="Admin.clearContacts()">
+            <i class="fas fa-trash-alt"></i> Tout effacer
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Nom</th>
+              <th>Sujet</th>
+              <th>Message</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="page" id="page-settings">
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-building"></i> Informations entreprise</h2>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Nom de l'entreprise</label>
+          <input type="text" id="setName">
+        </div>
+        <div class="form-field">
+          <label>Téléphone</label>
+          <input type="text" id="setPhone">
+        </div>
+        <div class="form-field">
+          <label>Email principal</label>
+          <input type="email" id="setEmail">
+        </div>
+        <div class="form-field">
+          <label>Email secondaire</label>
+          <input type="email" id="setEmail2">
+        </div>
+        <div class="form-field">
+          <label>Zone d'intervention</label>
+          <input type="text" id="setZone">
+        </div>
+        <div class="form-field">
+          <label>SIRET</label>
+          <input type="text" id="setSiret">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="Admin.saveSettings()">
+          <i class="fas fa-save"></i> Enregistrer
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-database"></i> Base de données Supabase</h2>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.2rem; line-height:1.7;">
+        Toutes vos données sont stockées dans votre projet Supabase.
+        Vous pouvez exporter une sauvegarde locale à tout moment.
+      </p>
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="Admin.exportAll()">
+          <i class="fas fa-download"></i> Sauvegarder tout
+        </button>
+        <button class="btn btn-secondary" onclick="Admin.testConnection()">
+          <i class="fas fa-plug"></i> Tester la connexion
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="pageModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-file-alt"></i> <span id="pageModalTitle">Nouvelle page</span></h2>
+      <button class="modal-close" onclick="Admin.closeModal('pageModal')">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <form id="pageForm" onsubmit="Admin.savePage(event)">
+      <input type="hidden" id="pgId">
+      <input type="hidden" id="pgOriginalSlug">
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Slug <span class="req">*</span></label>
+          <input type="text" id="pgSlug" required placeholder="ex: maconnerie">
+          <small>Identifiant unique (minuscules, sans espaces ni accents)</small>
+        </div>
+        <div class="form-field">
+          <label>Titre <span class="req">*</span></label>
+          <input type="text" id="pgTitle" required placeholder="ex: Maçonnerie générale">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Catégorie</label>
+          <select id="pgCategory">
+            <option value="service">Service</option>
+            <option value="realisation">Réalisation</option>
+            <option value="article">Article / Blog</option>
+            <option value="page">Page simple</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Statut</label>
+          <select id="pgStatus">
+            <option value="published">Publiée</option>
+            <option value="draft">Brouillon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Icône (classe FontAwesome)</label>
+        <input type="text" id="pgIcon" placeholder="ex: fas fa-hard-hat">
+      </div>
+
+      <div class="form-field">
+        <label>Description courte</label>
+        <input type="text" id="pgShort" placeholder="Une phrase qui résume la page">
+      </div>
+
+      <div class="form-field">
+        <label>Description longue</label>
+        <textarea id="pgDesc" placeholder="Description complète..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Image principale (URL)</label>
+          <input type="text" id="pgImage" placeholder="https://...">
+        </div>
+        <div class="form-field">
+          <label>Badge / Tag</label>
+          <input type="text" id="pgBadge" placeholder="ex: Certifié RGE">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="Admin.closeModal('pageModal')">
+          Annuler
+        </button>
+        <button type="submit" class="btn btn-primary" id="pageSubmitBtn">
+          <i class="fas fa-save"></i> Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="readModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-envelope-open-text"></i> <span id="readModalTitle">Détails</span></h2>
+      <button class="modal-close" onclick="Admin.closeModal('readModal')">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="readModalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="Admin.closeModal('readModal')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ============================================================
+   ADMIN DASHBOARD — M.N.A BATI
+   (admin-menu.js كيدير الـ Sidebar + Logout)
+   ============================================================ */
+const Admin = (function () {
+  'use strict';
+
+  const SUPABASE_URL = 'https://tptkefjciwmymjfeicrl.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwdGtlZmpjaXdteW1qZmVpY3JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1ODgyMTMsImV4cCI6MjEwNTE2NDIxM30.aL8KpW3IMjUbQSbNVlHPcls6TRrenwEfOpZUmfY2mS0';
+  const LOGIN_PAGE = 'login.html';
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  console.log('✅ Dashboard connecté à Supabase');
+
+  const state = {
+    user: null,
+    profile: null,
+    pages: [],
+    devis: [],
+    contacts: [],
+    settings: {}
+  };
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return d.toLocaleDateString('fr-FR', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+  }
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function slugify(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+  function showLoader(text) {
+    document.getElementById('loaderText').textContent = text || 'Chargement…';
+    document.getElementById('globalLoader').classList.add('active');
+  }
+  function hideLoader() {
+    document.getElementById('globalLoader').classList.remove('active');
+  }
+  function toast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const icons = {
+      success: 'fa-check-circle',
+      error: 'fa-exclamation-circle',
+      warning: 'fa-exclamation-triangle',
+      info: 'fa-info-circle'
+    };
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${esc(message)}</span>`;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.transition = 'all 0.3s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(120%)';
+      setTimeout(() => el.remove(), 300);
+    }, 3200);
+  }
+
+  /* ============================================================
+     AUTH GUARD
+     ============================================================ */
+  async function checkAuth() {
+    const authCheck = document.getElementById('authCheck');
+    const authCheckText = document.getElementById('authCheckText');
+    const authError = document.getElementById('authError');
+
+    try {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) throw error;
+
+      if (!session || !session.user) {
+        authCheckText.textContent = 'Vous devez être connecté.';
+        authError.classList.add('show');
+        setTimeout(() => { window.location.href = LOGIN_PAGE; }, 1500);
+        return false;
+      }
+
+      state.user = session.user;
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      state.profile = profile;
+
+      if (profile && profile.role && profile.role !== 'admin') {
+        await supabase.auth.signOut();
+        authCheckText.textContent = 'Accès refusé : vous n\'êtes pas administrateur.';
+        authError.classList.add('show');
+        setTimeout(() => { window.location.href = LOGIN_PAGE; }, 2000);
+        return false;
+      }
+
+      if (profile && profile.is_active === false) {
+        await supabase.auth.signOut();
+        authCheckText.textContent = 'Votre compte est désactivé.';
+        authError.classList.add('show');
+        setTimeout(() => { window.location.href = LOGIN_PAGE; }, 2000);
+        return false;
+      }
+
+      updateUserBadge();
+      authCheck.classList.add('hidden');
+      document.getElementById('mainContent').style.display = '';
+
+      // تحديث last_login
+      supabase
+        .from('profiles')
+        .update({
+          last_login: new Date().toISOString(),
+          login_count: (profile?.login_count || 0) + 1
+        })
+        .eq('id', session.user.id)
+        .then(() => {}).catch(() => {});
+
+      return true;
+
+    } catch (err) {
+      console.error('Auth check error:', err);
+      authCheckText.textContent = 'Erreur d\'authentification.';
+      authError.classList.add('show');
+      setTimeout(() => { window.location.href = LOGIN_PAGE; }, 2000);
+      return false;
+    }
+  }
+
+  function updateUserBadge() {
+    const email = state.user?.email || 'admin';
+    const initial = email.charAt(0).toUpperCase();
+    const avatar = document.getElementById('userAvatar');
+    const userEmail = document.getElementById('userEmail');
+    if (avatar) avatar.textContent = initial;
+    if (userEmail) userEmail.textContent = email;
+  }
+
+  /* ============================================================
+     SUPABASE CRUD
+     ============================================================ */
+  async function fetchPages() {
+    const { data, error } = await supabase.from('pages').select('*').order('created_at', { ascending: false });
+    if (error) { console.error('fetchPages:', error); toast('Erreur chargement pages', 'error'); return; }
+    state.pages = data || [];
+  }
+  async function insertPage(data) {
+    const { data: inserted, error } = await supabase.from('pages').insert([data]).select().single();
+    if (error) throw error;
+    return inserted;
+  }
+  async function updatePage(slug, data) {
+    const { data: updated, error } = await supabase.from('pages').update(data).eq('slug', slug).select().single();
+    if (error) throw error;
+    return updated;
+  }
+  async function deletePageDB(slug) {
+    const { error } = await supabase.from('pages').delete().eq('slug', slug);
+    if (error) throw error;
+  }
+
+  async function fetchDevis() {
+    const { data, error } = await supabase.from('devis').select('*').order('created_at', { ascending: false });
+    if (error) { console.error('fetchDevis:', error); return; }
+    state.devis = data || [];
+  }
+  async function updateDevisStatus(id, status) {
+    const { error } = await supabase.from('devis').update({ status }).eq('id', id);
+    if (error) throw error;
+  }
+  async function deleteDevisDB(id) {
+    const { error } = await supabase.from('devis').delete().eq('id', id);
+    if (error) throw error;
+  }
+
+  async function fetchContacts() {
+    const { data, error } = await supabase.from('contacts').select('*').order('created_at', { ascending: false });
+    if (error) { console.error('fetchContacts:', error); return; }
+    state.contacts = data || [];
+  }
+  async function updateContactStatus(id, status) {
+    const { error } = await supabase.from('contacts').update({ status }).eq('id', id);
+    if (error) throw error;
+  }
+  async function deleteContactDB(id) {
+    const { error } = await supabase.from('contacts').delete().eq('id', id);
+    if (error) throw error;
+  }
+
+  async function fetchSettings() {
+    const { data, error } = await supabase.from('settings').select('*').eq('id', 1).single();
+    if (error) { console.error('fetchSettings:', error); return; }
+    state.settings = data || {};
+  }
+  async function updateSettingsDB(data) {
+    const { error } = await supabase.from('settings').update(data).eq('id', 1);
+    if (error) throw error;
+  }
+
+  /* ============================================================
+     NAVIGATION (داخل نفس الصفحة — tabs)
+     ⚠️ ملاحظة: admin-menu.js عندو روابط لصفحات أخرى (admin-service.html...)
+        إلا بغيتي تبدل لهاد النظام، بدل MENU_ITEMS فـ admin-menu.js
+     ============================================================ */
+  const PAGE_META = {
+    dashboard: { title: 'Dashboard', sub: 'Vue d\'ensemble de votre activité' },
+    pages: { title: 'Pages', sub: 'Créez et gérez vos pages de contenu' },
+    devis: { title: 'Demandes de devis', sub: 'Consultez et gérez les demandes reçues' },
+    contacts: { title: 'Messages', sub: 'Consultez les messages de contact' },
+    settings: { title: 'Paramètres', sub: 'Configuration du site et des données' }
+  };
+
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(el => {
+      el.classList.toggle('active', el.id === 'page-' + page);
+    });
+    const meta = PAGE_META[page] || PAGE_META.dashboard;
+    document.getElementById('pageTitle').textContent = meta.title;
+    document.getElementById('pageSubtitle').textContent = meta.sub;
+
+    if (page === 'pages') renderPages();
+    if (page === 'devis') renderDevis();
+    if (page === 'contacts') renderContacts();
+    if (page === 'settings') loadSettingsForm();
+    if (page === 'dashboard') renderDashboard();
+  }
+
+  /* ============================================================
+     RENDER
+     ============================================================ */
+  function renderDashboard() {
+    document.getElementById('statPages').textContent = state.pages.length;
+    document.getElementById('statDevis').textContent = state.devis.length;
+    document.getElementById('statContacts').textContent = state.contacts.length;
+    document.getElementById('statTotal').textContent =
+      state.pages.length + state.devis.length + state.contacts.length;
+
+    const allActivity = [
+      ...state.devis.map(d => ({ ...d, kind: 'devis' })),
+      ...state.contacts.map(c => ({ ...c, kind: 'contact' }))
+    ].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 8);
+
+    const wrap = document.getElementById('recentActivity');
+    if (allActivity.length === 0) {
+      wrap.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>Aucune activité récente</p>
+          <small>Les messages et devis apparaîtront ici</small>
+        </div>`;
+      return;
+    }
+
+    wrap.innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>De</th><th>Détail</th></tr>
+          </thead>
+          <tbody>
+            ${allActivity.map(a => `
+              <tr>
+                <td>${fmtDate(a.created_at)}</td>
+                <td>
+                  <span class="badge ${a.kind === 'devis' ? 'new' : 'read'}">
+                    <i class="fas ${a.kind === 'devis' ? 'fa-file-signature' : 'fa-envelope'}"></i>
+                    ${a.kind === 'devis' ? 'Devis' : 'Contact'}
+                  </span>
+                </td>
+                <td><strong>${esc(a.prenom)} ${esc(a.nom)}</strong></td>
+                <td>${esc(a.projet || a.sujet || '')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderPages() {
+    const pages = state.pages;
+    const container = document.getElementById('pagesList');
+
+    if (pages.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <i class="fas fa-file-alt"></i>
+          <p>Aucune page créée pour le moment</p>
+          <small>Cliquez sur « Nouvelle page » pour commencer</small>
+        </div>`;
+      return;
+    }
+
+    const categoryIcons = {
+      service: 'fa-tools', realisation: 'fa-images',
+      article: 'fa-newspaper', page: 'fa-file', autre: 'fa-file-alt'
+    };
+
+    container.innerHTML = pages.map(p => `
+      <div class="page-card">
+        <div class="page-card-header">
+          <div class="page-card-icon">
+            <i class="${esc(p.icon) || 'fas ' + (categoryIcons[p.category] || 'fa-file-alt')}"></i>
+          </div>
+          <span class="badge ${p.status === 'published' ? 'published' : 'draft'}">
+            ${p.status === 'published' ? 'Publiée' : 'Brouillon'}
+          </span>
+        </div>
+        <div>
+          <div class="page-card-title">${esc(p.title)}</div>
+          <span class="page-card-slug">${esc(p.slug)}</span>
+        </div>
+        <div class="page-card-desc">${esc(p.short_description || p.description || 'Aucune description')}</div>
+        <div class="page-card-actions">
+          ${p.status === 'published' ? `
+            <a href="service.html?slug=${esc(p.slug)}" target="_blank" class="btn btn-ghost btn-sm">
+              <i class="fas fa-eye"></i> Voir
+            </a>
+          ` : ''}
+          <button class="btn btn-ghost btn-sm" onclick="Admin.editPage('${esc(p.slug)}')">
+            <i class="fas fa-pen"></i> Modifier
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="Admin.deletePage('${esc(p.slug)}')" style="color:var(--coral); margin-left:auto;">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openPageModal(page = null) {
+    document.getElementById('pageModalTitle').textContent = page ? 'Modifier la page' : 'Nouvelle page';
+    document.getElementById('pgId').value = page ? page.id : '';
+    document.getElementById('pgOriginalSlug').value = page ? page.slug : '';
+    document.getElementById('pgSlug').value = page ? page.slug : '';
+    document.getElementById('pgTitle').value = page ? page.title : '';
+    document.getElementById('pgCategory').value = page ? (page.category || 'service') : 'service';
+    document.getElementById('pgStatus').value = page ? (page.status || 'published') : 'published';
+    document.getElementById('pgIcon').value = page ? (page.icon || '') : '';
+    document.getElementById('pgShort').value = page ? (page.short_description || '') : '';
+    document.getElementById('pgDesc').value = page ? (page.description || '') : '';
+    document.getElementById('pgImage').value = page ? (page.image || '') : '';
+    document.getElementById('pgBadge').value = page ? (page.badge || '') : '';
+    document.getElementById('pageModal').classList.add('active');
+    setTimeout(() => document.getElementById('pgSlug').focus(), 100);
+  }
+
+  function editPage(slug) {
+    const p = state.pages.find(x => x.slug === slug);
+    if (p) openPageModal(p);
+  }
+
+  async function savePage(e) {
+    e.preventDefault();
+    const originalSlug = document.getElementById('pgOriginalSlug').value;
+    const slug = slugify(document.getElementById('pgSlug').value.trim());
+    const title = document.getElementById('pgTitle').value.trim();
+
+    if (!slug || !title) { toast('Slug et titre sont obligatoires', 'error'); return; }
+
+    const conflict = state.pages.find(p => p.slug === slug && p.slug !== originalSlug);
+    if (conflict) { toast('Ce slug est déjà utilisé', 'error'); return; }
+
+    const data = {
+      slug, title,
+      category: document.getElementById('pgCategory').value,
+      status: document.getElementById('pgStatus').value,
+      icon: document.getElementById('pgIcon').value.trim(),
+      short_description: document.getElementById('pgShort').value.trim(),
+      description: document.getElementById('pgDesc').value.trim(),
+      image: document.getElementById('pgImage').value.trim(),
+      badge: document.getElementById('pgBadge').value.trim()
+    };
+
+    const btn = document.getElementById('pageSubmitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enregistrement…';
+
+    try {
+      if (originalSlug) { await updatePage(originalSlug, data); toast('Page modifiée', 'success'); }
+      else { await insertPage(data); toast('Page créée', 'success'); }
+      closeModal('pageModal');
+      await fetchPages();
+      renderPages();
+      renderDashboard();
+    } catch (err) {
+      console.error('savePage:', err);
+      toast('Erreur : ' + (err.message || 'inconnue'), 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-save"></i> Enregistrer';
+    }
+  }
+
+  async function deletePage(slug) {
+    if (!confirm('Supprimer définitivement cette page ?')) return;
+    try {
+      await deletePageDB(slug);
+      toast('Page supprimée', 'success');
+      await fetchPages();
+      renderPages();
+      renderDashboard();
+    } catch (err) { toast('Erreur suppression', 'error'); }
+  }
+
+  function renderDevis() {
+    const devis = state.devis;
+    const tbody = document.getElementById('devisTableBody');
+
+    if (devis.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="fas fa-inbox"></i><p>Aucune demande de devis pour le moment</p></div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = devis.map(d => `
+      <tr>
+        <td>${fmtDate(d.created_at)}</td>
+        <td><strong>${esc(d.prenom)} ${esc(d.nom)}</strong></td>
+        <td>${esc(d.projet || '—')}</td>
+        <td>
+          <div style="font-size:0.8rem;">
+            <div><i class="fas fa-envelope" style="color:var(--teal-light); width:14px;"></i> ${esc(d.email || '—')}</div>
+            <div><i class="fas fa-phone" style="color:var(--teal-light); width:14px;"></i> ${esc(d.telephone || '—')}</div>
+          </div>
+        </td>
+        <td><span class="badge ${d.status === 'new' ? 'new' : 'read'}">${d.status === 'new' ? 'Nouveau' : 'Lu'}</span></td>
+        <td>
+          <div class="actions-cell">
+            <button class="btn btn-ghost btn-icon" onclick="Admin.readDevis('${esc(d.id)}')" title="Voir"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-ghost btn-icon" onclick="Admin.deleteDevis('${esc(d.id)}')" title="Supprimer" style="color:var(--coral);"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function readDevis(id) {
+    const d = state.devis.find(x => x.id === id);
+    if (!d) return;
+    if (d.status === 'new') {
+      try { await updateDevisStatus(id, 'read'); d.status = 'read'; renderDevis(); renderDashboard(); } catch (e) {}
+    }
+    document.getElementById('readModalTitle').textContent = 'Devis — ' + d.prenom + ' ' + d.nom;
+    document.getElementById('readModalBody').innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Date</div><div style="color:var(--white);">${fmtDate(d.created_at)}</div></div>
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Projet</div><div style="color:var(--white);">${esc(d.projet || '—')}</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Email</div><a href="mailto:${esc(d.email)}" style="color:var(--teal-light);">${esc(d.email || '—')}</a></div>
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Téléphone</div><a href="tel:${esc(d.telephone)}" style="color:var(--teal-light);">${esc(d.telephone || '—')}</a></div>
+        </div>
+        ${d.message ? `<div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Message</div><div style="background:rgba(0,150,171,0.08); border-left:3px solid var(--teal); border-radius:8px; padding:1rem; color:var(--text-light); line-height:1.7;">${esc(d.message)}</div></div>` : ''}
+        <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+          <a href="mailto:${esc(d.email)}?subject=Votre%20devis%20M.N.A%20BATI" class="btn btn-primary btn-sm"><i class="fas fa-reply"></i> Répondre</a>
+        </div>
+      </div>`;
+    document.getElementById('readModal').classList.add('active');
+  }
+
+  async function deleteDevis(id) {
+    if (!confirm('Supprimer cette demande ?')) return;
+    try { await deleteDevisDB(id); toast('Demande supprimée', 'success'); await fetchDevis(); renderDevis(); renderDashboard(); }
+    catch (e) { toast('Erreur suppression', 'error'); }
+  }
+
+  async function clearDevis() {
+    if (!confirm('Effacer TOUTES les demandes de devis ?')) return;
+    try {
+      const { error } = await supabase.from('devis').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (error) throw error;
+      toast('Toutes les demandes effacées', 'success');
+      await fetchDevis(); renderDevis(); renderDashboard();
+    } catch (e) { toast('Erreur suppression', 'error'); }
+  }
+
+  function renderContacts() {
+    const contacts = state.contacts;
+    const tbody = document.getElementById('contactsTableBody');
+
+    if (contacts.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><i class="fas fa-inbox"></i><p>Aucun message pour le moment</p></div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = contacts.map(c => `
+      <tr>
+        <td>${fmtDate(c.created_at)}</td>
+        <td><strong>${esc(c.prenom)} ${esc(c.nom)}</strong></td>
+        <td>${esc(c.sujet || '—')}</td>
+        <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(c.message || '')}</td>
+        <td>
+          <div class="actions-cell">
+            <button class="btn btn-ghost btn-icon" onclick="Admin.readContact('${esc(c.id)}')" title="Voir"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-ghost btn-icon" onclick="Admin.deleteContact('${esc(c.id)}')" title="Supprimer" style="color:var(--coral);"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function readContact(id) {
+    const c = state.contacts.find(x => x.id === id);
+    if (!c) return;
+    if (c.status === 'new') {
+      try { await updateContactStatus(id, 'read'); c.status = 'read'; renderContacts(); renderDashboard(); } catch (e) {}
+    }
+    document.getElementById('readModalTitle').textContent = 'Message — ' + c.prenom + ' ' + c.nom;
+    document.getElementById('readModalBody').innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Date</div><div style="color:var(--white);">${fmtDate(c.created_at)}</div></div>
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Sujet</div><div style="color:var(--white);">${esc(c.sujet || '—')}</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Email</div><a href="mailto:${esc(c.email)}" style="color:var(--teal-light);">${esc(c.email || '—')}</a></div>
+          <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Téléphone</div><a href="tel:${esc(c.telephone || '')}" style="color:var(--teal-light);">${esc(c.telephone || '—')}</a></div>
+        </div>
+        <div><div style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">Message</div><div style="background:rgba(0,150,171,0.08); border-left:3px solid var(--teal); border-radius:8px; padding:1rem; color:var(--text-light); line-height:1.7;">${esc(c.message)}</div></div>
+        <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+          <a href="mailto:${esc(c.email)}?subject=Re: ${esc(c.sujet || 'Votre message')}" class="btn btn-primary btn-sm"><i class="fas fa-reply"></i> Répondre</a>
+        </div>
+      </div>`;
+    document.getElementById('readModal').classList.add('active');
+  }
+
+  async function deleteContact(id) {
+    if (!confirm('Supprimer ce message ?')) return;
+    try { await deleteContactDB(id); toast('Message supprimé', 'success'); await fetchContacts(); renderContacts(); renderDashboard(); }
+    catch (e) { toast('Erreur suppression', 'error'); }
+  }
+
+  async function clearContacts() {
+    if (!confirm('Effacer TOUS les messages de contact ?')) return;
+    try {
+      const { error } = await supabase.from('contacts').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (error) throw error;
+      toast('Tous les messages effacés', 'success');
+      await fetchContacts(); renderContacts(); renderDashboard();
+    } catch (e) { toast('Erreur suppression', 'error'); }
+  }
+
+  function loadSettingsForm() {
+    const s = state.settings || {};
+    document.getElementById('setName').value = s.name || '';
+    document.getElementById('setPhone').value = s.phone || '';
+    document.getElementById('setEmail').value = s.email || '';
+    document.getElementById('setEmail2').value = s.email2 || '';
+    document.getElementById('setZone').value = s.zone || '';
+    document.getElementById('setSiret').value = s.siret || '';
+  }
+
+  async function saveSettings() {
+    const data = {
+      name: document.getElementById('setName').value.trim(),
+      phone: document.getElementById('setPhone').value.trim(),
+      email: document.getElementById('setEmail').value.trim(),
+      email2: document.getElementById('setEmail2').value.trim(),
+      zone: document.getElementById('setZone').value.trim(),
+      siret: document.getElementById('setSiret').value.trim()
+    };
+    try { await updateSettingsDB(data); state.settings = { ...state.settings, ...data }; toast('Paramètres enregistrés', 'success'); }
+    catch (e) { toast('Erreur enregistrement', 'error'); }
+  }
+
+  function downloadJSON(data, filename) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportPages() {
+    if (state.pages.length === 0) { toast('Aucune page', 'warning'); return; }
+    downloadJSON(state.pages, 'pages-' + new Date().toISOString().split('T')[0] + '.json');
+    toast('Pages exportées', 'success');
+  }
+  function exportDevis() {
+    if (state.devis.length === 0) { toast('Aucune demande', 'warning'); return; }
+    downloadJSON(state.devis, 'devis-' + new Date().toISOString().split('T')[0] + '.json');
+    toast('Demandes exportées', 'success');
+  }
+  function exportContacts() {
+    if (state.contacts.length === 0) { toast('Aucun message', 'warning'); return; }
+    downloadJSON(state.contacts, 'contacts-' + new Date().toISOString().split('T')[0] + '.json');
+    toast('Messages exportés', 'success');
+  }
+  function exportAll() {
+    downloadJSON({
+      exportedAt: new Date().toISOString(),
+      pages: state.pages, devis: state.devis, contacts: state.contacts, settings: state.settings
+    }, 'mna-backup-' + new Date().toISOString().split('T')[0] + '.json');
+    toast('Sauvegarde téléchargée', 'success');
+  }
+
+  async function importPages(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!Array.isArray(data)) throw new Error('Format invalide');
+        showLoader('Import en cours…');
+        let count = 0;
+        for (const p of data) {
+          if (!p.slug || !p.title) continue;
+          await supabase.from('pages').upsert({
+            slug: slugify(p.slug), title: p.title,
+            category: p.category || 'service', status: p.status || 'published',
+            icon: p.icon || '', short_description: p.short_description || p.shortDescription || '',
+            description: p.description || '', image: p.image || '', badge: p.badge || ''
+          }, { onConflict: 'slug' });
+          count++;
+        }
+        await fetchPages(); renderPages(); renderDashboard();
+        toast(`${count} pages importées`, 'success');
+      } catch (err) { toast('Erreur : ' + err.message, 'error'); }
+      finally { hideLoader(); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  async function testConnection() {
+    showLoader('Test de connexion…');
+    try {
+      const { error } = await supabase.from('pages').select('id').limit(1);
+      if (error) throw error;
+      toast('Connexion Supabase OK ✓', 'success');
+      updateConnectionBadge(true);
+    } catch (err) {
+      toast('Échec : ' + err.message, 'error');
+      updateConnectionBadge(false);
+    } finally { hideLoader(); }
+  }
+
+  function updateConnectionBadge(ok) {
+    const badge = document.getElementById('connectionBadge');
+    if (!badge) return;
+    badge.classList.toggle('offline', !ok);
+    badge.querySelector('span').textContent = ok ? 'Connecté' : 'Hors ligne';
+  }
+
+  async function refreshAll() {
+    showLoader('Chargement des données…');
+    try {
+      await Promise.all([fetchPages(), fetchDevis(), fetchContacts(), fetchSettings()]);
+      renderDashboard(); renderPages(); renderDevis(); renderContacts(); loadSettingsForm();
+      updateConnectionBadge(true);
+    } catch (err) {
+      console.error(err);
+      toast('Erreur chargement', 'error');
+      updateConnectionBadge(false);
+    } finally { hideLoader(); }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  async function boot() {
+    // ⚠️ إخفاء main content حتى يتحقق من auth
+    document.getElementById('mainContent').style.display = 'none';
+
+    const ok = await checkAuth();
+    if (!ok) return;
+
+    await refreshAll();
+
+    // Modal close
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+      }
+    });
+
+    // Auth state change
+    supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') window.location.href = LOGIN_PAGE;
+    });
+  }
+
+  return {
+    toast, navigate, refreshAll, renderDashboard,
+    openPageModal, editPage, savePage, deletePage,
+    exportPages, importPages,
+    readDevis, deleteDevis, clearDevis, exportDevis,
+    readContact, deleteContact, clearContacts, exportContacts,
+    saveSettings, exportAll, testConnection, closeModal, boot
+  };
+})();
+
+document.addEventListener('DOMContentLoaded', Admin.boot);
+</script>
+<script src="admin-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paramètres · M.N.A BATI</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <!-- 🔒 GARDE D'AUTHENTIFICATION -->
+  <script>
+    (function () {
+      'use strict';
+      const LOGIN_PAGE = 'login.html';
+      document.documentElement.style.visibility = 'hidden';
+
+      async function checkAuth() {
+        const client = window.MNA && window.MNA.getClient();
+        if (!client) { window.location.replace(LOGIN_PAGE); return; }
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+          if (error || !session || !session.user) {
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          const { data: profile } = await client
+            .from('profiles').select('role, is_active')
+            .eq('id', session.user.id).maybeSingle();
+
+          if (profile && profile.is_active === false) {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          if (profile && profile.role && profile.role !== 'admin') {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+
+          document.documentElement.style.visibility = '';
+          window.__MNA_AUTH_OK__ = true;
+          window.__MNA_USER__ = session.user;
+          document.dispatchEvent(new Event('mna-auth-ok'));
+        } catch (err) {
+          window.location.replace(LOGIN_PAGE);
+        }
+      }
+      checkAuth();
+    })();
+  </script>
+
+  <style>
+    :root {
+      --navy: #0d3b5c;
+      --navy-dark: #082c47;
+      --navy-deep: #051c2e;
+      --navy-black: #02111d;
+      --teal: #0096ab;
+      --teal-light: #00b4cc;
+      --gold: #f4b942;
+      --coral: #eb4046;
+      --green: #25d366;
+      --white: #ffffff;
+      --text-light: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(0,150,171,0.2);
+      --font: 'Poppins', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: var(--font);
+      background: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: var(--font); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,150,171,0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+    .mna-admin-main { padding: 2rem 1.5rem 8rem; min-height: 100vh; }
+
+    .top-header {
+      max-width: 900px; margin: 0 auto 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+    .brand .logo-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), #006e82);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--font-display);
+      font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgba(0,150,171,0.4);
+      overflow: hidden;
+      padding: 6px;
+    }
+    .brand .logo-icon img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .brand h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .brand span {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--teal-light); display: block;
+    }
+    .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: 9999px;
+      font-weight: 700; font-size: 0.85rem;
+      transition: var(--transition); cursor: pointer;
+      border: none; font-family: var(--font); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #006e82);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(0,150,171,0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,150,171,0.5);
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--teal); }
+    .btn-danger {
+      background: rgba(235,64,70,0.15);
+      border: 1px solid rgba(235,64,70,0.4);
+      color: #ff8b8f;
+    }
+    .btn-danger:hover { background: rgba(235,64,70,0.25); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+
+    .connection-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; color: #4ade80;
+    }
+    .connection-badge i { font-size: 0.5rem; }
+    .connection-badge.offline {
+      background: rgba(235,64,70,0.1);
+      border-color: rgba(235,64,70,0.3);
+      color: #ff8b8f;
+    }
+
+    .global-loader {
+      position: fixed; inset: 0;
+      background: rgba(2,17,29,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .global-loader.active { display: flex; }
+    .global-loader .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgba(0,150,171,0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .global-loader p { color: var(--text-light); font-size: 0.9rem; }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .card {
+      background: rgba(13,59,92,0.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.3rem;
+    }
+    .card-header h2 i { color: var(--teal-light); }
+    .card-header p { font-size: 0.82rem; color: var(--text-muted); font-weight: 400; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .form-field { margin-bottom: 0; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-light); margin-bottom: 0.4rem;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(2,17,29,0.5);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--white); font-size: 0.88rem;
+      transition: var(--transition); outline: none;
+    }
+    .form-field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0,150,171,0.18);
+    }
+    .form-field small {
+      display: block; font-size: 0.7rem;
+      color: var(--text-muted); margin-top: 0.3rem;
+    }
+    .form-field .input-icon-wrap { position: relative; }
+    .form-field .input-icon-wrap i {
+      position: absolute; left: 0.9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal-light); font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .form-field .input-icon-wrap input { padding-left: 2.4rem; }
+
+    /* ============================================================
+       LOGO UPLOADER
+       ============================================================ */
+    .logo-uploader {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 700px) {
+      .logo-uploader { grid-template-columns: 1fr; }
+    }
+
+    .logo-preview {
+      width: 180px; height: 180px;
+      background: rgba(2,17,29,0.5);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+    }
+    .logo-preview.has-image {
+      border-style: solid;
+      border-color: var(--teal);
+      background: #fff;
+    }
+    .logo-preview.dragover {
+      border-color: var(--teal);
+      background: rgba(0,150,171,0.1);
+      transform: scale(1.02);
+    }
+    .logo-preview img {
+      max-width: 85%;
+      max-height: 85%;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-preview .placeholder {
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .logo-preview .placeholder i {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      opacity: 0.5;
+    }
+    .logo-preview .placeholder span {
+      font-size: 0.75rem;
+    }
+
+    .logo-controls {
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .logo-controls .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .logo-controls .hint strong { color: var(--text-light); }
+    .logo-controls .actions {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .logo-controls .url-display {
+      font-size: 0.72rem;
+      font-family: monospace;
+      color: var(--teal-light);
+      background: rgba(0,150,171,0.08);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      word-break: break-all;
+      display: none;
+    }
+    .logo-controls .url-display.show { display: block; }
+
+    .upload-progress {
+      display: none;
+      height: 4px;
+      background: rgba(0,150,171,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .upload-progress.show { display: block; }
+    .upload-progress .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      border-radius: 4px;
+      transition: width 0.2s ease;
+    }
+
+    /* SAVE BAR */
+    .save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(13,59,92,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      z-index: 100;
+      display: flex; justify-content: center; gap: 0.7rem;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+    }
+    .save-bar .btn { padding: 0.9rem 2rem; font-size: 0.9rem; }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed; bottom: 5.5rem; right: 1.5rem;
+      z-index: 10000;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(13,59,92,0.95);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: var(--white); font-size: 0.85rem; font-weight: 500;
+      min-width: 260px; max-width: 380px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 0.7rem;
+      animation: toastIn 0.3s ease;
+      backdrop-filter: blur(20px);
+      pointer-events: auto;
+    }
+    @keyframes toastIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--coral); }
+    .toast.warning { border-left-color: var(--gold); }
+    .toast.info { border-left-color: var(--teal); }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--coral); }
+    .toast.warning i { color: var(--gold); }
+    .toast.info i { color: var(--teal-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .mna-admin-main { padding: 5.5rem 1.2rem 9rem; }
+      .save-bar { padding: 0.85rem 1rem; }
+      .save-bar .btn { padding: 0.75rem 1.2rem; font-size: 0.82rem; }
+    }
+    @media (max-width: 700px) {
+      .mna-admin-main { padding: 5rem 1rem 10rem; }
+      .top-header { flex-direction: column; align-items: flex-start; }
+      .header-actions { width: 100%; }
+      .card { padding: 1.5rem 1.2rem; border-radius: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .save-bar { flex-direction: column-reverse; }
+      .save-bar .btn { width: 100%; }
+      .toast-container { right: 0.8rem; left: 0.8rem; bottom: 8rem; }
+      .toast { max-width: 100%; min-width: 0; }
+      .logo-preview { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader">
+  <div class="spinner"></div>
+  <p>Chargement…</p>
+</div>
+
+<div class="container">
+
+  <div class="top-header">
+    <div class="brand">
+      <div class="logo-icon" id="headerLogoIcon">
+        <span id="headerLogoFallback">MB</span>
+        <img id="headerLogoImg" src="" alt="M.N.A BATI" style="display:none;">
+      </div>
+      <div>
+        <h1>M.N.A BATI</h1>
+        <span>Admin · Paramètres</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="connection-badge" id="connectionBadge">
+        <i class="fas fa-circle"></i>
+        <span>Supabase</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="SettingsAdmin.loadAll()">
+        <i class="fas fa-sync-alt"></i> <span>Recharger</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       LOGO
+       ============================================================ -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-image"></i> Logo de l'entreprise</h2>
+      <p>Ce logo apparaît dans le header, le footer, le panel admin et le favicon</p>
+    </div>
+
+    <div class="logo-uploader">
+      <!-- Preview -->
+      <div class="logo-preview" id="logoPreview">
+        <div class="placeholder" id="logoPlaceholder">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <span>Glissez ou cliquez</span>
+        </div>
+        <img id="logoPreviewImg" src="" alt="Logo" style="display:none;">
+      </div>
+
+      <!-- Controls -->
+      <div class="logo-controls">
+        <div class="hint">
+          <strong>Formats acceptés :</strong> SVG, PNG, JPG, WebP<br>
+          <strong>Taille max :</strong> 2 MB<br>
+          <strong>Taille recommandée :</strong> 400×400 px minimum, fond transparent
+        </div>
+
+        <input type="file" id="logoFileInput" accept="image/*" style="display:none;">
+
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('logoFileInput').click()">
+            <i class="fas fa-upload"></i> Choisir un fichier
+          </button>
+          <button class="btn btn-secondary btn-sm" type="button" id="logoRemoveBtn" style="display:none;" onclick="SettingsAdmin.removeLogo()">
+            <i class="fas fa-trash"></i> Retirer
+          </button>
+        </div>
+
+        <div class="upload-progress" id="uploadProgress">
+          <div class="bar" id="uploadProgressBar"></div>
+        </div>
+
+        <div class="url-display" id="logoUrlDisplay"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTREPRISE -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-building"></i> Informations entreprise</h2>
+      <p>Apparaissent dans le header, le footer et les pages légales</p>
+    </div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>Nom de l'entreprise</label>
+        <input type="text" data-field="name" placeholder="M.N.A BATI">
+      </div>
+      <div class="form-field full">
+        <label>SIRET</label>
+        <input type="text" data-field="siret" placeholder="000 000 000 00000">
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-address-card"></i> Coordonnées</h2>
+      <p>Téléphone et emails affichés partout sur le site</p>
+    </div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>Téléphone</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-phone"></i>
+          <input type="text" data-field="phone" placeholder="06 52 44 68 26">
+        </div>
+        <small>Format lisible : ex 06 52 44 68 26</small>
+      </div>
+      <div class="form-field full">
+        <label>Email principal</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" data-field="email" placeholder="contact@mnabati.fr">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZONE -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-map-marker-alt"></i> Zone d'intervention</h2>
+      <p>Texte affiché dans le header (top-bar)</p>
+    </div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>Zone d'intervention</label>
+        <input type="text" data-field="zone" placeholder="Salaise sur Sanne et ses environs (Vienne, Annonay, Chanas, Valence…)">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SAVE BAR -->
+<div class="save-bar" id="saveBar">
+  <button class="btn btn-secondary" onclick="SettingsAdmin.reset()">
+    <i class="fas fa-undo"></i> <span>Annuler</span>
+  </button>
+  <button class="btn btn-primary" id="saveBtn" onclick="SettingsAdmin.saveAll()">
+    <i class="fas fa-save"></i> <span>Enregistrer les modifications</span>
+  </button>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const SettingsAdmin = (function () {
+  'use strict';
+
+  if (!window.MNA || typeof window.MNA.getClient !== 'function') {
+    console.error('❌ config.js non chargé');
+    document.addEventListener('DOMContentLoaded', () => {
+      const loader = document.getElementById('globalLoader');
+      if (loader) {
+        loader.innerHTML = `
+          <div style="text-align:center; color:#ff8b8f; padding:2rem;">
+            <i class="fas fa-exclamation-triangle" style="font-size:2rem; margin-bottom:1rem; display:block;"></i>
+            <p style="font-weight:600;">config.js non chargé</p>
+          </div>
+        `;
+        loader.classList.add('active');
+      }
+    });
+    return { boot: () => {}, loadAll: () => {}, saveAll: () => {}, reset: () => {}, removeLogo: () => {} };
+  }
+
+  const supabase = window.MNA.getClient();
+  const ROW_ID = 1;
+  const BUCKET = 'mna-assets';
+
+  // ✅ Champs texte
+  const FIELDS = ['name', 'siret', 'phone', 'email', 'zone'];
+
+  const DEFAULTS = {
+    id: ROW_ID,
+    name: 'M.N.A BATI',
+    siret: '',
+    phone: '06 52 44 68 26',
+    email: 'M.N.ABATI@outlook.com',
+    zone: 'Salaise sur Sanne et ses environs (Vienne, Annonay, Chanas, Valence…)',
+    logo_url: '',
+    logo_dark_url: '',
+    favicon_url: ''
+  };
+
+  const state = {
+    original: { ...DEFAULTS },
+    current:  { ...DEFAULTS },
+    loaded: false,
+    pendingLogoFile: null,   // fichier en attente d'upload
+    pendingRemove: false     // si on a demandé la suppression
+  };
+
+  /* ============================================================
+     UTILS
+     ============================================================ */
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function showLoader() { document.getElementById('globalLoader')?.classList.add('active'); }
+  function hideLoader() { document.getElementById('globalLoader')?.classList.remove('active'); }
+
+  function toast(message, type = 'success') {
+    const icons = {
+      success: 'fa-check-circle', error: 'fa-exclamation-circle',
+      warning: 'fa-exclamation-triangle', info: 'fa-info-circle'
+    };
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${esc(message)}</span>`;
+    document.getElementById('toastContainer')?.appendChild(el);
+    setTimeout(() => {
+      el.style.transition = 'all 0.3s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(120%)';
+      setTimeout(() => el.remove(), 300);
+    }, 3200);
+  }
+
+  function updateConnection(ok) {
+    const badge = document.getElementById('connectionBadge');
+    if (!badge) return;
+    if (ok) {
+      badge.classList.remove('offline');
+      badge.querySelector('span').textContent = 'Connecté';
+    } else {
+      badge.classList.add('offline');
+      badge.querySelector('span').textContent = 'Hors ligne';
+    }
+  }
+
+  /* ============================================================
+     CHARGEMENT
+     ============================================================ */
+  async function loadAll() {
+    showLoader();
+    try {
+      const { data, error } = await supabase
+        .from('settings').select('*').eq('id', ROW_ID).maybeSingle();
+
+      if (error) {
+        console.error('loadAll error:', error);
+        if (error.code === '42P01' || /does not exist/i.test(error.message)) {
+          throw new Error('La table "settings" n\'existe pas. Exécutez le script SQL.');
+        }
+        if (/column.*logo_url/i.test(error.message)) {
+          throw new Error('La colonne "logo_url" n\'existe pas. Exécutez le SQL d\'ajout.');
+        }
+        throw error;
+      }
+
+      const row = data ? { ...DEFAULTS, ...data } : { ...DEFAULTS };
+      state.original = JSON.parse(JSON.stringify(row));
+      state.current  = JSON.parse(JSON.stringify(row));
+      state.loaded = true;
+      state.pendingLogoFile = null;
+      state.pendingRemove = false;
+
+      renderForm();
+      renderLogoPreview();
+      markDirty();
+      updateConnection(true);
+    } catch (err) {
+      console.error('loadAll:', err);
+      toast(err.message || 'Erreur de chargement', 'error');
+      updateConnection(false);
+    } finally {
+      hideLoader();
+    }
+  }
+
+  /* ============================================================
+     FORMULAIRE
+     ============================================================ */
+  function renderForm() {
+    document.querySelectorAll('[data-field]').forEach(input => {
+      const key = input.getAttribute('data-field');
+      input.value = state.current[key] || '';
+      input.oninput = () => {
+        state.current[key] = input.value;
+        markDirty();
+      };
+    });
+  }
+
+  /* ============================================================
+     LOGO PREVIEW
+     ============================================================ */
+  function renderLogoPreview() {
+    const wrap = document.getElementById('logoPreview');
+    const img = document.getElementById('logoPreviewImg');
+    const placeholder = document.getElementById('logoPlaceholder');
+    const removeBtn = document.getElementById('logoRemoveBtn');
+    const urlDisplay = document.getElementById('logoUrlDisplay');
+    const headerImg = document.getElementById('headerLogoImg');
+    const headerFallback = document.getElementById('headerLogoFallback');
+
+    if (!wrap) return;
+
+    // 1. Fichier en attente (preview local via FileReader)
+    if (state.pendingLogoFile) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        img.src = e.target.result;
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+        wrap.classList.add('has-image');
+      };
+      reader.readAsDataURL(state.pendingLogoFile);
+
+      removeBtn.style.display = 'inline-flex';
+      urlDisplay.classList.remove('show');
+
+      // Header preview
+      if (headerImg && headerFallback) {
+        headerImg.src = reader.result || '';
+        headerImg.style.display = 'block';
+        headerFallback.style.display = 'none';
+      }
+      return;
+    }
+
+    // 2. Suppression demandée
+    if (state.pendingRemove) {
+      img.style.display = 'none';
+      img.src = '';
+      placeholder.style.display = 'block';
+      wrap.classList.remove('has-image');
+      removeBtn.style.display = 'none';
+      urlDisplay.classList.remove('show');
+
+      if (headerImg && headerFallback) {
+        headerImg.style.display = 'none';
+        headerFallback.style.display = 'inline';
+      }
+      return;
+    }
+
+    // 3. Logo existant depuis Supabase
+    const url = state.current.logo_url;
+    if (url && url.trim()) {
+      img.src = url;
+      img.style.display = 'block';
+      placeholder.style.display = 'none';
+      wrap.classList.add('has-image');
+      removeBtn.style.display = 'inline-flex';
+
+      urlDisplay.textContent = url;
+      urlDisplay.classList.add('show');
+
+      if (headerImg && headerFallback) {
+        headerImg.src = url;
+        headerImg.style.display = 'block';
+        headerFallback.style.display = 'none';
+        headerImg.onerror = () => {
+          headerImg.style.display = 'none';
+          headerFallback.style.display = 'inline';
+        };
+      }
+    } else {
+      img.style.display = 'none';
+      img.src = '';
+      placeholder.style.display = 'block';
+      wrap.classList.remove('has-image');
+      removeBtn.style.display = 'none';
+      urlDisplay.classList.remove('show');
+
+      if (headerImg && headerFallback) {
+        headerImg.style.display = 'none';
+        headerFallback.style.display = 'inline';
+      }
+    }
+  }
+
+  /* ============================================================
+     UPLOAD LOGO
+     ============================================================ */
+  function onFileSelected(file) {
+    if (!file) return;
+
+    // Validation
+    if (!file.type.startsWith('image/')) {
+      toast('Le fichier doit être une image', 'error');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast('Fichier trop volumineux (max 2 MB)', 'error');
+      return;
+    }
+
+    state.pendingLogoFile = file;
+    state.pendingRemove = false;
+    renderLogoPreview();
+    markDirty();
+    toast('Image prête. Cliquez sur « Enregistrer » pour valider.', 'info');
+  }
+
+  async function uploadLogo(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    const filename = `logo-${Date.now()}.${ext}`;
+    const path = `logos/${filename}`;
+
+    // Progress
+    const progressWrap = document.getElementById('uploadProgress');
+    const progressBar = document.getElementById('uploadProgressBar');
+    progressWrap.classList.add('show');
+    progressBar.style.width = '30%';
+
+    const { error: uploadError } = await supabase.storage
+      .from(BUCKET)
+      .upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type
+      });
+
+    progressBar.style.width = '80%';
+
+    if (uploadError) {
+      progressWrap.classList.remove('show');
+      progressBar.style.width = '0%';
+      throw uploadError;
+    }
+
+    // Récupérer l'URL publique
+    const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(path);
+    progressBar.style.width = '100%';
+
+    setTimeout(() => {
+      progressWrap.classList.remove('show');
+      progressBar.style.width = '0%';
+    }, 600);
+
+    return urlData.publicUrl;
+  }
+
+  async function deleteOldLogoFromStorage(url) {
+    if (!url) return;
+    try {
+      // Extraire le path depuis l'URL publique
+      const marker = `/storage/v1/object/public/${BUCKET}/`;
+      const idx = url.indexOf(marker);
+      if (idx === -1) return;
+      const path = url.substring(idx + marker.length);
+      if (!path) return;
+      await supabase.storage.from(BUCKET).remove([path]);
+    } catch (err) {
+      console.warn('Suppression ancien logo échouée:', err);
+    }
+  }
+
+  /* ============================================================
+     SUPPRESSION LOGO
+     ============================================================ */
+  function removeLogo() {
+    if (!confirm('Retirer le logo actuel ? (le logo par défaut MB sera utilisé)')) return;
+    state.pendingLogoFile = null;
+    state.pendingRemove = true;
+    renderLogoPreview();
+    markDirty();
+    toast('Logo retiré. Cliquez sur « Enregistrer » pour confirmer.', 'warning');
+  }
+
+  /* ============================================================
+     DÉTECTION CHANGEMENTS
+     ============================================================ */
+  function hasChanges() {
+    if (state.pendingLogoFile) return true;
+    if (state.pendingRemove && state.original.logo_url) return true;
+
+    for (const k of FIELDS) {
+      const a = String(state.original[k] ?? '');
+      const b = String(state.current[k] ?? '');
+      if (a !== b) return true;
+    }
+    return false;
+  }
+
+  function markDirty() {
+    const btn = document.getElementById('saveBtn');
+    if (!btn) return;
+    const label = btn.querySelector('span');
+    if (!label) return;
+    if (hasChanges()) {
+      label.textContent = 'Enregistrer les modifications ●';
+      btn.style.background = 'linear-gradient(135deg, #f4b942, #d99f1f)';
+      btn.style.color = '#02111d';
+    } else {
+      label.textContent = 'Enregistrer les modifications';
+      btn.style.background = '';
+      btn.style.color = '';
+    }
+  }
+
+  /* ============================================================
+     SAUVEGARDE
+     ============================================================ */
+  async function saveAll() {
+    if (!state.loaded) { toast('Chargement en cours…', 'warning'); return; }
+    if (!hasChanges()) { toast('Aucune modification à enregistrer', 'warning'); return; }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    showLoader();
+
+    try {
+      // 1️⃣ Upload du nouveau logo si en attente
+      let newLogoUrl = state.current.logo_url;
+
+      if (state.pendingLogoFile) {
+        // Supprimer l'ancien logo du storage
+        await deleteOldLogoFromStorage(state.original.logo_url);
+        // Upload le nouveau
+        newLogoUrl = await uploadLogo(state.pendingLogoFile);
+        state.current.logo_url = newLogoUrl;
+      } else if (state.pendingRemove) {
+        // Supprimer l'ancien logo du storage
+        await deleteOldLogoFromStorage(state.original.logo_url);
+        newLogoUrl = '';
+        state.current.logo_url = '';
+      }
+
+      // 2️⃣ Préparer les données
+      const updateData = {
+        updated_at: new Date().toISOString(),
+        logo_url: newLogoUrl || ''
+      };
+      for (const k of FIELDS) {
+        updateData[k] = String(state.current[k] ?? '');
+      }
+
+      // 3️⃣ UPDATE ou INSERT
+      const { data: updated, error: updateError } = await supabase
+        .from('settings').update(updateData).eq('id', ROW_ID).select().maybeSingle();
+
+      if (updateError) throw updateError;
+
+      if (!updated) {
+        const { error: insertError } = await supabase
+          .from('settings').insert([{ id: ROW_ID, ...updateData }]);
+        if (insertError) throw insertError;
+      }
+
+      // 4️⃣ Reset state
+      state.original = JSON.parse(JSON.stringify(state.current));
+      state.pendingLogoFile = null;
+      state.pendingRemove = false;
+
+      renderLogoPreview();
+      markDirty();
+      updateConnection(true);
+      toast('Paramètres enregistrés ✓', 'success');
+
+      // 5️⃣ Notifier les autres onglets/pages
+      try { localStorage.setItem('mna-settings-updated', Date.now()); } catch (e) {}
+
+    } catch (err) {
+      console.error('saveAll:', err);
+      let msg = err.message || 'Erreur inconnue';
+      if (err.code === '42501' || /permission denied/i.test(msg)) {
+        msg = 'Permission refusée. Vérifiez les policies RLS et Storage.';
+      } else if (/bucket.*not found/i.test(msg)) {
+        msg = 'Bucket "mna-assets" introuvable. Créez-le dans Supabase Storage.';
+      }
+      toast('Erreur : ' + msg, 'error');
+    } finally {
+      hideLoader();
+      btn.disabled = false;
+    }
+  }
+
+  /* ============================================================
+     RESET
+     ============================================================ */
+  function reset() {
+    if (!hasChanges()) { toast('Aucun changement à annuler', 'info'); return; }
+    if (!confirm('Annuler toutes les modifications non enregistrées ?')) return;
+
+    state.current = JSON.parse(JSON.stringify(state.original));
+    state.pendingLogoFile = null;
+    state.pendingRemove = false;
+
+    renderForm();
+    renderLogoPreview();
+    markDirty();
+    toast('Modifications annulées', 'info');
+  }
+
+  /* ============================================================
+     DRAG & DROP
+     ============================================================ */
+  function initDragDrop() {
+    const preview = document.getElementById('logoPreview');
+    const input = document.getElementById('logoFileInput');
+    if (!preview || !input) return;
+
+    input.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) onFileSelected(file);
+      e.target.value = '';
+    });
+
+    preview.addEventListener('click', () => input.click());
+
+    ['dragenter', 'dragover'].forEach(ev => {
+      preview.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation();
+        preview.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      preview.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation();
+        preview.classList.remove('dragover');
+      });
+    });
+    preview.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files[0];
+      if (file) onFileSelected(file);
+    });
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  function boot() {
+    loadAll();
+    initDragDrop();
+
+    window.addEventListener('beforeunload', (e) => {
+      if (hasChanges()) { e.preventDefault(); e.returnValue = ''; }
+    });
+  }
+
+  return { boot, loadAll, saveAll, reset, removeLogo };
+})();
+
+function bootWhenReady() {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', SettingsAdmin.boot);
+  } else {
+    SettingsAdmin.boot();
+  }
+}
+
+if (window.__MNA_AUTH_OK__) bootWhenReady();
+else document.addEventListener('mna-auth-ok', bootWhenReady);
+</script>
+
+<script src="admin-menu.js"></script>
+</body>
+</html>
