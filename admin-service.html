@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Services · M.N.A BATI</title>
+  <title>Admin Services · GARK</title>
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Placeholder favicon (remplacé par config.js) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>M</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -622,11 +622,11 @@
     <div class="brand">
       <!-- ⭐ LOGO DYNAMIQUE depuis Supabase -->
       <div class="logo-icon" id="adminLogoIcon">
-        <span id="adminLogoFallback">MB</span>
-        <img id="adminLogoImg" src="" alt="M.N.A BATI" style="display:none;">
+        <span id="adminLogoFallback">GK</span>
+        <img id="adminLogoImg" src="" alt="GARK" style="display:none;">
       </div>
       <div>
-        <h1 data-brand-name>M.N.A BATI</h1>
+        <h1 data-brand-name>GARK</h1>
         <span>Admin · Services</span>
       </div>
     </div>
@@ -675,14 +675,14 @@
 
       <div class="form-field">
         <label>Nom du service <span class="req">*</span></label>
-        <input type="text" id="fTitle" required placeholder="ex: Maçonnerie générale">
+        <input type="text" id="fTitle" required placeholder="ex: Installation de caméras">
         <small>Ce nom apparaîtra sur le site</small>
       </div>
 
       <div class="form-field">
         <label>Identifiant URL <span class="req">*</span></label>
         <input type="text" id="fSlug" required placeholder="ex: maconnerie">
-        <small>Minuscules sans espaces (ex: construction-villa)</small>
+        <small>Minuscules sans espaces (ex: installation-cameras)</small>
       </div>
 
       <!-- ⭐ NOUVEAU CHAMP ICÔNE -->
@@ -777,7 +777,7 @@
   const SETTINGS_CACHE_TTL = 5 * 60 * 1000;
 
   function getInitials(name) {
-    const parts = String(name || 'M.N.A BATI')
+    const parts = String(name || 'GARK')
       .replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
     return parts.length > 1
       ? parts.map(p => p[0]).slice(0, 2).join('').toUpperCase()
@@ -808,7 +808,7 @@
   function applyBrand(settings) {
     if (!settings) return;
 
-    const name = settings.name || 'M.N.A BATI';
+    const name = settings.name || 'GARK';
     const theme = document.documentElement.getAttribute('data-theme') || 'dark';
     let logoUrl = settings.logo_url || '';
     if (theme === 'dark' && settings.logo_dark_url) {
@@ -926,11 +926,12 @@ const ServicesAdmin = (function () {
 
   /* ⭐ LISTE DES ICÔNES SUGGÉRÉES */
   const ICON_SUGGESTIONS = [
-    { class: 'fas fa-hard-hat',           label: 'Maçonnerie' },
-    { class: 'fas fa-home',               label: 'Villa' },
-    { class: 'fas fa-swimmer',            label: 'Piscine' },
-    { class: 'fas fa-expand-arrows-alt',  label: 'Extension' },
-    { class: 'fas fa-tree',               label: 'Aménagement' },
+    { class: 'fas fa-camera',             label: 'Caméra' },
+    { class: 'fas fa-mobile-alt',         label: 'Smartphone' },
+    { class: 'fas fa-hdd',                label: 'Enregistreur' },
+    { class: 'fas fa-bell',               label: 'Alarme' },
+    { class: 'fas fa-door-open',          label: 'Interphone' },
+    { class: 'fas fa-home',               label: 'Maison' },
     { class: 'fas fa-video',              label: 'Vidéo' },
     { class: 'fas fa-tools',              label: 'Outils' },
     { class: 'fas fa-paint-roller',       label: 'Peinture' },

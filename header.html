@@ -680,20 +680,20 @@
   <div class="top-bar">
     <div class="top-bar-left">
       <div class="top-item"><i class="fa-solid fa-circle-check"></i> Devis gratuit sous 48h</div>
-      <div class="top-item"><i class="fa-solid fa-circle-check"></i> Aides &amp; CEE</div>
-      <div class="top-item"><i class="fa-solid fa-circle-check"></i> Garantie décennale</div>
+      <div class="top-item"><i class="fa-solid fa-circle-check"></i> Accès à distance 24h/24</div>
+      <div class="top-item"><i class="fa-solid fa-circle-check"></i> Installation &amp; maintenance</div>
     </div>
     <div class="top-bar-right">
-      <a href="mailto:M.N.ABATI@outlook.com"
+      <a href="mailto:webgark@gmail.com"
          class="top-item"
          id="headerTopEmail"
          data-settings="email">
         <i class="fa-solid fa-envelope"></i>
-        <span data-settings-text="email">M.N.ABATI@outlook.com</span>
+        <span data-settings-text="email">webgark@gmail.com</span>
       </a>
       <div class="top-item">
         <i class="fa-solid fa-location-dot"></i>
-        <span data-settings-text="zone">Salaise sur Sanne et ses environs</span>
+        <span data-settings-text="zone">Fès et ses environs</span>
       </div>
     </div>
   </div>
@@ -703,12 +703,12 @@
     <a href="index.html" class="brand-logo">
       <!-- ✅ LOGO DYNAMIQUE : image depuis Supabase ou fallback initiales -->
       <div class="logo-icon" id="headerLogoIcon">
-        <span id="headerLogoFallback">MB</span>
-        <img id="headerLogoImg" src="" alt="M.N.A BATI" style="display:none;">
+        <span id="headerLogoFallback">GK</span>
+        <img id="headerLogoImg" src="" alt="GARK" style="display:none;">
       </div>
       <div class="brand-text">
-        <h1 data-settings-text="name">M.N.A BATI</h1>
-        <span>VOTRE SPÉCIALISTE EN MAÇONNERIE</span>
+        <h1 data-settings-text="name">GARK</h1>
+        <span>VOTRE SPÉCIALISTE VIDÉOSURVEILLANCE</span>
       </div>
     </a>
 
@@ -733,41 +733,11 @@
 
     <div class="nav-actions" id="navActions">
 
-      <a href="https://maps.app.goo.gl/DQn8FjGb3UTVZisdA?g_st=iw"
-         target="_blank"
-         rel="noopener"
-         class="rating-badge"
-         title="Voir tous les avis Google"
-         aria-label="5 sur 5 étoiles — Voir sur Google Maps">
-
-        <span class="google-logo">
-          <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
-            <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
-            <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
-            <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
-          </svg>
-        </span>
-
-        <span class="stars">
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-        </span>
-
-        <span class="rating-text">
-          <span class="rating-score">5,0</span>
-          <span class="rating-count">(10 avis)</span>
-        </span>
-      </a>
-
-      <a href="tel:0652446826"
+            <a href="tel:+212783281379"
          class="phone-btn"
          id="headerPhoneLink">
         <div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
-        <span data-settings-text="phone">06 52 44 68 26</span>
+        <span data-settings-text="phone">+212 7 83 28 13 79</span>
       </a>
 
       <a href="devis.html" class="cta-btn">Devis</a>
@@ -788,7 +758,7 @@
 
 <script>
 /* ============================================================
-   M.N.A BATI — Header dynamique (avec logo Supabase)
+   GARK — Header dynamique (avec logo Supabase)
    ============================================================ */
 (function () {
   'use strict';
@@ -880,7 +850,7 @@
 
     // --- CAS 1 : Pas de logo → fallback initiales ---
     if (!logoUrl || !String(logoUrl).trim()) {
-      const name = settings.name || 'M.N.A BATI';
+      const name = settings.name || 'GARK';
       const parts = String(name).replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
       const initials = parts.length > 1
         ? parts.map(p => p[0]).slice(0, 2).join('').toUpperCase()
@@ -897,7 +867,7 @@
     // --- CAS 2 : Afficher l'image ---
     fallback.style.display = 'none';
     img.src = logoUrl;
-    img.alt = settings.name || 'M.N.A BATI';
+    img.alt = settings.name || 'GARK';
     img.style.display = 'block';
     wrap.classList.add('has-image');
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" id="metaDescription" content="Découvrez nos services de maçonnerie, construction, piscines et rénovation en Auvergne-Rhône-Alpes.">
-  <title id="pageTitle">Nos Services · M.N.A BATI</title>
+  <meta name="description" id="metaDescription" content="Découvrez nos services de vidéosurveillance : caméras, enregistreurs, alarmes et interphones à Fès.">
+  <title id="pageTitle">Nos Services · GARK</title>
 <!-- Placeholder temporaire (remplacé par config.js) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>M</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -741,7 +741,7 @@
 
           <div class="hero-badge" id="heroBadge">
             <span class="pulse-dot"></span>
-            <span id="heroBadgeText">Service certifié · Garantie décennale</span>
+            <span id="heroBadgeText">Installation professionnelle · Devis gratuit</span>
           </div>
 
           <div class="hero-title-block">
@@ -758,8 +758,8 @@
               <span id="heroCtaLabel">Devis gratuit en 48h</span>
               <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="tel:0652446826" class="btn-hero-secondary">
-              <i class="fas fa-phone-alt"></i> 06 52 44 68 26
+            <a href="tel:+212783281379" class="btn-hero-secondary">
+              <i class="fas fa-phone-alt"></i> +212 7 83 28 13 79
             </a>
           </div>
         </div>
@@ -792,7 +792,7 @@
           Prêt à démarrer votre projet<br>
           <span class="accent" id="ctaTitle">de <span class="cta-highlight">service</span> ?</span>
         </h2>
-        <p>Parlons de votre projet, de vos envies et de vos contraintes. Nous vous accompagnons de la première esquisse à la remise des clés.</p>
+        <p>Parlons de votre projet, de vos envies et de vos contraintes. Nous vous accompagnons de la visite sur place à la mise en service.</p>
         <div class="cta-buttons">
           <a href="devis.html" class="btn-cta">
             Obtenir mon devis gratuit <i class="fas fa-arrow-right"></i>
@@ -921,7 +921,7 @@
          ============================================================ */
       function renderService(service, allServices) {
 
-        document.title = `${service.title} · M.N.A BATI`;
+        document.title = `${service.title} · GARK`;
         document.getElementById('metaDescription').setAttribute('content',
           service.short_description || service.description || '');
 
@@ -929,7 +929,7 @@
           `url('${service.image || ''}')`;
         document.getElementById('heroBreadcrumb').textContent = service.title;
         document.getElementById('heroBadgeText').textContent =
-          service.badge || 'Service certifié · Garantie décennale';
+          service.badge || 'Installation professionnelle · Devis gratuit';
         document.getElementById('heroTitle').textContent = service.title || '—';
         document.getElementById('heroSubtitle').textContent =
           service.short_description || '';
@@ -993,17 +993,17 @@
           "description": service.description || service.short_description || '',
           "serviceType": service.title,
           "provider": {
-            "@type": "HomeAndConstructionBusiness",
-            "name": "M.N.A BATI",
-            "telephone": "+33652446826",
+            "@type": "LocalBusiness",
+            "name": "GARK",
+            "telephone": "+212783281379",
             "address": {
               "@type": "PostalAddress",
-              "addressLocality": "Salaise-sur-Sanne",
-              "postalCode": "38150",
-              "addressCountry": "FR"
+              "addressLocality": "Fès",
+              "postalCode": "30000",
+              "addressCountry": "MA"
             }
           },
-          "areaServed": "Auvergne-Rhône-Alpes"
+          "areaServed": "Fès"
         };
 
         const script = document.createElement('script');

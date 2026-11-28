@@ -1,5 +1,5 @@
 /* ============================================================
-   M.N.A BATI — Admin Menu (avec logo Supabase garanti)
+   GARK — Admin Menu (avec logo Supabase garanti)
    Fichier : admin-menu.js
    ============================================================ */
 
@@ -37,7 +37,7 @@
      BRAND STATE (logo + nom) — chargé depuis Supabase
      ============================================================ */
   const brandState = {
-    name: 'M.N.A BATI',
+    name: 'GARK',
     logo_url: '',
     logo_dark_url: '',
     loaded: false
@@ -53,7 +53,7 @@
   }
 
   function getInitials(name) {
-    const parts = String(name || 'M.N.A BATI')
+    const parts = String(name || 'GARK')
       .replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
     return parts.length > 1
       ? parts.map(p => p[0]).slice(0, 2).join('').toUpperCase()
@@ -188,7 +188,7 @@
       }
 
       if (data) {
-        brandState.name = data.name || 'M.N.A BATI';
+        brandState.name = data.name || 'GARK';
         brandState.logo_url = data.logo_url || '';
         brandState.logo_dark_url = data.logo_dark_url || '';
         brandState.loaded = true;

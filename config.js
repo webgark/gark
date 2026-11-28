@@ -1,5 +1,5 @@
 /* ============================================================
-   M.N.A BATI — Configuration Supabase
+   GARK — Configuration Supabase
    Fichier : config.js
    ============================================================ */
 
@@ -11,10 +11,10 @@ const SUPABASE_CONFIG = {
 
 // 🌍 INFOS SITE (fallback)
 const SITE_CONFIG = {
-  name: 'M.N.A BATI',
-  phone: '06 52 44 68 26',
-  email: 'M.N.ABATI@outlook.com',
-  zone: 'Salaise-sur-Sanne et ses environs',
+  name: 'GARK',
+  phone: '+212 7 83 28 13 79',
+  email: 'webgark@gmail.com',
+  zone: 'Fès et ses environs',
   siret: ''
 };
 
@@ -148,12 +148,12 @@ console.log('📦 config.js chargé — MNA:', window.MNA);
     }
 
     // ---------- 📝 TITLE ----------
-    // Ne remplace que si le title actuel contient "M.N.A BATI" ou est vide
+    // Ne remplace que si le title actuel contient "GARK" ou est vide
     // (pour préserver les titres spécifiques comme "Nos Réalisations")
     if (data.site_title && data.site_title.trim()) {
       const current = document.title || '';
-      // Si le title est vide ou juste "M.N.A BATI", on remplace
-      if (!current || current === 'M.N.A BATI' || current.trim() === '') {
+      // Si le title est vide ou juste "GARK", on remplace
+      if (!current || current === 'GARK' || current.trim() === '') {
         document.title = data.site_title;
       }
     }

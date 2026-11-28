@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Devis · M.N.A BATI</title>
+  <title>Admin Devis · GARK</title>
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Placeholder favicon (remplacé par config.js) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>M</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -711,11 +711,11 @@
     <div class="brand">
       <!-- ⭐ LOGO DYNAMIQUE depuis Supabase -->
       <div class="logo-icon" id="adminLogoIcon">
-        <span id="adminLogoFallback">MB</span>
-        <img id="adminLogoImg" src="" alt="M.N.A BATI" style="display:none;">
+        <span id="adminLogoFallback">GK</span>
+        <img id="adminLogoImg" src="" alt="GARK" style="display:none;">
       </div>
       <div>
-        <h1 data-brand-name>M.N.A BATI</h1>
+        <h1 data-brand-name>GARK</h1>
         <span>Admin · Demandes de devis</span>
       </div>
     </div>
@@ -858,7 +858,7 @@
         </div>
         <div class="form-group full">
           <label>Adresse du chantier</label>
-          <input type="text" id="devisAdresse" placeholder="Ex: 12 rue des Lilas, 38150 Salaise-sur-Sanne">
+          <input type="text" id="devisAdresse" placeholder="Ex: Lot 12, Route d'Imouzzer, Fès">
         </div>
         <div class="form-group">
           <label>Date du devis</label>
@@ -876,9 +876,9 @@
           <label>TVA (%)</label>
           <select id="devisTva">
             <option value="0">0 % (exonéré)</option>
-            <option value="5.5">5,5 % (rénovation énergétique)</option>
-            <option value="10">10 % (rénovation)</option>
-            <option value="20" selected>20 % (neuf)</option>
+            <option value="10">10 % (taux réduit)</option>
+            <option value="14">14 % (taux réduit)</option>
+            <option value="20" selected>20 % (taux normal)</option>
           </select>
         </div>
       </div>
@@ -895,7 +895,7 @@
           <tr>
             <th class="col-desc">Description</th>
             <th class="col-qte">Qté</th>
-            <th class="col-pu">Prix unit. (€)</th>
+            <th class="col-pu">Prix unit. (DH)</th>
             <th class="col-tot">Total HT</th>
             <th class="col-act"></th>
           </tr>
@@ -906,15 +906,15 @@
       <div class="totaux-box">
         <div class="totaux-row">
           <span>Total HT</span>
-          <span class="val" id="totalHT">0,00 €</span>
+          <span class="val" id="totalHT">0,00 DH</span>
         </div>
         <div class="totaux-row">
           <span>TVA (<span id="tvaRateLabel">20</span> %)</span>
-          <span class="val" id="totalTVA">0,00 €</span>
+          <span class="val" id="totalTVA">0,00 DH</span>
         </div>
         <div class="totaux-row total-final">
           <span>TOTAL TTC</span>
-          <span class="val" id="totalTTC">0,00 €</span>
+          <span class="val" id="totalTTC">0,00 DH</span>
         </div>
       </div>
 
@@ -959,7 +959,7 @@ Devis valable 30 jours.</textarea>
   const SETTINGS_CACHE_TTL = 5 * 60 * 1000;
 
   function getInitials(name) {
-    const parts = String(name || 'M.N.A BATI')
+    const parts = String(name || 'GARK')
       .replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
     return parts.length > 1
       ? parts.map(p => p[0]).slice(0, 2).join('').toUpperCase()
@@ -990,7 +990,7 @@ Devis valable 30 jours.</textarea>
   function applyBrand(settings) {
     if (!settings) return;
 
-    const name = settings.name || 'M.N.A BATI';
+    const name = settings.name || 'GARK';
     const theme = document.documentElement.getAttribute('data-theme') || 'dark';
     let logoUrl = settings.logo_url || '';
     if (theme === 'dark' && settings.logo_dark_url) {
@@ -1155,7 +1155,7 @@ const DevisAdmin = (function () {
   function fmtMoney(n) {
     return (n || 0).toLocaleString('fr-FR', {
       minimumFractionDigits: 2, maximumFractionDigits: 2
-    }) + ' €';
+    }) + ' DH';
   }
   function showLoader() { document.getElementById('globalLoader').classList.add('active'); }
   function hideLoader() { document.getElementById('globalLoader').classList.remove('active'); }
@@ -1427,8 +1427,8 @@ const DevisAdmin = (function () {
         </div>
 
         <div class="info-item">
-          <div class="info-label">Surface</div>
-          <div class="info-value">${d.surface ? d.surface + ' m²' : '—'}</div>
+          <div class="info-label">Caméras</div>
+          <div class="info-value">${d.surface ? d.surface + ' caméra(s)' : '—'}</div>
         </div>
         <div class="info-item">
           <div class="info-label">Commune</div>
@@ -1508,10 +1508,10 @@ const DevisAdmin = (function () {
     const tbody = document.getElementById('lignesBody');
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><input type="text" class="ligne-desc" value="${esc(desc)}" placeholder="Ex: Maçonnerie mur parpaing"></td>
+      <td><input type="text" class="ligne-desc" value="${esc(desc)}" placeholder="Ex: Caméra extérieure 4K + pose"></td>
       <td><input type="number" class="ligne-qte num" value="${qte}" min="0" step="0.01"></td>
       <td><input type="number" class="ligne-pu num" value="${pu}" min="0" step="0.01"></td>
-      <td class="line-total">0,00 €</td>
+      <td class="line-total">0,00 DH</td>
       <td><button class="btn-remove-line" onclick="DevisAdmin.removeLigne(this)"><i class="fas fa-trash"></i></button></td>
     `;
     tbody.appendChild(tr);
@@ -1717,15 +1717,15 @@ const DevisAdmin = (function () {
     }
 
     // Nom de l'entreprise (dynamique depuis le cache si dispo)
-    const brandName = (cached && cached.name) || 'M.N.A BATI';
+    const brandName = (cached && cached.name) || 'GARK';
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(16);
     doc.setFont('helvetica', 'bold');
     doc.text(brandName, 42, 17);
     doc.setFontSize(8);
     doc.setFont('helvetica', 'normal');
-    doc.text('Spécialiste en maçonnerie', 42, 23);
-    doc.text('Salaise-sur-Sanne et ses environs', 42, 28);
+    doc.text('Spécialiste en vidéosurveillance', 42, 23);
+    doc.text('Fès et ses environs', 42, 28);
 
     doc.setFontSize(20);
     doc.setFont('helvetica', 'bold');
@@ -1852,8 +1852,8 @@ const DevisAdmin = (function () {
 
     doc.setFontSize(7.5);
     doc.setTextColor(...GRAY);
-    doc.text('M.N.A BATI — contact@mnabati.fr — 06 52 44 68 26', pageW / 2, pageH - 10, { align: 'center' });
-    doc.text('Garantie décennale — Assurance RC Pro', pageW / 2, pageH - 6, { align: 'center' });
+    doc.text('GARK — webgark@gmail.com — +212 7 83 28 13 79', pageW / 2, pageH - 10, { align: 'center' });
+    doc.text('Assurance RC Pro', pageW / 2, pageH - 6, { align: 'center' });
 
     const filename = `Devis_${document.getElementById('devisNumero').value}_${client.nom || 'client'}.pdf`;
     doc.save(filename);
@@ -1873,7 +1873,7 @@ const DevisAdmin = (function () {
     const num = document.getElementById('devisNumero').value;
     const total = document.getElementById('totalTTC').textContent;
 
-    const subject = `Votre devis ${num} — M.N.A BATI`;
+    const subject = `Votre devis ${num} — GARK`;
     const body = `Bonjour ${c.prenom || ''},
 
 Veuillez trouver ci-joint votre devis ${num} d'un montant de ${total} TTC.
@@ -1881,9 +1881,9 @@ Veuillez trouver ci-joint votre devis ${num} d'un montant de ${total} TTC.
 Merci de nous retourner le devis signé avec la mention "Bon pour accord".
 
 Cordialement,
-M.N.A BATI
-06 52 44 68 26
-contact@mnabati.fr`;
+GARK
++212 7 83 28 13 79
+webgark@gmail.com`;
 
     const mailto = `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
