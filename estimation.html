@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimez en ligne le prix de l'installation de vos caméras de surveillance à Fès : vous achetez le matériel, GARK l'installe. Visite gratuite et prix final sur place.">
+  <title>Estimation du prix · GARK</title>
+<!-- Placeholder temporaire (remplacé par config.js) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Supabase SDK + Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="tarifs.js"></script>
+
+  <script>
+    // Appliquer le thème AVANT rendu (évite flash)
+    (function() {
+      const saved = localStorage.getItem('mna-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+
+  <style>
+    /* ============================================================
+       NOTE : AUCUNE variable n'est définie ici.
+       Toutes les variables (--mna-*) proviennent de footer.html
+       → Source unique de vérité. Modifier footer.html = tout change.
+       ============================================================ */
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--mna-font);
+      background: var(--mna-section-alt);
+      color: var(--mna-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      z-index: 1;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: var(--mna-font); }
+    button { cursor: pointer; border: none; background: none; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--mna-footer-bg-alt); }
+    ::-webkit-scrollbar-thumb { background: var(--mna-teal); border-radius: 4px; }
+
+    /* ============================================================
+       ALERTE file://
+       ============================================================ */
+    .mna-alert {
+      display: none;
+      background: #fde68a; color: #78350f;
+      padding: 0.7rem 1rem; font-size: 0.82rem;
+      text-align: center; border-bottom: 2px solid #f59e0b;
+    }
+    .mna-alert.show { display: block; }
+    .mna-alert code {
+      background: rgba(146,64,14,0.1);
+      padding: 0.1rem 0.3rem; border-radius: 3px;
+    }
+
+    #header-placeholder {
+      position: relative; z-index: 99999; isolation: isolate;
+    }
+    #header-placeholder.loaded { min-height: 0; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero-devis {
+      position: relative;
+      padding: 4rem 1.5rem 4rem;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.12) 0%, transparent 50%),
+        var(--mna-section-alt);
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+    .hero-devis::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-devis-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .hero-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 1rem; margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--mna-border);
+      font-size: 0.72rem; font-family: var(--mna-font-display);
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--mna-text-light);
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .hero-meta .right { color: var(--mna-white); font-weight: 700; }
+
+    .hero-badge-devis {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--mna-border);
+      padding: 0.4rem 1rem; border-radius: 9999px;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--mna-teal-hover);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeInUp 0.7s 0.1s ease forwards;
+    }
+    .hero-badge-devis i { color: #25d366; }
+
+    .hero-devis h1 {
+      font-family: var(--mna-font-display);
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeInUp 0.9s 0.25s ease forwards;
+    }
+    .hero-devis h1 .line-1 { display: block; color: var(--mna-white); }
+    .hero-devis h1 .line-2 { display: block; color: var(--mna-text-light); }
+    .hero-devis h1 .line-2 .dot { color: var(--mna-teal-hover); }
+
+    .hero-devis p.lead {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--mna-text-lighter);
+      max-width: 620px;
+      line-height: 1.75;
+      opacity: 0; animation: fadeInUp 0.9s 0.45s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       REASSURANCE
+       ============================================================ */
+    .reassurance {
+      background: var(--mna-section-black);
+      padding: 3rem 1.5rem;
+      transition: background 0.4s ease;
+    }
+    .reassurance-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .reassurance-card {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem 1.4rem;
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 14px;
+      transition: var(--mna-transition);
+    }
+    .reassurance-card:hover {
+      border-color: var(--mna-border-teal-strong);
+      transform: translateY(-3px);
+    }
+    .reassurance-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 1.15rem;
+      box-shadow: 0 6px 16px rgba(59,130,246,0.3);
+    }
+    .reassurance-card h4 {
+      font-size: 0.98rem; font-weight: 700;
+      margin-bottom: 0.25rem; color: var(--mna-white);
+    }
+    .reassurance-card p {
+      font-size: 0.82rem; color: var(--mna-text-light); line-height: 1.55;
+    }
+
+    /* ============================================================
+       FORM + SIDEBAR
+       ============================================================ */
+    .form-section {
+      background: var(--mna-section-dark);
+      padding: 4rem 1.5rem 5rem;
+      transition: background 0.4s ease;
+    }
+    .form-layout {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem;
+      align-items: start;
+    }
+
+    .devis-form {
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 22px;
+      padding: 2.5rem 2rem;
+      display: flex; flex-direction: column; gap: 2.5rem;
+    }
+    .form-step-title {
+      font-family: var(--mna-font-display);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--mna-white); margin-bottom: 0.3rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .form-step-title .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      font-size: 0.8rem; font-weight: 800;
+      color: #ffffff; flex-shrink: 0;
+    }
+    .form-step-sub {
+      font-size: 0.85rem; color: var(--mna-text-light);
+      margin-bottom: 1.2rem; margin-left: 2.2rem;
+    }
+    .form-step {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--mna-border);
+    }
+    .form-step:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--mna-text-lighter);
+      margin-bottom: 0.45rem;
+    }
+    .field label .req { color: var(--mna-coral); }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--mna-input-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 10px;
+      color: var(--mna-white);
+      font-size: 0.9rem;
+      transition: var(--mna-transition);
+      outline: none;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--mna-text-light); opacity: 0.5; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--mna-teal);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+      background: var(--mna-input-bg-focus);
+    }
+
+    .field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    .field select option {
+      background: var(--mna-footer-bg);
+      color: var(--mna-white);
+    }
+
+    .field textarea { resize: vertical; min-height: 90px; }
+
+    .grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .radio-group {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+    }
+    .radio-chip {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0.7rem 0.5rem;
+      border: 1px solid var(--mna-border-teal);
+      background: var(--mna-input-bg);
+      border-radius: 10px;
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--mna-text-lighter);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--mna-transition);
+    }
+    .radio-chip:hover {
+      border-color: var(--mna-border-teal-strong);
+      background: rgba(59,130,246,0.1);
+    }
+    .radio-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-chip:has(input:checked) {
+      border-color: var(--mna-teal);
+      background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(59,130,246,0.1));
+      color: var(--mna-white);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.25);
+    }
+
+    .checkbox-row {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      font-size: 0.82rem; color: var(--mna-text-light);
+      line-height: 1.55; margin-top: 0.5rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 16px; height: 16px;
+      accent-color: var(--mna-teal);
+      flex-shrink: 0; cursor: pointer;
+    }
+    .checkbox-row a { color: var(--mna-teal-hover); text-decoration: underline; }
+
+    .btn-submit {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.7rem; width: 100%;
+      padding: 1.15rem 2rem; margin-top: 1.5rem;
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      color: #ffffff; font-weight: 700; font-size: 1rem;
+      border-radius: 9999px;
+      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
+      transition: var(--mna-transition);
+      position: relative; overflow: hidden;
+    }
+    .btn-submit::before {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s ease;
+    }
+    .btn-submit:hover::before { left: 100%; }
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
+      background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
+    }
+    .btn-submit i { transition: transform 0.25s ease; }
+    .btn-submit:hover i { transform: translateX(5px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    .sidebar {
+      position: sticky; top: 100px;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .side-card {
+      border-radius: 18px;
+      padding: 1.6rem 1.5rem;
+    }
+    .side-card.primary {
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 15px 35px rgba(59,130,246,0.35);
+    }
+    .side-card.primary h3 {
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .side-card.primary p {
+      font-size: 0.85rem; color: rgba(255,255,255,0.9);
+      margin-bottom: 1rem; line-height: 1.55;
+    }
+    .side-card.primary .phone-link {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.85rem 1rem;
+      background: #ffffff; color: var(--mna-teal);
+      border-radius: 10px; font-weight: 800; font-size: 1.05rem;
+      transition: var(--mna-transition);
+    }
+    .side-card.primary .phone-link:hover {
+      background: #eff6ff; transform: translateY(-2px);
+    }
+    .side-card.primary .phone-link i { font-size: 1.1rem; }
+
+    .side-card.neutral {
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+    }
+    .side-card.neutral h3 {
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 0.5rem; color: var(--mna-white);
+    }
+    .side-card.neutral .email-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--mna-teal-hover); font-weight: 600;
+      font-size: 0.85rem; word-break: break-all;
+      transition: var(--mna-transition);
+    }
+    .side-card.neutral .email-link:hover { color: var(--mna-white); }
+
+    .side-card.success {
+      background: rgba(37,211,102,0.08);
+      border: 1px solid rgba(37,211,102,0.3);
+    }
+    .side-card.success h3 {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--mna-white); margin-bottom: 0.5rem;
+    }
+    .side-card.success h3 i { color: #25d366; }
+    .side-card.success p {
+      font-size: 0.82rem; color: var(--mna-text-light); line-height: 1.6;
+    }
+
+    /* ============================================================
+       ÉTAPES
+       ============================================================ */
+    .steps-section {
+      background: var(--mna-section-dark);
+      padding: 5rem 1.5rem;
+      transition: background 0.4s ease;
+    }
+    .section-header {
+      text-align: center; max-width: 700px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid var(--mna-border-teal);
+      color: var(--mna-teal-hover);
+      padding: 0.3rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 1.8px; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--mna-font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 0.8rem; line-height: 1.15;
+      color: var(--mna-white);
+    }
+    .section-title .accent { color: var(--mna-teal-hover); }
+    .section-subtitle { color: var(--mna-text-light); font-size: 0.95rem; }
+
+    .steps-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    .step-card {
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      transition: var(--mna-transition);
+      position: relative; overflow: hidden;
+    }
+    .step-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--mna-teal), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+    .step-card:hover::before { transform: translateX(100%); }
+    .step-card:hover {
+      border-color: var(--mna-border-teal-strong);
+      transform: translateY(-5px);
+      box-shadow: var(--mna-shadow-card);
+    }
+    .step-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .step-num-big {
+      font-family: var(--mna-font-display);
+      font-size: 1.8rem; font-weight: 800;
+      color: var(--mna-teal-hover); line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step-card h3 {
+      font-size: 0.98rem; font-weight: 700;
+      color: var(--mna-white); margin-bottom: 0.5rem;
+    }
+    .step-card p {
+      font-size: 0.82rem; color: var(--mna-text-light); line-height: 1.6;
+    }
+
+    /* ============================================================
+       TRUST STRIP
+       ============================================================ */
+    .trust-strip {
+      background: var(--mna-section-alt);
+      padding: 4rem 1.5rem;
+      transition: background 0.4s ease;
+    }
+    .trust-strip-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; text-align: center;
+    }
+    .trust-item .trust-val {
+      font-family: var(--mna-font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .trust-item .trust-lbl {
+      font-size: 0.85rem; color: var(--mna-text-lighter);
+    }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq-section {
+      background: var(--mna-section-black);
+      padding: 5rem 1.5rem;
+      transition: background 0.4s ease;
+    }
+    .faq-list {
+      max-width: 820px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .faq-item {
+      background: var(--mna-card-bg);
+      border: 1px solid var(--mna-border-teal);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: var(--mna-transition);
+    }
+    .faq-item.open {
+      border-color: var(--mna-border-teal-strong);
+      box-shadow: var(--mna-shadow-card);
+    }
+    .faq-trigger {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+      padding: 1.3rem 1.5rem;
+      text-align: left;
+      font-size: 0.98rem; font-weight: 600;
+      color: var(--mna-white);
+      transition: var(--mna-transition);
+    }
+    .faq-trigger:hover { background: rgba(59,130,246,0.06); }
+    .faq-trigger .faq-icon {
+      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid var(--mna-border-teal);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mna-teal-hover);
+      transition: var(--mna-transition);
+    }
+    .faq-item.open .faq-icon {
+      background: var(--mna-teal);
+      color: #ffffff;
+      transform: rotate(180deg);
+    }
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.open .faq-panel { max-height: 500px; }
+    .faq-panel-inner {
+      padding: 0 1.5rem 1.4rem;
+      font-size: 0.88rem; color: var(--mna-text-light);
+      line-height: 1.7;
+    }
+
+    #footer-placeholder {
+      position: relative; z-index: 1;
+      min-height: 200px;
+      background: var(--mna-section-black);
+      transition: background 0.4s ease;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .form-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .trust-strip-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .reassurance-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-devis { padding: 2.5rem 1rem; }
+      .hero-devis h1 { font-size: 2rem; }
+      .reassurance { padding: 2rem 1rem; }
+      .form-section { padding: 2.5rem 1rem 3.5rem; }
+      .devis-form { padding: 1.7rem 1.2rem; gap: 2rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .radio-group { grid-template-columns: 1fr 1fr; }
+      .steps-section, .faq-section { padding: 3rem 1rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .trust-strip { padding: 3rem 1rem; }
+      .trust-strip-inner { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .side-card { padding: 1.3rem 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       ESTIMATION — éléments propres à la page
+       ============================================================ */
+    .place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .place-grid .radio-chip { flex-direction: column; gap: 0.45rem; padding: 1rem 0.5rem; font-size: 0.85rem; }
+    .place-grid .radio-chip i { font-size: 1.3rem; color: var(--mna-teal-hover); }
+
+    .counter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .counter {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+      padding: 0.9rem 1rem; border-radius: 14px;
+      background: var(--mna-input-bg); border: 1px solid var(--mna-border-teal);
+    }
+    .counter .c-label { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--mna-white); }
+    .counter .c-label i { color: var(--mna-teal-hover); font-size: 1.1rem; }
+    .counter .c-label small { display: block; font-weight: 500; font-size: 0.75rem; color: var(--mna-text-light); }
+    .counter .c-ctrl { display: flex; align-items: center; gap: 0.4rem; direction: ltr; }
+    .counter button {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(59,130,246,0.15); color: var(--mna-white);
+      font-size: 1.1rem; font-weight: 800; border: 1px solid var(--mna-border-teal);
+    }
+    .counter button:hover { background: var(--mna-teal); }
+    .counter input {
+      width: 48px; text-align: center; font-size: 1.15rem; font-weight: 800;
+      background: transparent; border: none; color: var(--mna-white); outline: none;
+      -moz-appearance: textfield;
+    }
+    .counter input::-webkit-outer-spin-button, .counter input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .quality-grid .radio-chip { flex-direction: column; gap: 0.2rem; padding: 0.9rem 0.5rem; }
+    .quality-grid .radio-chip b { font-size: 1rem; color: var(--mna-white); }
+    .quality-grid .radio-chip small { font-size: 0.72rem; color: var(--mna-text-light); font-weight: 500; }
+    .reco { display: inline-block; margin-top: 0.2rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: rgba(239,68,68,0.18); color: #fca5a5; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; }
+
+    .days-group { grid-template-columns: repeat(3, 1fr); }
+
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .opt-card {
+      display: flex; align-items: flex-start; gap: 0.7rem; cursor: pointer;
+      padding: 0.9rem 1rem; border-radius: 12px;
+      background: var(--mna-input-bg); border: 1px solid var(--mna-border-teal);
+      transition: var(--mna-transition);
+    }
+    .opt-card:has(input:checked) { border-color: var(--mna-teal); background: rgba(59,130,246,0.14); }
+    .opt-card input { margin-top: 0.2rem; width: 17px; height: 17px; accent-color: var(--mna-teal); flex-shrink: 0; }
+    .opt-card b { display: block; font-size: 0.88rem; color: var(--mna-white); }
+    .opt-card small { font-size: 0.75rem; color: var(--mna-text-light); }
+
+    /* Carte prix */
+    .estimate-card {
+      background: linear-gradient(160deg, #111827, #0d1117);
+      border: 1px solid rgba(59,130,246,0.45);
+      border-radius: 20px; padding: 1.6rem 1.5rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      color: #ffffff; position: relative; overflow: hidden;
+    }
+    .estimate-card::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, #3b82f6, #ef4444);
+    }
+    .estimate-card .rec {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--mna-font-display); font-size: 0.72rem; letter-spacing: 0.18em;
+      color: #fca5a5; margin-bottom: 0.8rem; text-transform: uppercase;
+    }
+    .estimate-card .rec::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: blink 1.2s infinite; }
+    @keyframes blink { 50% { opacity: 0.2; } }
+    .estimate-card h3 { font-size: 1rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.4rem; }
+    .estimate-range { font-family: var(--mna-font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.3rem; }
+    .estimate-range b { color: #60a5fa; font-size: 2rem; white-space: nowrap; }
+    .estimate-range .cur { font-size: 1rem; color: #cbd5e1; }
+    .estimate-empty { color: #94a3b8; font-size: 0.9rem; padding: 0.6rem 0 0.4rem; }
+    .estimate-meta { list-style: none; margin: 1rem 0; padding: 1rem 0 0; border-top: 1px dashed rgba(148,163,184,0.3); display: grid; gap: 0.45rem; }
+    .estimate-meta li { display: flex; gap: 0.6rem; font-size: 0.84rem; color: #cbd5e1; }
+    .estimate-meta li i { color: #60a5fa; width: 16px; text-align: center; margin-top: 0.2rem; }
+    .estimate-meta li b { color: #ffffff; }
+    .estimate-note {
+      display: flex; gap: 0.6rem; align-items: flex-start;
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.35);
+      border-radius: 12px; padding: 0.8rem 0.9rem; font-size: 0.8rem; line-height: 1.55; color: #fecaca;
+    }
+    .estimate-note i { color: #ef4444; margin-top: 0.15rem; }
+
+    .included { list-style: none; display: grid; gap: 0.4rem; }
+    .included li { display: flex; gap: 0.55rem; font-size: 0.84rem; color: var(--mna-text-lighter); }
+    .included li i { color: #25d366; margin-top: 0.22rem; font-size: 0.8rem; }
+
+    .form-success {
+      display: none; text-align: center; padding: 2.5rem 1.5rem;
+      background: var(--mna-card-bg); border: 1px solid rgba(37,211,102,0.4); border-radius: 22px;
+    }
+    .form-success.show { display: block; }
+    .form-success i.big { font-size: 3rem; color: #25d366; margin-bottom: 1rem; }
+    .form-success h2 { font-family: var(--mna-font-display); font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .form-success p { color: var(--mna-text-light); max-width: 460px; margin: 0 auto 0.5rem; }
+
+    html[dir="rtl"] .form-step-sub { margin-left: 0; margin-right: 2.2rem; }
+    .mat-title { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px dashed rgba(148,163,184,0.3); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fca5a5; }
+    .mat-title + .estimate-meta { border-top: 0; margin-top: 0.5rem; padding-top: 0; }
+    .included.not li i { color: #ef4444; }
+    .mat-help { margin-top: 0.7rem; font-size: 0.8rem; color: var(--mna-text-light); }
+    [data-est-min], [data-est-max], [data-est-cams], [data-est-rec], [data-est-hdd], [data-est-cable], [data-est-cabletype], [data-est-q], .quality-grid b { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    @media (max-width: 900px) {
+      .place-grid, .quality-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .counter-row, .options-grid { grid-template-columns: 1fr; }
+      .place-grid { grid-template-columns: repeat(2, 1fr); }
+      .quality-grid { grid-template-columns: 1fr; }
+    }
+    .est-mobile { display: none; }
+    @media (max-width: 1024px) {
+      .est-mobile { display: block; }
+      .sidebar .estimate-card { display: none; }
+    }
+    .radio-group.days-group { grid-template-columns: repeat(3, 1fr) !important; }
+  </style>
+  <!-- Traduction FR / AR / EN -->
+  <script src="i18n.js"></script>
+  <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
+  <script src="components.js"></script>
+</head>
+<body>
+
+  <div class="mna-alert" id="mnaAlert">
+    ⚠️ <strong>Header/Footer non chargés.</strong> Ouvrez avec un serveur local :
+    <code>Live Server</code>, <code>python -m http.server</code> ou <code>npx serve</code>.
+  </div>
+
+  <!-- HEADER DYNAMIQUE -->
+  <div id="header-placeholder"></div>
+
+  <!-- HERO -->
+  <section class="hero-devis">
+    <div class="hero-devis-inner">
+      <div class="hero-meta">
+        <span><span data-settings-text="name">GARK</span> / Estimation</span>
+        <span class="right">Prix en direct</span>
+      </div>
+
+      <div class="hero-badge-devis">
+        <i class="fas fa-bolt"></i>
+        <span>Gratuit · Résultat immédiat</span>
+      </div>
+
+      <h1>
+        <span class="line-1">Estimez le prix</span>
+        <span class="line-2">de l'installation<span class="dot">.</span></span>
+      </h1>
+
+      <p class="lead">
+        Vous achetez le matériel, nous l'installons et le raccordons.
+        Répondez à quelques questions pour voir tout de suite le prix approximatif de l'installation
+        et la liste du matériel à acheter. Le prix final vous est donné après une visite gratuite.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORMULAIRE + ESTIMATION -->
+  <section class="form-section">
+    <div class="form-layout">
+
+      <div>
+      <form class="devis-form" id="estForm" action="#" method="POST" novalidate>
+
+        <!-- 1 : LIEU -->
+        <div class="form-step">
+          <h2 class="form-step-title"><span class="step-num">1</span> Quel est le lieu ?</h2>
+          <p class="form-step-sub">Le type de lieu nous aide à prévoir la longueur des câbles.</p>
+          <div class="place-grid">
+            <label class="radio-chip"><input type="radio" name="lieu" value="maison" checked><i class="fas fa-home"></i><span>Maison / villa</span></label>
+            <label class="radio-chip"><input type="radio" name="lieu" value="appartement"><i class="fas fa-building"></i><span>Appartement</span></label>
+            <label class="radio-chip"><input type="radio" name="lieu" value="commerce"><i class="fas fa-store"></i><span>Commerce / boutique</span></label>
+            <label class="radio-chip"><input type="radio" name="lieu" value="bureau"><i class="fas fa-briefcase"></i><span>Bureau / cabinet</span></label>
+            <label class="radio-chip"><input type="radio" name="lieu" value="entrepot"><i class="fas fa-warehouse"></i><span>Entrepôt / usine</span></label>
+            <label class="radio-chip"><input type="radio" name="lieu" value="ferme"><i class="fas fa-tractor"></i><span>Ferme / terrain</span></label>
+          </div>
+        </div>
+
+        <!-- 2 : CAMÉRAS -->
+        <div class="form-step">
+          <h2 class="form-step-title"><span class="step-num">2</span> Combien de caméras ?</h2>
+          <p class="form-step-sub">Un chiffre approximatif suffit, on vérifiera ensemble pendant la visite.</p>
+          <div class="counter-row">
+            <div class="counter">
+              <span class="c-label"><i class="fas fa-video"></i><span><span>Intérieures</span><small>Salon, magasin, bureau…</small></span></span>
+              <span class="c-ctrl">
+                <button type="button" data-step="-1" data-target="camInt" aria-label="Moins">−</button>
+                <input type="number" id="camInt" name="camInt" value="2" min="0" max="64" inputmode="numeric">
+                <button type="button" data-step="1" data-target="camInt" aria-label="Plus">+</button>
+              </span>
+            </div>
+            <div class="counter">
+              <span class="c-label"><i class="fas fa-cloud-sun"></i><span><span>Extérieures</span><small>Façade, portail, jardin…</small></span></span>
+              <span class="c-ctrl">
+                <button type="button" data-step="-1" data-target="camExt" aria-label="Moins">−</button>
+                <input type="number" id="camExt" name="camExt" value="2" min="0" max="64" inputmode="numeric">
+                <button type="button" data-step="1" data-target="camExt" aria-label="Plus">+</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 : QUALITÉ -->
+        <div class="form-step">
+          <h2 class="form-step-title"><span class="step-num">3</span> Qualité d'image</h2>
+          <p class="form-step-sub">Pour vous conseiller le matériel à acheter. Plus la qualité est haute, plus on voit les détails (visages, plaques).</p>
+          <div class="quality-grid">
+            <label class="radio-chip"><input type="radio" name="qualite" value="2"><b>2 MP</b><small>Full HD · économique</small></label>
+            <label class="radio-chip"><input type="radio" name="qualite" value="4" checked><b>4 MP</b><small>Très net</small><span class="reco">Conseillé</span></label>
+            <label class="radio-chip"><input type="radio" name="qualite" value="8"><b>4K</b><small>Ultra net · 8 MP</small></label>
+          </div>
+        </div>
+
+        <!-- 4 : ENREGISTREMENT + OPTIONS -->
+        <div class="form-step">
+          <h2 class="form-step-title"><span class="step-num">4</span> Enregistrement et autres installations</h2>
+          <p class="form-step-sub">Combien de jours de vidéo voulez-vous garder ? (pour choisir la taille du disque dur)</p>
+          <div class="field">
+            <div class="radio-group days-group">
+              <label class="radio-chip"><input type="radio" name="jours" value="7"><span>7 jours</span></label>
+              <label class="radio-chip"><input type="radio" name="jours" value="15" checked><span>15 jours</span></label>
+              <label class="radio-chip"><input type="radio" name="jours" value="30"><span>30 jours</span></label>
+            </div>
+          </div>
+          <div class="options-grid">
+            <label class="opt-card"><input type="checkbox" name="alarme"><span><b>Installer aussi une alarme</b><small>Centrale, détecteurs et sirène (fournis par vous)</small></span></label>
+            <label class="opt-card"><input type="checkbox" name="interphone"><span><b>Installer aussi un interphone vidéo</b><small>Platine et écran (fournis par vous)</small></span></label>
+          </div>
+          <p class="form-step-sub" style="margin:1rem 0 0;"><i class="fas fa-mobile-alt"></i> La configuration de l'application sur votre smartphone est toujours incluse.</p>
+        </div>
+
+        <!-- Estimation (mobile) -->
+        <div class="estimate-card est-mobile" data-est-card>
+          <div class="rec">Estimation en direct</div>
+          <h3>Prix approximatif de l'installation</h3>
+          <div class="estimate-range" data-est-range><span>Entre</span> <b data-est-min>0</b> <span>et</span> <b data-est-max>0</b> <span class="cur">DH</span></div>
+          <div class="estimate-empty" data-est-empty style="display:none;">Ajoutez au moins une caméra.</div>
+          <div class="estimate-note"><i class="fas fa-info-circle"></i><span>Prix de l'installation uniquement, matériel non compris. Le prix final est donné après la visite sur place.</span></div>
+        </div>
+
+        <!-- 5 : COORDONNÉES -->
+        <div class="form-step">
+          <h2 class="form-step-title"><span class="step-num">5</span> Recevoir l'estimation et planifier la visite</h2>
+          <p class="form-step-sub">On vous appelle pour fixer la visite gratuite et vous donner le prix final.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="prenom">Prénom <span class="req">*</span></label>
+              <input type="text" id="prenom" name="prenom" required>
+            </div>
+            <div class="field">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" name="nom">
+            </div>
+            <div class="field">
+              <label for="telephone">Téléphone <span class="req">*</span></label>
+              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email">
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="commune">Quartier ou commune</label>
+              <input type="text" id="commune" name="commune" placeholder="Ex : Fès, Saïss">
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="message">Autre chose à savoir ? (facultatif)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Ex : je veux surveiller le portail et le parking…"></textarea>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="consent" required>
+            <span>
+              J'accepte que mes données soient utilisées pour me recontacter dans le cadre
+              de ma demande, conformément à la
+              <a href="politique-confidentialite.html">politique de confidentialité</a>. <span class="req">*</span>
+            </span>
+          </label>
+          <p class="form-step-sub" id="formError" style="display:none; color:#fca5a5; margin:0.8rem 0 0;"></p>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Envoyer et demander la visite
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="form-success" id="estSuccess">
+        <i class="fas fa-check-circle big"></i>
+        <h2>Merci, c'est envoyé !</h2>
+        <p>Nous vous appelons très vite pour fixer la visite gratuite.</p>
+        <p>Pendant la visite, on mesure les distances et on vous donne le prix final.</p>
+        <a href="index.html" class="btn-submit" style="max-width:320px; margin:1.5rem auto 0;">Retour à l'accueil</a>
+      </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="estimate-card" data-est-card>
+          <div class="rec">Estimation en direct</div>
+          <h3>Prix approximatif de l'installation</h3>
+          <div class="estimate-range" data-est-range><span>Entre</span> <b data-est-min>0</b> <span>et</span> <b data-est-max>0</b> <span class="cur">DH</span></div>
+          <div class="estimate-empty" data-est-empty style="display:none;">Ajoutez au moins une caméra.</div>
+          <div class="mat-title">Matériel à acheter (à votre charge)</div>
+          <ul class="estimate-meta">
+            <li><i class="fas fa-video"></i><span><span>Caméras :</span> <b data-est-cams>4</b> <span>×</span> <b data-est-q>4 MP</b></span></li>
+            <li><i class="fas fa-hdd"></i><span><span>Enregistreur :</span> <b data-est-rec>4</b> <span>voies</span></span></li>
+            <li><i class="fas fa-database"></i><span><span>Disque dur :</span> <b data-est-hdd>2</b> <span>To</span></span></li>
+            <li><i class="fas fa-network-wired"></i><span><span>Câble :</span> <span>environ</span> <b data-est-cable>60</b> <span>m</span> <span data-est-cabletype>(RJ45)</span></span></li>
+          </ul>
+          <div class="estimate-note"><i class="fas fa-info-circle"></i><span>Prix de l'installation uniquement, matériel non compris. Le prix final est donné après la visite sur place.</span></div>
+        </div>
+
+        <div class="side-card neutral">
+          <h3>Ce qui est compris</h3>
+          <ul class="included">
+            <li><i class="fas fa-check"></i><span>Pose et fixation des caméras</span></li>
+            <li><i class="fas fa-check"></i><span>Passage et fixation des câbles</span></li>
+            <li><i class="fas fa-check"></i><span>Perçage des murs</span></li>
+            <li><i class="fas fa-check"></i><span>Raccordement et test de chaque caméra</span></li>
+            <li><i class="fas fa-check"></i><span>Installation de l'enregistreur et du disque dur</span></li>
+            <li><i class="fas fa-check"></i><span>Réglage de l'application sur votre téléphone</span></li>
+          </ul>
+          <h3 style="margin-top:1.1rem;">Non compris</h3>
+          <ul class="included not">
+            <li><i class="fas fa-times"></i><span>Le matériel : caméras, enregistreur, disque dur, câbles, goulottes, gaines</span></li>
+          </ul>
+          <p class="mat-help">Pas de souci : on vous dit exactement quoi acheter avant l'installation.</p>
+        </div>
+
+        <div class="side-card primary">
+          <h3>Vous préférez le téléphone ?</h3>
+          <p>Appelez-nous, on vous répond et on fixe la visite ensemble.</p>
+          <a href="tel:+212783281379" class="phone-link" id="sidePhoneLink">
+            <i class="fas fa-phone-alt"></i>
+            <span data-settings-text="phone">+212 7 83 28 13 79</span>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- FOOTER DYNAMIQUE -->
+  <div id="footer-placeholder"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. CHARGEMENT HEADER / FOOTER
+         ============================================================ */
+      const isFileProtocol = window.location.protocol === 'file:';
+
+      function loadComponent(id, path) {
+        const placeholder = document.getElementById(id);
+        if (!placeholder) return;
+
+        (isFileProtocol
+          ? ((window.GARK_COMPONENTS || {})[path] ? Promise.resolve(window.GARK_COMPONENTS[path]) : Promise.reject('file'))
+          : fetch(path).then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status)))
+          .then(html => {
+            placeholder.innerHTML = html;
+            placeholder.classList.add('loaded');
+            placeholder.querySelectorAll('script').forEach(oldScript => {
+              const s = document.createElement('script');
+              Array.from(oldScript.attributes).forEach(a => s.setAttribute(a.name, a.value));
+              s.appendChild(document.createTextNode(oldScript.innerHTML));
+              oldScript.parentNode.replaceChild(s, oldScript);
+            });
+          })
+          .catch(err => {
+            console.error('Erreur ' + path, err);
+            document.getElementById('mnaAlert').classList.add('show');
+          });
+      }
+
+      loadComponent('header-placeholder', 'header.html');
+      loadComponent('footer-placeholder', 'footer.html');
+
+      /* ============================================================
+         2. CHARGEMENT DYNAMIQUE DES SETTINGS (nom, tél, emails, zone)
+         ============================================================ */
+      const ROW_ID = 1;
+      const SETTINGS_CACHE_KEY = 'mna-settings-cache';
+      const SETTINGS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+
+      function getCachedSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed.timestamp || (Date.now() - parsed.timestamp) > SETTINGS_CACHE_TTL) {
+            localStorage.removeItem(SETTINGS_CACHE_KEY);
+            return null;
+          }
+          return parsed.data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setCachedSettings(data) {
+        try {
+          localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            data
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
+      function waitForMNA(callback, attempts = 0) {
+        if (window.MNA && typeof window.MNA.getClient === 'function') {
+          callback(window.MNA.getClient());
+          return;
+        }
+        if (attempts > 50) {
+          console.warn('⚠️ Estimation: window.MNA non disponible');
+          callback(null);
+          return;
+        }
+        setTimeout(() => waitForMNA(callback, attempts + 1), 100);
+      }
+
+      function applySettingsToDOM(settings) {
+        if (!settings) return;
+
+        // ✅ Remplace tous les textes marqués data-settings-text
+        document.querySelectorAll('[data-settings-text]').forEach(el => {
+          const key = el.getAttribute('data-settings-text');
+          const value = settings[key];
+          if (value && String(value).trim()) {
+            el.textContent = value;
+          }
+        });
+
+        // ✅ Met à jour les liens tel: (téléphone)
+        const cleanPhone = settings.phone
+          ? String(settings.phone).replace(/[\s.\-()]/g, '')
+          : null;
+
+        const sidePhoneLink = document.getElementById('sidePhoneLink');
+        if (sidePhoneLink && cleanPhone) {
+          sidePhoneLink.setAttribute('href', 'tel:' + cleanPhone);
+        }
+
+        // ✅ Met à jour le mailto: principal (email par défaut)
+        const sideEmailLink = document.getElementById('sideEmailLink');
+        if (sideEmailLink && settings.email) {
+          sideEmailLink.setAttribute('href', 'mailto:' + settings.email);
+        }
+
+        // ✅ Affiche l'email secondaire (email) si différent de email
+        const emailCard = document.getElementById('sideEmail2Card');
+        const emailLink = document.getElementById('sideEmail2Link');
+        const emailText = document.getElementById('sideEmail2Text');
+
+        if (emailCard && emailLink && emailText &&
+            settings.email && settings.email !== settings.email) {
+          emailCard.style.display = 'block';
+          emailText.textContent = settings.email;
+          emailLink.setAttribute('href', 'mailto:' + settings.email);
+        } else if (emailCard) {
+          emailCard.style.display = 'none';
+        }
+      }
+
+      async function loadSettings() {
+        // 1️⃣ Appliquer le cache immédiatement (évite le flash)
+        const cached = getCachedSettings();
+        if (cached) {
+          applySettingsToDOM(cached);
+        }
+
+        // 2️⃣ Fetch depuis Supabase
+        return new Promise((resolve) => {
+          waitForMNA(async (supabase) => {
+            if (!supabase) {
+              resolve(null);
+              return;
+            }
+
+            try {
+              const { data, error } = await supabase
+                .from('settings')
+                .select('name, siret, phone, email, email, zone')
+                .eq('id', ROW_ID)
+                .maybeSingle();
+
+              if (error) {
+                console.warn('⚠️ Devis: settings non chargés', error.message);
+                resolve(null);
+                return;
+              }
+
+              if (data) {
+                applySettingsToDOM(data);
+                setCachedSettings(data);
+                resolve(data);
+              } else {
+                resolve(null);
+              }
+            } catch (err) {
+              console.warn('⚠️ Devis: erreur settings', err);
+              resolve(null);
+            }
+          });
+        });
+      }
+
+      loadSettings();
+
+      /* ============================================================
+         3. ESTIMATION EN DIRECT
+         ============================================================ */
+      const T = window.GARK_TARIFS;
+      let TL = T.DEFAULTS.slice();      // liste des tarifs
+      let TM = T.index(TL);             // code -> tarif
+
+      // Longueur moyenne de câble par caméra (m) selon le lieu
+      const METRES = { maison: 15, appartement: 10, commerce: 12, bureau: 15, entrepot: 30, ferme: 40 };
+      const LIEUX = {
+        maison: 'Maison / villa', appartement: 'Appartement', commerce: 'Commerce / boutique',
+        bureau: 'Bureau / cabinet', entrepot: 'Entrepôt / usine', ferme: 'Ferme / terrain'
+      };
+
+      const form = document.getElementById('estForm');
+      const clampInt = (v) => Math.max(0, Math.min(64, parseInt(v, 10) || 0));
+
+      function readInputs() {
+        const fd = new FormData(form);
+        return {
+          lieu: fd.get('lieu') || 'maison',
+          camInt: clampInt(fd.get('camInt')),
+          camExt: clampInt(fd.get('camExt')),
+          qualite: parseInt(fd.get('qualite'), 10) || 4,
+          jours: parseInt(fd.get('jours'), 10) || 15,
+          alarme: !!fd.get('alarme'),
+          interphone: !!fd.get('interphone')
+        };
+      }
+
+      // Prix de l'INSTALLATION seulement (GARK ne vend pas le matériel)
+      function compute(inp) {
+        const P = (c) => T.price(TM, c);
+        const n = inp.camInt + inp.camExt;
+        if (n === 0) return { n: 0, total: 0, min: 0, max: 0 };
+        const mpc = METRES[inp.lieu] || 15;                 // mètres de câble moyens par caméra
+        const ip = inp.qualite !== 2;                       // 2 MP = analogique (coaxial), sinon IP (RJ45)
+
+        let total = 0;
+        total += inp.camInt * P('pose_cam_int') + inp.camExt * P('pose_cam_ext');
+        total += n * P('racc_camera');
+        total += inp.camInt * mpc * P('route_goulotte');    // intérieur : câble en goulotte
+        total += inp.camExt * mpc * P('route_direct');      // extérieur : câble fixé directement
+        total += inp.camExt * P('mur_brique');              // 1 perçage de mur par caméra extérieure
+        total += P('inst_enregistreur') + P('config_app') + P('deplacement');
+        if (inp.alarme) total += P('pose_alarme');
+        if (inp.interphone) total += P('pose_interphone');
+
+        // Matériel conseillé (acheté par le client)
+        const stockage = T.storageNeededTo([{ mp: inp.qualite, qte: n }], inp.jours);
+        return {
+          n, total: Math.round(total),
+          min: T.round100(total * 0.9), max: T.round100(total * 1.2),
+          materiel: {
+            cameras_int: inp.camInt, cameras_ext: inp.camExt,
+            qualite: { 2: '2 MP', 4: '4 MP', 8: '4K' }[inp.qualite],
+            enregistreur_voies: T.recVoies(n),
+            disque_to: T.diskTo(stockage),
+            cable_m: Math.ceil(n * mpc * 1.1 / 5) * 5,     // +10 % de marge
+            cable: ip ? 'RJ45 Cat6' : 'coaxial',
+            goulotte_m: Math.ceil(inp.camInt * mpc * 1.1 / 2) * 2
+          }
+        };
+      }
+
+      let last = { inp: readInputs(), res: null };
+
+      function render() {
+        const inp = readInputs();
+        const res = compute(inp);
+        last = { inp, res };
+        const has = res.n > 0;
+        const m = res.materiel || {};
+        const setAll = (sel, v) => document.querySelectorAll(sel).forEach(el => el.textContent = v);
+        document.querySelectorAll('[data-est-range]').forEach(el => el.style.display = has ? '' : 'none');
+        document.querySelectorAll('[data-est-empty]').forEach(el => el.style.display = has ? 'none' : '');
+        setAll('[data-est-min]', T.fmt(res.min));
+        setAll('[data-est-max]', T.fmt(res.max));
+        setAll('[data-est-cams]', res.n);
+        setAll('[data-est-q]', m.qualite || '');
+        setAll('[data-est-rec]', m.enregistreur_voies || 0);
+        setAll('[data-est-hdd]', m.disque_to || 0);
+        setAll('[data-est-cable]', m.cable_m || 0);
+        setAll('[data-est-cabletype]', m.cable === 'coaxial' ? '(coaxial)' : '(RJ45)');
+      }
+
+      form.addEventListener('input', render);
+      form.addEventListener('change', render);
+      document.querySelectorAll('.counter button').forEach(b => {
+        b.addEventListener('click', () => {
+          const input = document.getElementById(b.dataset.target);
+          input.value = clampInt((parseInt(input.value, 10) || 0) + parseInt(b.dataset.step, 10));
+          render();
+        });
+      });
+      document.querySelectorAll('.counter input').forEach(i => {
+        i.addEventListener('blur', () => { i.value = clampInt(i.value); render(); });
+      });
+
+      render();
+      waitForMNA(async (client) => {
+        const r = await T.load(client);
+        TL = r.list; TM = T.index(TL);
+        render();
+      });
+
+      /* ============================================================
+         4. ENVOI — table "devis" (source = estimation)
+         ============================================================ */
+      const tr = (s) => (window.GARK_I18N ? window.GARK_I18N.t(s) : s);
+      const errBox = document.getElementById('formError');
+      function showError(msg) { errBox.textContent = tr(msg); errBox.style.display = 'block'; }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.style.display = 'none';
+        const fd = new FormData(form);
+        const prenom = (fd.get('prenom') || '').toString().trim();
+        const tel = (fd.get('telephone') || '').toString().trim();
+        const email = (fd.get('email') || '').toString().trim();
+        if (last.res.n === 0) return showError('Ajoutez au moins une caméra.');
+        if (!prenom) return showError('Indiquez votre prénom.');
+        if (tel.replace(/\D/g, '').length < 9) return showError('Indiquez un numéro de téléphone valide.');
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Adresse email non valide.');
+        if (!document.getElementById('consent').checked) return showError('Merci d\'accepter la politique de confidentialité.');
+
+        const { inp, res } = last;
+        const qLabel = { 2: '2 MP', 4: '4 MP', 8: '4K' }[inp.qualite];
+        const opts = [];
+        if (inp.alarme) opts.push('installation alarme');
+        if (inp.interphone) opts.push('installation interphone vidéo');
+        const m = res.materiel;
+        const resume =
+          `Estimation en ligne (installation seulement, matériel fourni par le client) : ` +
+          `${inp.camInt} caméra(s) intérieure(s) + ${inp.camExt} extérieure(s), ${qLabel}, ${inp.jours} jours d'enregistrement` +
+          (opts.length ? `, ${opts.join(', ')}` : '') +
+          `. Prix estimé de l'installation : ${T.fmt(res.min)} – ${T.fmt(res.max)} DH TTC.` +
+          `\nMatériel conseillé : enregistreur ${m.enregistreur_voies} voies, disque ${m.disque_to} To, environ ${m.cable_m} m de câble ${m.cable}` +
+          (m.goulotte_m ? `, environ ${m.goulotte_m} m de goulotte` : '') + '.';
+        const userMsg = (fd.get('message') || '').toString().trim();
+
+        const base = {
+          prenom, nom: (fd.get('nom') || '').toString().trim(),
+          email, telephone: tel,
+          commune: (fd.get('commune') || '').toString().trim(),
+          projet: 'Estimation en ligne',
+          delai: 'Visite à planifier',
+          surface: res.n,
+          type_terrain: LIEUX[inp.lieu] || inp.lieu,
+          budget: `Installation : ${T.fmt(res.min)} – ${T.fmt(res.max)} DH`,
+          message: userMsg ? userMsg + '\n\n' + resume : resume,
+          status: 'new'
+        };
+        const extra = {
+          source: 'estimation',
+          estimation: Object.assign({}, inp, {
+            total: res.total, materiel: res.materiel,
+            langue: window.GARK_I18N ? window.GARK_I18N.get() : 'fr'
+          }),
+          estimation_min: res.min,
+          estimation_max: res.max
+        };
+
+        const btn = form.querySelector('.btn-submit');
+        const original = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + tr('Envoi en cours…');
+
+        const client = window.MNA ? window.MNA.getClient() : null;
+        try {
+          if (!client) throw new Error('Supabase indisponible');
+          let { error } = await client.from('devis').insert([Object.assign({}, base, extra)]);
+          // Si le script supabase-estimation.sql n'a pas encore été lancé : on envoie sans les nouveaux champs
+          if (error && (error.code === 'PGRST204' || /column/i.test(error.message || ''))) {
+            ({ error } = await client.from('devis').insert([base]));
+          }
+          if (error) throw error;
+          form.style.display = 'none';
+          document.getElementById('estSuccess').classList.add('show');
+          document.getElementById('estSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+          console.error('❌ Erreur envoi estimation :', err);
+          showError('Erreur d\'envoi. Réessayez ou appelez-nous.');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = original;
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

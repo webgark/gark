@@ -149,6 +149,16 @@
       opacity: 0; animation: fadeInUp 0.9s 0.45s ease forwards;
     }
 
+    .est-link {
+      display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem;
+      padding: 0.75rem 1.2rem; border-radius: 9999px;
+      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45);
+      color: var(--mna-white); font-weight: 700; font-size: 0.9rem;
+      transition: var(--mna-transition);
+    }
+    .est-link:hover { background: rgba(239,68,68,0.22); transform: translateY(-2px); }
+    .est-link i { color: #f87171; }
+
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
@@ -674,6 +684,7 @@
         Décrivez votre projet en 3 minutes. Un conseiller <span data-settings-text="name">GARK</span> revient vers vous sous 48 h,
         avec un devis détaillé et adapté à vos lieux.
       </p>
+      <a href="estimation.html" class="est-link"><i class="fas fa-calculator"></i> <span>Pas encore de chiffres ? Estimez le prix en ligne</span> <i class="fas fa-arrow-right"></i></a>
     </div>
   </section>
 
@@ -697,8 +708,8 @@
       <div class="reassurance-card">
         <div class="reassurance-icon"><i class="fas fa-video"></i></div>
         <div>
-          <h4>Matériel adapté</h4>
-          <p>Caméras, enregistreur et stockage choisis selon vos lieux et votre budget.</p>
+          <h4>Conseil matériel</h4>
+          <p>Nous vous disons quel matériel acheter selon vos lieux et votre budget.</p>
         </div>
       </div>
     </div>
@@ -908,7 +919,7 @@
         <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
         <div class="step-num-big">03</div>
         <h3>Visite technique gratuite</h3>
-        <p>Notre technicien se déplace pour repérer les zones à couvrir et choisir le matériel adapté.</p>
+        <p>Notre technicien se déplace pour repérer les zones à couvrir et vous conseiller le matériel à acheter.</p>
       </div>
       <div class="step-card">
         <div class="step-icon"><i class="fas fa-file-signature"></i></div>
@@ -980,12 +991,24 @@
 
       <div class="faq-item">
         <button class="faq-trigger" type="button">
+          <span>Est-ce que vous vendez le matériel ?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            Non. Nous faisons uniquement l'installation et le raccordement. Vous achetez le matériel (caméras, enregistreur, disque dur, câbles, goulottes…) et nous vous disons exactement quoi acheter avant l'installation.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button">
           <span>Sur quelle base est calculé le devis ?</span>
           <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
         </button>
         <div class="faq-panel">
           <div class="faq-panel-inner">
-            Sur la base de la visite technique : nous repérons les zones à surveiller, l'éclairage, les distances de câblage et votre connexion internet. Le devis tient compte du matériel (caméras, enregistreur, disque dur), de la main d'œuvre et de la configuration.
+            Sur la base de la visite technique : nous repérons les zones à surveiller, l'éclairage, les distances de câblage et votre connexion internet. Le devis comprend la pose, le passage des câbles, le raccordement et la configuration. Le matériel est acheté par vous.
           </div>
         </div>
       </div>

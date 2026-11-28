@@ -1231,6 +1231,13 @@ const DevisAdmin = (function () {
       renderStats();
       renderTable();
       updateConnection(true);
+
+      // Ouverture directe depuis "Devis sur place" (admin-devis.html?open=<id>)
+      const openId = new URLSearchParams(location.search).get('open');
+      if (openId && state.devis.some(x => x.id === openId)) {
+        history.replaceState(null, '', location.pathname);
+        openDevisModal(openId);
+      }
     } catch (err) {
       console.error('loadAll:', err);
       toast(err.message, 'error');
@@ -1310,9 +1317,13 @@ const DevisAdmin = (function () {
 
     tbody.innerHTML = list.map(d => {
       const statusBadge = getStatusBadge(d.status);
-      const typeBadge = d.type === 'devis'
+      const typeBadge = (d.type === 'devis'
         ? '<span class="badge done" style="margin-left:4px;"><i class="fas fa-file-invoice"></i> Devis</span>'
-        : '';
+        : '') + (d.source === 'estimation'
+        ? '<span class="badge read" style="margin-left:4px;"><i class="fas fa-calculator"></i> Estimation</span>'
+        : '') + (d.devis_terrain
+        ? '<span class="badge read" style="margin-left:4px;"><i class="fas fa-ruler-combined"></i> Relevé</span>'
+        : '');
       return `
         <tr onclick="DevisAdmin.read('${esc(d.id)}')">
           <td>${fmtDateShort(d.created_at)}</td>
@@ -1378,6 +1389,13 @@ const DevisAdmin = (function () {
         </div>`
       : '';
 
+    const estimationBlock = d.estimation_min != null ? `
+      <div class="info-item full">
+        <div class="info-label">Estimation en ligne de l'installation (prix montré au client)</div>
+        <div class="info-value">${fmtMoney(d.estimation_min)} – ${fmtMoney(d.estimation_max)} TTC</div>
+      </div>
+    ` : '';
+
     const devisInfoBlock = d.type === 'devis' ? `
       <div class="info-item">
         <div class="info-label">N° devis</div>
@@ -1435,6 +1453,7 @@ const DevisAdmin = (function () {
           <div class="info-value">${esc(d.commune || '—')} ${d.code_postal ? '(' + esc(d.code_postal) + ')' : ''}</div>
         </div>
 
+        ${estimationBlock}
         ${devisInfoBlock}
         ${messageBlock}
       </div>
@@ -1450,6 +1469,9 @@ const DevisAdmin = (function () {
       <button class="btn btn-primary btn-sm" onclick="DevisAdmin.setStatus('${esc(d.id)}', 'done')">
         <i class="fas fa-check"></i> Marquer traité
       </button>
+      <a class="btn btn-secondary btn-sm" href="admin-terrain.html?id=${encodeURIComponent(d.id)}">
+        <i class="fas fa-ruler-combined"></i> Devis sur place
+      </a>
       <button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#ef4444,#dc2626); box-shadow:0 8px 20px rgba(239,68,68,0.3);" onclick="DevisAdmin.openDevisModal('${esc(d.id)}')">
         <i class="fas fa-file-invoice-dollar"></i> ${d.type === 'devis' ? 'Modifier le devis' : 'Créer le devis'}
       </button>

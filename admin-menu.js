@@ -25,6 +25,10 @@
       { key: 'devis',    label: 'Demandes de devis', icon: 'fa-file-signature', href: 'admin-devis.html',   badge: 'devis' },
       { key: 'contacts', label: 'Messages contact',  icon: 'fa-envelope',       href: 'admin-contact.html', badge: 'contacts' }
     ]},
+    { section: 'Chiffrage', items: [
+      { key: 'terrain', label: 'Devis sur place', icon: 'fa-ruler-combined', href: 'admin-terrain.html' },
+      { key: 'tarifs',  label: 'Tarifs',          icon: 'fa-tags',           href: 'admin-tarifs.html' }
+    ]},
     { section: 'Système', items: [
       { key: 'settings', label: 'Paramètres',   icon: 'fa-cog',               href: 'admin-parametres.html' },
       { key: 'site',     label: 'Voir le site', icon: 'fa-external-link-alt', href: 'index.html', external: true }

@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devis sur place · GARK</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Placeholder temporaire (remplacé par config.js) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 1️⃣ Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2️⃣ Config -->
+  <script src="config.js"></script>
+
+  <!-- Grille de tarifs -->
+  <script src="tarifs.js"></script>
+
+  <!-- 3️⃣ 🔒 GARDE D'AUTHENTIFICATION -->
+  <script>
+    (function () {
+      'use strict';
+      const LOGIN_PAGE = 'login.html';
+
+      document.documentElement.style.visibility = 'hidden';
+
+      async function checkAuth() {
+        const client = window.MNA && window.MNA.getClient();
+        if (!client) {
+          console.error('❌ Client Supabase indisponible');
+          window.location.replace(LOGIN_PAGE);
+          return;
+        }
+
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+
+          if (error || !session || !session.user) {
+            console.warn('🔒 Non connecté → redirection login');
+            window.location.replace(LOGIN_PAGE);
+            return;
+          }
+
+          const { data: profile } = await client
+            .from('profiles')
+            .select('role, is_active')
+            .eq('id', session.user.id)
+            .maybeSingle();
+
+          if (profile && profile.is_active === false) {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE);
+            return;
+          }
+
+          if (profile && profile.role && profile.role !== 'admin') {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE);
+            return;
+          }
+
+          console.log('✅ Auth OK :', session.user.email);
+
+          document.documentElement.style.visibility = '';
+          window.__MNA_AUTH_OK__ = true;
+          document.dispatchEvent(new Event('mna-auth-ok'));
+
+        } catch (err) {
+          console.error('❌ Auth error:', err);
+          window.location.replace(LOGIN_PAGE);
+        }
+      }
+
+      checkAuth();
+    })();
+  </script>
+
+  <style>
+    :root {
+      --navy: #1f2937;
+      --navy-dark: #111827;
+      --navy-deep: #0d1117;
+      --navy-black: #07090c;
+      --teal: #3b82f6;
+      --teal-light: #60a5fa;
+      --gold: #ef4444;
+      --coral: #eb4046;
+      --green: #25d366;
+      --white: #ffffff;
+      --text-light: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(59,130,246,0.2);
+      --font: 'Manrope', system-ui, sans-serif;
+      --font-display: 'Chakra Petch', system-ui, sans-serif;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding: 2rem 1.5rem 4rem;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: var(--font); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.4); border-radius: 4px; }
+
+    /* HEADER */
+    .top-header {
+      max-width: 1200px; margin: 0 auto 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+
+    /* ⭐ LOGO DYNAMIQUE */
+    .brand .logo-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--font-display);
+      font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+      overflow: hidden;
+      padding: 4px;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .brand .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: inherit;
+    }
+    .brand .logo-icon.has-image {
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .brand h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .brand span { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal-light); }
+
+    .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: 9999px;
+      font-weight: 700; font-size: 0.85rem;
+      transition: var(--transition); cursor: pointer;
+      border: none; font-family: var(--font); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.5);
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--teal); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.8rem;
+    }
+    .btn-ghost:hover { background: rgba(59,130,246,0.1); border-color: var(--teal); color: var(--white); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+    .btn-icon {
+      width: 34px; height: 34px;
+      padding: 0; justify-content: center; border-radius: 9px;
+    }
+    .btn-danger { color: var(--coral) !important; }
+    .btn-danger:hover { background: rgba(235,64,70,0.15) !important; border-color: var(--coral) !important; }
+
+    .connection-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; color: #4ade80;
+    }
+    .connection-badge i { font-size: 0.5rem; }
+    .connection-badge.offline {
+      background: rgba(235,64,70,0.1);
+      border-color: rgba(235,64,70,0.3);
+      color: #ff8b8f;
+    }
+
+    /* LOADER */
+    .global-loader {
+      position: fixed; inset: 0;
+      background: rgba(7,9,12,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .global-loader.active { display: flex; }
+    .global-loader .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgba(59,130,246,0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: linear-gradient(160deg, rgba(31,41,55,0.7), rgba(13,17,23,0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card:hover {
+      border-color: rgba(59,130,246,0.5);
+      transform: translateY(-3px);
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 40%; height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+    }
+    .stat-card .stat-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.3);
+      color: var(--teal-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+    .stat-card .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.8rem; font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--teal-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.03em;
+    }
+    .stat-card .stat-label {
+      font-size: 0.78rem; color: var(--text-light); font-weight: 500;
+    }
+
+    /* FILTERS */
+    .filters-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+    .filter-btn:hover { background: rgba(59,130,246,0.1); border-color: var(--teal); color: var(--white); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      border-color: var(--teal);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+    .filter-btn .count {
+      background: rgba(255,255,255,0.15);
+      padding: 0.1rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+    }
+    .filter-btn.active .count {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 320px;
+    }
+    .search-wrap i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal-light);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.4rem;
+      background: rgba(7,9,12,0.5);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      color: var(--white);
+      font-size: 0.85rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+    }
+
+    /* TABLE */
+    .card {
+      background: rgba(31,41,55,0.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.2rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .card-header h2 i { color: var(--teal-light); }
+
+    .table-wrap { overflow-x: auto; margin: 0 -0.4rem; padding: 0 0.4rem; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 800px;
+    }
+    table.data-table thead { border-bottom: 1px solid var(--border); }
+    table.data-table th {
+      text-align: left;
+      padding: 0.8rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 0.9rem 0.7rem;
+      border-bottom: 1px solid rgba(59,130,246,0.08);
+      color: var(--text-light);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr {
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    table.data-table tbody tr:hover {
+      background: rgba(59,130,246,0.05);
+    }
+    table.data-table td strong { color: var(--white); font-weight: 600; }
+
+    .actions-cell { display: flex; gap: 0.4rem; justify-content: flex-end; }
+
+    /* BADGE */
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge.new { background: rgba(239,68,68,0.15); color: var(--gold); }
+    .badge.read { background: rgba(59,130,246,0.15); color: var(--teal-light); }
+    .badge.done { background: rgba(37,211,102,0.15); color: #4ade80; }
+    .badge.rejected { background: rgba(235,64,70,0.15); color: #ff8b8f; }
+
+    /* EMPTY */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+    .empty-state i {
+      font-size: 2.5rem; opacity: 0.4; margin-bottom: 1rem;
+    }
+    .empty-state p { font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .empty-state small { font-size: 0.78rem; opacity: 0.7; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(7,9,12,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      padding: 2rem 1rem;
+      overflow-y: auto;
+      justify-content: center; align-items: flex-start;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      width: 100%; max-width: 700px;
+      background: var(--navy-deep);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      margin: auto;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 1.2rem; margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .modal-header h2 i { color: var(--teal-light); }
+    .modal-close {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-light);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+    .modal-close:hover { background: rgba(235,64,70,0.15); color: #ff8b8f; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .info-item {
+      background: rgba(7,9,12,0.4);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .info-item.full { grid-column: 1 / -1; }
+    .info-item .info-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .info-item .info-value {
+      font-size: 0.92rem;
+      color: var(--white);
+      word-break: break-word;
+    }
+    .info-item .info-value a {
+      color: var(--teal-light);
+      transition: var(--transition);
+    }
+    .info-item .info-value a:hover { color: var(--white); text-decoration: underline; }
+
+    .info-item .info-message {
+      background: rgba(59,130,246,0.06);
+      border-left: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      color: var(--text-light);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-top: 0.4rem;
+      white-space: pre-wrap;
+    }
+
+    .modal-actions {
+      display: flex; gap: 0.7rem; justify-content: flex-end;
+      padding-top: 1.5rem; margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      z-index: 10000;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .toast {
+      background: rgba(31,41,55,0.95);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: var(--white); font-size: 0.85rem; font-weight: 500;
+      min-width: 260px; max-width: 380px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 0.7rem;
+      animation: toastIn 0.3s ease;
+      backdrop-filter: blur(20px);
+    }
+    @keyframes toastIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--coral); }
+    .toast.warning { border-left-color: var(--gold); }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--coral); }
+    .toast.warning i { color: var(--gold); }
+
+    @media (max-width: 700px) {
+      body { padding: 1.5rem 1rem 3rem; }
+      .card { padding: 1.2rem 1rem; }
+      .modal { padding: 1.5rem 1.2rem; }
+      .top-header { flex-direction: column; align-items: flex-start; }
+      .info-grid { grid-template-columns: 1fr; }
+      .search-wrap { max-width: 100%; }
+    }
+
+    /* ============================================================
+       DEVIS SUR PLACE
+       ============================================================ */
+    .page-intro { color: var(--text-muted); font-size: 0.88rem; margin: -1rem 0 1.5rem; max-width: 760px; }
+    .advice { padding: 0.7rem 0.85rem; border-radius: 10px; background: rgba(59,130,246,0.08); border: 1px dashed var(--border); font-weight: 700; font-size: 0.9rem; }
+    .mat-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 0.6rem; }
+    .mat-list li { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(7,9,12,0.45); border: 1px solid var(--border); font-size: 0.88rem; }
+    .mat-list li b { color: var(--teal-light); min-width: 54px; }
+    .grid { display: grid; gap: 0.9rem; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .fld label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .fld input, .fld select, .fld textarea {
+      width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px;
+      background: rgba(7,9,12,0.6); border: 1px solid var(--border);
+      color: var(--white); font-size: 0.92rem; outline: none;
+    }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(59,130,246,0.18); }
+    .fld select option { background: #111827; }
+    .fld .unit { position: relative; }
+    .fld .unit input { padding-right: 2.6rem; }
+    .fld .unit span { position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: var(--text-muted); pointer-events: none; }
+    .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+    .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(7,9,12,0.6); border: 1px solid var(--border); flex-wrap: wrap; }
+    .seg button { padding: 0.5rem 0.85rem; border-radius: 8px; color: var(--text-light); font-weight: 700; font-size: 0.82rem; }
+    .seg button.on { background: var(--teal); color: #fff; }
+
+    .est-box {
+      display: none; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 12px;
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.35); font-size: 0.86rem;
+    }
+    .est-box.show { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .est-box b { color: var(--teal-light); }
+
+    /* Caméras */
+    .cam-list { display: grid; gap: 1rem; }
+    .cam {
+      border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem;
+      background: rgba(7,9,12,0.45); position: relative;
+    }
+    .cam-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .cam-num {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--teal), #1d4ed8); font-weight: 800; font-family: var(--font-display);
+    }
+    .cam-head input { flex: 1; min-width: 160px; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(7,9,12,0.6); border: 1px solid var(--border); color: var(--white); font-weight: 700; outline: none; }
+    .cam-head .cam-sub { font-size: 0.8rem; color: var(--teal-light); font-weight: 700; white-space: nowrap; }
+    .cam-tools { display: flex; gap: 0.3rem; }
+    .cam-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 0.8rem; }
+    .chk { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--text-light); margin-right: 1rem; cursor: pointer; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--teal); }
+    .fld label.chk { display: inline-flex; text-transform: none; letter-spacing: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-light); margin: 0 1.2rem 0.4rem 0; }
+    .cam-opts { display: flex; flex-wrap: wrap; align-items: center; min-height: 44px; }
+    .walls, .walls + button { max-width: 560px; }
+    .g3 > .btn { justify-self: start; }
+    .mix { display: none; }
+    .mix.show { display: grid; }
+    .walls { display: grid; gap: 0.5rem; }
+    .wall { display: grid; grid-template-columns: 1fr 110px 34px; gap: 0.5rem; align-items: end; }
+    .sub-title { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin: 0.4rem 0 0.4rem; }
+
+    /* Lignes */
+    table.lines { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table.lines th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--border); }
+    table.lines td { padding: 0.35rem 0.4rem; border-bottom: 1px solid rgba(59,130,246,0.08); vertical-align: middle; }
+    table.lines td.num, table.lines th.num { text-align: right; white-space: nowrap; }
+    table.lines input { width: 100%; padding: 0.45rem 0.55rem; border-radius: 8px; background: rgba(7,9,12,0.6); border: 1px solid var(--border); color: var(--white); font-size: 0.86rem; outline: none; }
+    table.lines input.num { text-align: right; }
+    table.lines tr.edited input.pu { border-color: var(--gold); }
+    table.lines .cat { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .totals { margin-top: 1rem; margin-left: auto; max-width: 380px; display: grid; gap: 0.45rem; }
+    .totals div { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-light); }
+    .totals div.big { font-size: 1.25rem; font-weight: 800; color: var(--white); padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    .totals div.big span:last-child { color: var(--teal-light); }
+
+    .save-bar {
+      position: sticky; bottom: 0; z-index: 50; margin-top: 1rem;
+      display: flex; gap: 0.7rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding: 0.9rem 1.1rem; border-radius: 16px;
+      background: rgba(17,24,39,0.96); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+    }
+    .save-bar .sum { font-size: 0.9rem; color: var(--text-light); }
+    .save-bar .sum b { font-size: 1.2rem; color: var(--white); }
+    .save-bar .acts { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .draft-note { font-size: 0.75rem; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .g4, .cam-row { grid-template-columns: repeat(2, 1fr); }
+      .grid > [style*="span"], .cam-row > [style*="span"] { grid-column: 1 / -1 !important; }
+      .g3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .g2, .g3 { grid-template-columns: 1fr; }
+      table.lines .hide-sm { display: none; }
+      table.lines thead { display: none; }
+      table.lines, table.lines tbody { display: block; }
+      table.lines tr { display: block; }
+      table.lines tr[data-key] { display: grid; grid-template-columns: 1fr 1fr 1fr 34px; gap: 0.45rem; align-items: end; padding: 0.6rem 0; border-bottom: 1px solid rgba(59,130,246,0.12); }
+      table.lines tr[data-key] td { border: 0; padding: 0; text-align: left !important; }
+      table.lines tr[data-key] td:first-child { grid-column: 1 / -1; }
+      table.lines td[data-l]::before { content: attr(data-l); display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
+      table.lines tr[data-key] td.num span, table.lines tr[data-key] td.num b { display: inline-block; padding: 0.45rem 0; }
+      table.lines input.num { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader">
+  <div class="spinner"></div>
+  <p>Chargement…</p>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <div class="brand">
+      <div class="logo-icon" id="adminLogoIcon">
+        <span id="adminLogoFallback">GK</span>
+        <img id="adminLogoImg" src="" alt="GARK" style="display:none;">
+      </div>
+      <div>
+        <h1 data-brand-name>GARK</h1>
+        <span>Admin · Devis sur place</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="connection-badge" id="connectionBadge">
+        <i class="fas fa-circle"></i>
+        <span>Supabase</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="Terrain.reset()">
+        <i class="fas fa-plus"></i> Nouveau relevé
+      </button>
+      <a href="admin-tarifs.html" class="btn btn-secondary btn-sm">
+        <i class="fas fa-tags"></i> Tarifs
+      </a>
+    </div>
+  </div>
+
+  <p class="page-intro">
+    À remplir chez le client pendant la visite : pour chaque caméra, notez l'emplacement, la distance jusqu'à
+    l'enregistreur, le passage du câble et les murs à percer. Le devis (installation seulement, TTC) se calcule
+    tout seul avec vos tarifs, et la liste du matériel que le client doit acheter se prépare en même temps.
+  </p>
+
+  <!-- 1. CLIENT -->
+  <div class="card">
+    <div class="card-header"><h2><i class="fas fa-user"></i> 1. Client</h2></div>
+    <div class="fld" style="margin-bottom:1rem;">
+      <label for="demandeSelect">Partir d'une demande reçue (facultatif)</label>
+      <select id="demandeSelect">
+        <option value="">— Nouveau client (aucune demande) —</option>
+      </select>
+    </div>
+    <div class="grid g3">
+      <div class="fld"><label for="cPrenom">Prénom</label><input id="cPrenom"></div>
+      <div class="fld"><label for="cNom">Nom</label><input id="cNom"></div>
+      <div class="fld"><label for="cTel">Téléphone</label><input id="cTel" type="tel"></div>
+      <div class="fld"><label for="cEmail">Email</label><input id="cEmail" type="email"></div>
+      <div class="fld"><label for="cCommune">Quartier / commune</label><input id="cCommune"></div>
+      <div class="fld"><label for="cLieu">Type de lieu</label>
+        <select id="cLieu">
+          <option>Maison / villa</option><option>Appartement</option><option>Commerce / boutique</option>
+          <option>Bureau / cabinet</option><option>Entrepôt / usine</option><option>Ferme / terrain</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="fld" style="grid-column:1/-1;"><label for="cAdresse">Adresse du chantier</label><input id="cAdresse"></div>
+    </div>
+    <div class="est-box" id="estBox">
+      <span id="estText"></span>
+      <button class="btn btn-ghost btn-sm" onclick="Terrain.fromEstimation()"><i class="fas fa-magic"></i> Pré-remplir les caméras</button>
+    </div>
+  </div>
+
+  <!-- 2. INSTALLATION -->
+  <div class="card">
+    <div class="card-header"><h2><i class="fas fa-server"></i> 2. Installation</h2></div>
+    <div class="grid g4">
+      <div class="fld">
+        <label>Technologie</label>
+        <div class="seg" id="techSeg">
+          <button type="button" data-v="ip" class="on">IP (RJ45)</button>
+          <button type="button" data-v="analog">Analogique (coaxial)</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label for="gJours">Jours d'enregistrement</label>
+        <select id="gJours"><option value="7">7 jours</option><option value="15" selected>15 jours</option><option value="30">30 jours</option></select>
+      </div>
+      <div class="fld">
+        <label>Enregistreur conseillé</label>
+        <div class="advice" id="recHint">—</div>
+      </div>
+      <div class="fld">
+        <label>Disque dur conseillé</label>
+        <div class="advice" id="hddHint">—</div>
+      </div>
+      <div class="fld">
+        <label for="gDepl">Déplacement</label>
+        <div class="unit"><input id="gDepl" type="number" min="0" step="10"><span>DH</span></div>
+      </div>
+      <div class="fld cam-opts" style="grid-column: span 3; align-self:end;">
+        <label class="chk"><input type="checkbox" id="gInstRec" checked> Installation de l'enregistreur et du disque</label>
+        <label class="chk"><input type="checkbox" id="gConfig" checked> Configuration + application smartphone</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CAMÉRAS -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-video"></i> 3. Caméras <span id="camCount" style="color:var(--teal-light);"></span></h2>
+      <button class="btn btn-primary btn-sm" onclick="Terrain.addCam()"><i class="fas fa-plus"></i> Ajouter une caméra</button>
+    </div>
+    <div class="cam-list" id="camList"></div>
+  </div>
+
+  <!-- 4. AUTRES ARTICLES -->
+  <div class="card">
+    <div class="card-header"><h2><i class="fas fa-boxes"></i> 4. Autres articles</h2></div>
+    <div class="grid g3" style="align-items:end;">
+      <div class="fld" style="grid-column: span 2;">
+        <label for="extraSelect">Ajouter un article du tarif</label>
+        <select id="extraSelect"></select>
+      </div>
+      <button class="btn btn-secondary" onclick="Terrain.addExtra()"><i class="fas fa-plus"></i> Ajouter</button>
+    </div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-ghost btn-sm" onclick="Terrain.addFree()"><i class="fas fa-pen"></i> Ajouter une ligne libre</button>
+    </div>
+  </div>
+
+  <!-- MATÉRIEL À ACHETER PAR LE CLIENT -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-shopping-cart"></i> Matériel à acheter par le client</h2>
+      <button class="btn btn-ghost btn-sm" onclick="Terrain.materialToNotes()"><i class="fas fa-paste"></i> Mettre dans les notes du devis</button>
+    </div>
+    <ul class="mat-list" id="matList"></ul>
+    <p class="hint">Quantités de câble et de goulotte avec 10 % de marge. Ce matériel n'est pas facturé par GARK.</p>
+  </div>
+
+  <!-- 5. LIGNES -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-file-invoice-dollar"></i> 5. Lignes du devis : installation (prix TTC)</h2>
+      <button class="btn btn-ghost btn-sm" onclick="Terrain.resetPrices()" title="Remettre les prix du tarif"><i class="fas fa-undo"></i> Prix du tarif</button>
+    </div>
+    <div class="table-wrap">
+      <table class="lines">
+        <thead><tr>
+          <th>Désignation</th><th class="num" style="width:80px;">Qté</th><th class="num hide-sm" style="width:60px;">Unité</th>
+          <th class="num" style="width:120px;">PU TTC</th><th class="num" style="width:120px;">Total TTC</th><th style="width:40px;"></th>
+        </tr></thead>
+        <tbody id="linesBody"></tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:1rem;">
+      <div class="fld"><label for="gRemise">Remise</label><div class="unit"><input id="gRemise" type="number" min="0" step="50" value="0"><span>DH</span></div></div>
+      <div class="fld" style="grid-column: span 2;"><label for="gNotes">Notes pour le client (apparaissent sur le devis)</label><textarea id="gNotes" rows="4" placeholder="Ex : matériel fourni par le client, délai d'installation 2 jours…"></textarea></div>
+    </div>
+    <div class="totals">
+      <div><span>Total HT</span><span id="tHT">0 DH</span></div>
+      <div><span>TVA 20 %</span><span id="tTVA">0 DH</span></div>
+      <div class="big"><span>Total TTC</span><span id="tTTC">0 DH</span></div>
+    </div>
+  </div>
+
+  <div class="save-bar">
+    <div>
+      <div class="sum">Total TTC : <b id="barTotal">0 DH</b></div>
+      <div class="draft-note" id="draftNote">Brouillon gardé sur cet appareil.</div>
+    </div>
+    <div class="acts">
+      <a class="btn btn-secondary" id="openDevisBtn" href="#" style="display:none;"><i class="fas fa-file-pdf"></i> Ouvrir le devis (PDF)</a>
+      <button class="btn btn-primary" id="saveBtn" onclick="Terrain.save()"><i class="fas fa-save"></i> Enregistrer le devis</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ============================================================
+   ⭐ LOGO DYNAMIQUE depuis Supabase (à charger AVANT ContactAdmin)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const SETTINGS_CACHE_KEY = 'mna-settings-cache';
+  const SETTINGS_CACHE_TTL = 5 * 60 * 1000;
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getInitials(name) {
+    const parts = String(name || 'GARK')
+      .replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
+    return parts.length > 1
+      ? parts.map(p => p[0]).slice(0, 2).join('').toUpperCase()
+      : String(name || 'GK').substring(0, 2).toUpperCase();
+  }
+
+  function getCachedSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed.timestamp || (Date.now() - parsed.timestamp) > SETTINGS_CACHE_TTL) {
+        localStorage.removeItem(SETTINGS_CACHE_KEY);
+        return null;
+      }
+      return parsed.data;
+    } catch (e) { return null; }
+  }
+
+  function setCachedSettings(data) {
+    try {
+      localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify({
+        timestamp: Date.now(), data
+      }));
+    } catch (e) {}
+  }
+
+  function applyBrand(settings) {
+    if (!settings) return;
+
+    const name = settings.name || 'GARK';
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    let logoUrl = settings.logo_url || '';
+    if (theme === 'dark' && settings.logo_dark_url) {
+      logoUrl = settings.logo_dark_url;
+    }
+
+    const icon  = document.getElementById('adminLogoIcon');
+    const img   = document.getElementById('adminLogoImg');
+    const fb    = document.getElementById('adminLogoFallback');
+    if (!icon || !img || !fb) return;
+
+    // Nom du site
+    document.querySelectorAll('[data-brand-name]').forEach(el => {
+      el.textContent = name;
+    });
+
+    if (logoUrl && String(logoUrl).trim()) {
+      // Image disponible
+      img.src = logoUrl;
+      img.alt = name;
+      img.style.display = 'block';
+      fb.style.display = 'none';
+      icon.classList.add('has-image');
+      img.onerror = () => {
+        img.style.display = 'none';
+        img.src = '';
+        fb.style.display = 'inline';
+        fb.textContent = getInitials(name);
+        icon.classList.remove('has-image');
+      };
+    } else {
+      // Fallback initiales
+      img.style.display = 'none';
+      img.src = '';
+      fb.style.display = 'inline';
+      fb.textContent = getInitials(name);
+      icon.classList.remove('has-image');
+    }
+  }
+
+  async function loadBrand() {
+    // 1. Cache (immédiat)
+    const cached = getCachedSettings();
+    if (cached) applyBrand(cached);
+
+    // 2. Supabase
+    const client = window.MNA && window.MNA.getClient ? window.MNA.getClient() : null;
+    if (!client) return;
+
+    try {
+      const { data, error } = await client
+        .from('settings')
+        .select('name, logo_url, logo_dark_url')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (error) {
+        console.warn('⚠️ Brand: settings error', error.message);
+        return;
+      }
+      if (data) {
+        applyBrand(data);
+        setCachedSettings(data);
+        console.log('✅ Brand chargé:', data.logo_url || '(initiales)');
+      }
+    } catch (err) {
+      console.warn('⚠️ Brand error:', err);
+    }
+  }
+
+  // Réagir au changement de thème
+  const themeObserver = new MutationObserver(() => {
+    const c = getCachedSettings();
+    if (c) applyBrand(c);
+  });
+
+  // Sync entre onglets
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'mna-settings-updated' || e.key === SETTINGS_CACHE_KEY) {
+      const c = getCachedSettings();
+      if (c) applyBrand(c);
+    }
+  });
+
+  function start() {
+    loadBrand();
+    themeObserver.observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+
+/* ============================================================
+   DEVIS SUR PLACE — logique
+   ============================================================ */
+const Terrain = (function () {
+  'use strict';
+
+  const T = window.GARK_TARIFS;
+  const supabase = window.MNA && window.MNA.getClient ? window.MNA.getClient() : null;
+  const DRAFT_KEY = 'gark-terrain-draft';
+  const MP = { '2mp': 2, '4mp': 4, '4k': 8 };
+  const QLABEL = { '2mp': '2 MP', '4mp': '4 MP', '4k': '4K' };
+  const ROUTES = { direct: 'Fixé directement', goulotte: 'Goulotte', gaine: 'Gaine', enterre: 'Enterré', mixte: 'Mixte' };
+  const WALLS = { placo: 'Plâtre / placo', brique: 'Brique', beton: 'Béton', pierre: 'Pierre' };
+  const METRES = { 'Maison / villa': 15, 'Appartement': 10, 'Commerce / boutique': 12, 'Bureau / cabinet': 15, 'Entrepôt / usine': 30, 'Ferme / terrain': 40 };
+  const LIEU_FROM_EST = { maison: 'Maison / villa', appartement: 'Appartement', commerce: 'Commerce / boutique', bureau: 'Bureau / cabinet', entrepot: 'Entrepôt / usine', ferme: 'Ferme / terrain' };
+
+  let TL = T.DEFAULTS.slice();
+  let TM = T.index(TL);
+  let demandes = [];
+  let uid = 1;
+
+  function blank() {
+    return {
+      demandeId: null, devisNumero: null,
+      client: { prenom: '', nom: '', telephone: '', email: '', commune: '', adresse: '', lieu: 'Maison / villa' },
+      tech: 'ip', jours: 15, depl: null, instRec: true, config: true,
+      cams: [], extras: [], free: [], overrides: {}, remise: 0, notes: 'Prix de l\'installation uniquement : le matériel est fourni par le client.'
+    };
+  }
+  let S = blank();
+
+  /* ---------- utilitaires ---------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const money = (x) => (Number(x) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' DH';
+  const P = (code) => T.price(TM, code);
+  const label = (code) => (TM[code] ? TM[code].label : code);
+
+  function toast(message, type = 'success') {
+    const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${esc(message)}</span>`;
+    $('toastContainer').appendChild(el);
+    setTimeout(() => { el.style.transition = 'all 0.3s ease'; el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 4000);
+  }
+  function loader(on) { $('globalLoader').classList.toggle('active', !!on); }
+  function connection(ok) { const b = $('connectionBadge'); if (b) b.classList.toggle('offline', !ok); }
+
+  function newCam(over) {
+    return Object.assign({
+      id: uid++, nom: '', pos: 'ext', q: '4mp', audio: false, couleur: false,
+      dist: 15, cable: '', route: 'goulotte', mix: { goulotte: 0, gaine: 0, enterre: 0 },
+      walls: []
+    }, over || {});
+  }
+  const camCable = (c) => c.cable || (S.tech === 'ip' ? 'rj45' : 'coax');
+
+  /* ---------- calcul des lignes ---------- */
+  function compute() {
+    const L = [];
+    const add = (key, code, qte, cat, unite) => {
+      if (!qte) return;
+      const ex = L.find(l => l.key === key);
+      if (ex) { ex.qte = r2(ex.qte + qte); return; }
+      L.push({ key, code, cat, qte: r2(qte), unite: unite || (TM[code] ? TM[code].unite : 'u'), desc: label(code), base: P(code) });
+    };
+    const n = S.cams.length;
+
+    // Pose et raccordement des caméras
+    S.cams.forEach(c => add('pose_cam_' + c.pos, 'pose_cam_' + c.pos, 1, 'Caméras'));
+    add('racc_camera', 'racc_camera', n, 'Caméras');
+
+    // Passage des câbles et perçage des murs
+    S.cams.forEach(c => {
+      const d = Math.max(0, num(c.dist));
+      if (c.route === 'mixte') {
+        const g = num(c.mix.goulotte), ga = num(c.mix.gaine), e = num(c.mix.enterre);
+        add('route_goulotte', 'route_goulotte', g, 'Câblage');
+        add('route_gaine', 'route_gaine', ga, 'Câblage');
+        add('route_enterre', 'route_enterre', e, 'Câblage');
+        add('route_direct', 'route_direct', Math.max(0, d - g - ga - e), 'Câblage');
+      } else {
+        add('route_' + c.route, 'route_' + c.route, d, 'Câblage');
+      }
+      c.walls.forEach(w => add('mur_' + w.type, 'mur_' + w.type, Math.max(0, parseInt(w.nb, 10) || 0), 'Câblage'));
+    });
+
+    // Enregistreur et configuration
+    if (n && S.instRec) add('inst_enregistreur', 'inst_enregistreur', 1, 'Enregistreur et réglages');
+    if (n && S.config) add('config_app', 'config_app', 1, 'Enregistreur et réglages');
+
+    renderMaterial();
+
+    // Autres articles du tarif
+    S.extras.forEach((x, i) => {
+      if (!TM[x.code]) return;
+      L.push({ key: 'extra:' + i, code: x.code, cat: 'Autres', qte: num(x.qte), unite: TM[x.code].unite, desc: label(x.code), base: P(x.code), extraIdx: i });
+    });
+
+    // Déplacement
+    const depl = S.depl == null ? P('deplacement') : num(S.depl);
+    if (depl > 0) L.push({ key: 'deplacement', code: 'deplacement', cat: 'Autres', qte: 1, unite: 'forfait', desc: label('deplacement'), base: depl, fixed: true });
+
+    // Prix modifiés à la main
+    L.forEach(l => {
+      const o = S.overrides[l.key];
+      l.pu = (o && o.pu != null && !l.fixed) ? num(o.pu) : l.base;
+      if (o && o.desc) l.desc = o.desc;
+      l.edited = !!(o && o.pu != null && !l.fixed && num(o.pu) !== l.base);
+    });
+
+    // Lignes libres
+    S.free.forEach((f, i) => L.push({ key: 'free:' + i, cat: 'Autres', qte: num(f.qte), unite: f.unite || 'u', desc: f.desc, pu: num(f.pu), base: num(f.pu), freeIdx: i }));
+
+    L.forEach(l => { l.total = r2(l.qte * l.pu); });
+    return L;
+  }
+
+  /* ---------- matériel à acheter par le client ---------- */
+  function material() {
+    const n = S.cams.length;
+    const byModel = {};
+    S.cams.forEach(c => {
+      const k = `Caméra ${c.pos === 'ext' ? 'extérieure' : 'intérieure'} ${QLABEL[c.q]}` + (c.couleur ? ', vision de nuit couleur' : '') + (c.audio ? ', micro' : '');
+      byModel[k] = (byModel[k] || 0) + 1;
+    });
+    const byMp = {};
+    S.cams.forEach(c => { byMp[MP[c.q]] = (byMp[MP[c.q]] || 0) + 1; });
+    const needTo = T.storageNeededTo(Object.keys(byMp).map(k => ({ mp: +k, qte: byMp[k] })), S.jours);
+    const cable = { rj45: 0, coax: 0 };
+    let goulotte = 0, gaine = 0;
+    S.cams.forEach(c => {
+      const d = Math.max(0, num(c.dist));
+      cable[camCable(c)] += d;
+      if (c.route === 'goulotte') goulotte += d;
+      if (c.route === 'gaine' || c.route === 'enterre') gaine += d;
+      if (c.route === 'mixte') { goulotte += num(c.mix.goulotte); gaine += num(c.mix.gaine) + num(c.mix.enterre); }
+    });
+    const marge = (m) => Math.ceil(m * 1.1);
+    const items = [];
+    Object.keys(byModel).forEach(k => items.push([byModel[k], k]));
+    if (n) {
+      const ip = S.cams.some(c => camCable(c) === 'rj45');
+      items.push([1, `Enregistreur ${ip ? 'NVR' : 'DVR'} ${T.recVoies(n)} voies` + (ip ? ' (PoE de préférence)' : '')]);
+      items.push([1, `Disque dur ${T.diskTo(needTo)} To (vidéosurveillance)`]);
+    }
+    if (cable.rj45) items.push([marge(cable.rj45) + ' m', 'Câble réseau RJ45 Cat6 + connecteurs RJ45']);
+    if (cable.coax) items.push([marge(cable.coax) + ' m', 'Câble coaxial + alimentation, connecteurs BNC et alimentation 12 V']);
+    if (goulotte) items.push([marge(goulotte) + ' m', 'Goulotte']);
+    if (gaine) items.push([marge(gaine) + ' m', 'Gaine (tube)']);
+    S.extras.forEach(x => {
+      if (x.code === 'pose_alarme') items.push([x.qte, 'Kit alarme (centrale, détecteurs, sirène)']);
+      if (x.code === 'pose_interphone') items.push([x.qte, 'Interphone vidéo (platine + écran)']);
+      if (x.code === 'pose_ecran') items.push([x.qte, 'Écran de visualisation + câble HDMI']);
+    });
+    return { items, rec: n ? T.recVoies(n) : 0, hdd: n ? T.diskTo(needTo) : 0, needTo };
+  }
+
+  function renderMaterial() {
+    const m = material();
+    const n = S.cams.length;
+    $('recHint').textContent = n ? `${m.rec} voies (${n} caméra${n > 1 ? 's' : ''})` : '—';
+    $('hddHint').textContent = n ? `${m.hdd} To (besoin ≈ ${Math.round(m.needTo * 10) / 10} To pour ${S.jours} jours)` : '—';
+    $('matList').innerHTML = m.items.length
+      ? m.items.map(i => `<li><b>${esc(i[0])}</b><span>${esc(i[1])}</span></li>`).join('')
+      : '<li><span>Ajoutez des caméras pour voir la liste.</span></li>';
+  }
+
+  function materialToNotes() {
+    const m = material();
+    if (!m.items.length) return toast('Ajoutez d\'abord des caméras', 'warning');
+    const txt = 'Matériel fourni par le client (non compris dans ce devis) :\n' + m.items.map(i => '- ' + i[0] + ' × ' + i[1]).join('\n');
+    const cur = $('gNotes').value.replace(/Matériel fourni par le client[\s\S]*?(\n\n|$)/, '').trim();
+    S.notes = (cur ? cur + '\n\n' : '') + txt;
+    $('gNotes').value = S.notes;
+    saveDraft();
+    toast('Liste du matériel ajoutée aux notes', 'success');
+  }
+
+  function totals(L) {
+    const ttcBrut = L.reduce((s, l) => s + l.total, 0);
+    const ttc = Math.max(0, ttcBrut - num(S.remise));
+    const ht = r2(ttc / 1.2);
+    return { ttcBrut, ttc: r2(ttc), ht, tva: r2(ttc - ht) };
+  }
+
+  /* ---------- affichage ---------- */
+  function renderLines() {
+    const L = compute();
+    const body = $('linesBody');
+    if (!L.length) {
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Ajoutez des caméras pour générer le devis.</td></tr>';
+    } else {
+      let lastCat = '';
+      body.innerHTML = L.map(l => {
+        const head = l.cat !== lastCat ? `<tr><td colspan="6" class="cat" style="padding-top:0.9rem;">${esc(l.cat)}</td></tr>` : '';
+        lastCat = l.cat;
+        const qteEditable = l.extraIdx != null || l.freeIdx != null;
+        const del = qteEditable ? `<button class="btn btn-ghost btn-icon btn-danger" data-del="${esc(l.key)}" title="Supprimer"><i class="fas fa-times"></i></button>` : '';
+        return head + `<tr data-key="${esc(l.key)}" class="${l.edited ? 'edited' : ''}">
+          <td><input class="desc" value="${esc(l.desc)}"></td>
+          <td class="num" data-l="Qté">${qteEditable ? `<input class="num qte" type="number" step="any" value="${l.qte}">` : `<span>${l.qte}</span>`}</td>
+          <td class="num hide-sm">${esc(l.unite || '')}</td>
+          <td class="num" data-l="PU TTC">${l.fixed ? `<span>${money(l.pu)}</span>` : `<input class="num pu" type="number" step="any" value="${l.pu}" title="Prix du tarif : ${l.base} DH">`}</td>
+          <td class="num" data-l="Total"><b class="tot">${money(l.total)}</b></td>
+          <td>${del}</td>
+        </tr>`;
+      }).join('');
+    }
+    renderTotals(L);
+    $('camCount').textContent = S.cams.length ? `(${S.cams.length})` : '';
+    saveDraft();
+  }
+
+  function renderTotals(L) {
+    const t = totals(L || compute());
+    $('tHT').textContent = money(t.ht);
+    $('tTVA').textContent = money(t.tva);
+    $('tTTC').textContent = money(t.ttc);
+    $('barTotal').textContent = money(t.ttc);
+  }
+
+  function camSummary(c) {
+    const parts = [QLABEL[c.q], c.pos === 'ext' ? 'ext.' : 'int.', (num(c.dist) || 0) + ' m', camCable(c) === 'rj45' ? 'RJ45' : 'coax'];
+    return parts.join(' · ');
+  }
+
+  function wallRow(c, w, i) {
+    return `<div class="wall" data-wall="${i}">
+      <div class="fld"><select data-f="wtype">${Object.keys(WALLS).map(k => `<option value="${k}" ${w.type === k ? 'selected' : ''}>${WALLS[k]}</option>`).join('')}</select></div>
+      <div class="fld"><div class="unit"><input data-f="wnb" type="number" min="0" value="${w.nb}"><span>trav.</span></div></div>
+      <button type="button" class="btn btn-ghost btn-icon btn-danger" data-act="delwall" data-i="${i}" title="Retirer"><i class="fas fa-times"></i></button>
+    </div>`;
+  }
+
+  function camHtml(c, idx) {
+    const opt = (o, v) => Object.keys(o).map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${o[k]}</option>`).join('');
+    return `<div class="cam" data-cam="${c.id}">
+      <div class="cam-head">
+        <span class="cam-num">${idx + 1}</span>
+        <input data-f="nom" value="${esc(c.nom)}" placeholder="Emplacement (ex : portail, salon, parking…)">
+        <span class="cam-sub">${esc(camSummary(c))}</span>
+        <span class="cam-tools">
+          <button type="button" class="btn btn-ghost btn-icon" data-act="dup" title="Dupliquer"><i class="fas fa-clone"></i></button>
+          <button type="button" class="btn btn-ghost btn-icon btn-danger" data-act="del" title="Supprimer"><i class="fas fa-trash"></i></button>
+        </span>
+      </div>
+      <div class="cam-row">
+        <div class="fld"><label>Position</label><select data-f="pos">${opt({ ext: 'Extérieure', int: 'Intérieure' }, c.pos)}</select></div>
+        <div class="fld"><label>Modèle (acheté par le client)</label><select data-f="q">${opt({ '2mp': '2 MP (1080p)', '4mp': '4 MP', '4k': '4K (8 MP)' }, c.q)}</select></div>
+        <div class="fld"><label>Distance jusqu'au DVR/NVR</label><div class="unit"><input data-f="dist" type="number" min="0" step="1" value="${c.dist}"><span>m</span></div></div>
+        <div class="fld"><label>Câble</label><select data-f="cable">${opt({ '': 'Auto (' + (S.tech === 'ip' ? 'RJ45' : 'coaxial') + ')', rj45: 'RJ45 Cat6', coax: 'Coaxial + alim.' }, c.cable)}</select></div>
+      </div>
+      <div class="cam-row">
+        <div class="fld"><label>Passage du câble</label><select data-f="route">${opt(ROUTES, c.route)}</select></div>
+        <div class="fld cam-opts" style="grid-column: span 3; align-self:end;">
+          <span class="hint" style="margin-right:0.8rem;">Pour la liste du matériel :</span>
+          <label class="chk"><input type="checkbox" data-f="couleur" ${c.couleur ? 'checked' : ''}> Vision de nuit couleur</label>
+          <label class="chk"><input type="checkbox" data-f="audio" ${c.audio ? 'checked' : ''}> Micro</label>
+        </div>
+      </div>
+      <div class="cam-row mix ${c.route === 'mixte' ? 'show' : ''}">
+        <div class="fld"><label>Dont goulotte</label><div class="unit"><input data-f="mix.goulotte" type="number" min="0" value="${c.mix.goulotte}"><span>m</span></div></div>
+        <div class="fld"><label>Dont gaine</label><div class="unit"><input data-f="mix.gaine" type="number" min="0" value="${c.mix.gaine}"><span>m</span></div></div>
+        <div class="fld"><label>Dont enterré</label><div class="unit"><input data-f="mix.enterre" type="number" min="0" value="${c.mix.enterre}"><span>m</span></div></div>
+        <div class="fld"><label>Reste fixé direct.</label><div class="hint mix-rest" style="padding-top:0.6rem;"></div></div>
+      </div>
+      <div class="sub-title">Murs à percer</div>
+      <div class="walls">${c.walls.map((w, i) => wallRow(c, w, i)).join('')}</div>
+      <button type="button" class="btn btn-ghost btn-sm" data-act="addwall" style="margin-top:0.5rem;"><i class="fas fa-plus"></i> Mur</button>
+    </div>`;
+  }
+
+  function updateMixRest(el, c) {
+    const r = el.querySelector('.mix-rest');
+    if (r) r.textContent = Math.max(0, num(c.dist) - num(c.mix.goulotte) - num(c.mix.gaine) - num(c.mix.enterre)) + ' m';
+  }
+
+  function renderCams() {
+    const list = $('camList');
+    if (!S.cams.length) {
+      list.innerHTML = '<div class="empty-state" style="padding:1.5rem; text-align:center; color:var(--text-muted);"><i class="fas fa-video" style="font-size:1.6rem; display:block; margin-bottom:0.5rem;"></i>Aucune caméra pour l\'instant.</div>';
+    } else {
+      list.innerHTML = S.cams.map(camHtml).join('');
+      list.querySelectorAll('.cam').forEach(el => updateMixRest(el, S.cams.find(c => c.id === +el.dataset.cam)));
+    }
+    renderLines();
+  }
+
+  function renderGlobal() {
+    $('cPrenom').value = S.client.prenom || '';
+    $('cNom').value = S.client.nom || '';
+    $('cTel').value = S.client.telephone || '';
+    $('cEmail').value = S.client.email || '';
+    $('cCommune').value = S.client.commune || '';
+    $('cAdresse').value = S.client.adresse || '';
+    $('cLieu').value = S.client.lieu || 'Maison / villa';
+    document.querySelectorAll('#techSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tech));
+    $('gJours').value = String(S.jours);
+    $('gInstRec').checked = S.instRec !== false;
+    $('gDepl').value = S.depl == null ? P('deplacement') : S.depl;
+    $('gConfig').checked = !!S.config;
+    $('gRemise').value = S.remise || 0;
+    $('gNotes').value = S.notes || '';
+    $('demandeSelect').value = S.demandeId || '';
+    showEstimation();
+    const ob = $('openDevisBtn');
+    if (S.demandeId && S.saved) { ob.style.display = ''; ob.href = 'admin-devis.html?open=' + encodeURIComponent(S.demandeId); }
+    else ob.style.display = 'none';
+  }
+
+  function fillSelects() {
+    const cats = { forfait: 'Forfaits', pose: 'Pose des caméras', cheminement: 'Passage du câble', mur: 'Perçage des murs', autre: 'Autres' };
+    const groups = {};
+    TL.filter(t => t.code !== 'deplacement').forEach(t => { (groups[t.categorie] = groups[t.categorie] || []).push(t); });
+    $('extraSelect').innerHTML = Object.keys(groups).sort((a, b) => (a === 'forfait' ? -1 : b === 'forfait' ? 1 : 0)).map(g =>
+      `<optgroup label="${esc(cats[g] || g)}">${groups[g].map(t => `<option value="${esc(t.code)}">${esc(t.label)} — ${t.prix} DH / ${esc(t.unite || 'u')}</option>`).join('')}</optgroup>`
+    ).join('');
+  }
+
+  /* ---------- demandes ---------- */
+  function showEstimation() {
+    const d = demandes.find(x => x.id === S.demandeId);
+    const box = $('estBox');
+    if (d && d.estimation && d.estimation_min != null) {
+      const e = d.estimation;
+      $('estText').innerHTML = `Estimation en ligne montrée au client (installation) : <b>${T.fmt(d.estimation_min)} – ${T.fmt(d.estimation_max)} DH</b> · ${e.camInt || 0} int. + ${e.camExt || 0} ext. · ${{ 2: '2 MP', 4: '4 MP', 8: '4K' }[e.qualite] || ''} · ${e.jours || ''} jours`;
+      box.classList.add('show');
+    } else box.classList.remove('show');
+  }
+
+  function applyDemande(d) {
+    if (!d) { S.demandeId = null; S.devisNumero = null; showEstimation(); saveDraft(); return; }
+    if (d.devis_terrain && d.devis_terrain.cams) {
+      restore(Object.assign({}, d.devis_terrain, { demandeId: d.id, devisNumero: d.devis_numero || null, saved: true }));
+      toast('Relevé déjà enregistré pour ce client : rechargé', 'info');
+      return;
+    }
+    S.demandeId = d.id;
+    S.devisNumero = d.devis_numero || null;
+    S.client = {
+      prenom: d.prenom || '', nom: d.nom || '', telephone: d.telephone || '', email: d.email || '',
+      commune: d.commune || '', adresse: d.adresse || '',
+      lieu: METRES[d.type_terrain] != null ? d.type_terrain : (S.client.lieu || 'Maison / villa')
+    };
+    renderGlobal();
+    saveDraft();
+  }
+
+  function fromEstimation() {
+    const d = demandes.find(x => x.id === S.demandeId);
+    if (!d || !d.estimation) return;
+    const e = d.estimation;
+    if (S.cams.length && !confirm('Remplacer les caméras déjà saisies ?')) return;
+    const lieu = LIEU_FROM_EST[e.lieu] || S.client.lieu;
+    const m = METRES[lieu] || 15;
+    const q = { 2: '2mp', 4: '4mp', 8: '4k' }[e.qualite] || '4mp';
+    S.client.lieu = lieu;
+    S.tech = q === '2mp' ? 'analog' : 'ip';
+    S.jours = +e.jours || 15;
+    S.cams = [];
+    for (let i = 0; i < (+e.camExt || 0); i++) S.cams.push(newCam({ nom: 'Extérieur ' + (i + 1), pos: 'ext', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, dist: m, route: 'direct', walls: [{ type: 'brique', nb: 1 }] }));
+    for (let i = 0; i < (+e.camInt || 0); i++) S.cams.push(newCam({ nom: 'Intérieur ' + (i + 1), pos: 'int', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, dist: m, route: 'goulotte' }));
+    S.extras = S.extras.filter(x => x.code !== 'pose_alarme' && x.code !== 'pose_interphone');
+    if (e.alarme) S.extras.push({ code: 'pose_alarme', qte: 1 });
+    if (e.interphone) S.extras.push({ code: 'pose_interphone', qte: 1 });
+    renderGlobal();
+    renderCams();
+    toast('Caméras pré-remplies : ajustez les distances et les murs sur place', 'info');
+  }
+
+  async function loadDemandes() {
+    if (!supabase) return;
+    const { data, error } = await supabase.from('devis').select('*').order('created_at', { ascending: false }).limit(300);
+    if (error) { toast('Demandes non chargées : ' + error.message, 'error'); connection(false); return; }
+    connection(true);
+    demandes = data || [];
+    const dt = (s) => s ? new Date(s).toLocaleDateString('fr-FR') : '';
+    $('demandeSelect').innerHTML = '<option value="">— Nouveau client (aucune demande) —</option>' + demandes.map(d => {
+      const tag = d.devis_terrain ? ' ✓ relevé' : (d.source === 'estimation' ? ' · estimation en ligne' : '');
+      return `<option value="${esc(d.id)}">${esc(((d.prenom || '') + ' ' + (d.nom || '')).trim() || 'Sans nom')} · ${esc(d.telephone || '')} · ${dt(d.created_at)}${tag}</option>`;
+    }).join('');
+    $('demandeSelect').value = S.demandeId || '';
+  }
+
+  /* ---------- brouillon ---------- */
+  function snapshot() { return JSON.parse(JSON.stringify(S)); }
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(Object.assign(snapshot(), { _t: Date.now() }))); } catch (e) {}
+  }
+  function restore(st) {
+    S = Object.assign(blank(), st);
+    S.client = Object.assign(blank().client, st.client || {});
+    S.cams = (st.cams || []).map(c => newCam(Object.assign({}, c, { id: uid++, mix: Object.assign({ goulotte: 0, gaine: 0, enterre: 0 }, c.mix || {}), walls: (c.walls || []).map(w => ({ type: w.type, nb: w.nb })) })));
+    S.extras = st.extras || []; S.free = st.free || []; S.overrides = st.overrides || {};
+    renderGlobal();
+    renderCams();
+  }
+
+  /* ---------- enregistrement ---------- */
+  async function nextNumero() {
+    const prefix = `DEV-${new Date().getFullYear()}-`;
+    const { data, error } = await supabase.from('devis').select('devis_numero').like('devis_numero', prefix + '%').order('devis_numero', { ascending: false }).limit(1);
+    if (error || !data || !data.length) return prefix + '0001';
+    return prefix + String((parseInt(String(data[0].devis_numero).split('-').pop(), 10) || 0) + 1).padStart(4, '0');
+  }
+
+  async function save() {
+    if (!supabase) return toast('Supabase indisponible', 'error');
+    readClient();
+    if (!S.cams.length && !S.extras.length && !S.free.length) return toast('Ajoutez au moins une caméra ou un article', 'warning');
+    if (!S.client.prenom && !S.client.nom) return toast('Indiquez le nom du client', 'warning');
+
+    const L = compute();
+    const lignes = L.filter(l => l.qte).map(l => {
+      const pu = r2(l.pu / 1.2);
+      return { desc: l.desc + (l.unite && l.unite !== 'u' && l.unite !== 'forfait' ? ` (${l.unite})` : ''), qte: l.qte, pu, total: r2(l.qte * pu) };
+    });
+    if (num(S.remise) > 0) { const pu = -r2(num(S.remise) / 1.2); lignes.push({ desc: 'Remise', qte: 1, pu, total: pu }); }
+    const totalHT = r2(lignes.reduce((s, l) => s + l.total, 0));
+    const totalTTC = totals(L).ttc;                 // le TTC annoncé au client
+    const totalTVA = r2(totalTTC - totalHT);
+
+    const btn = $('saveBtn');
+    btn.disabled = true;
+    loader(true);
+    try {
+      const numero = S.devisNumero || await nextNumero();
+      const terrain = snapshot();
+      delete terrain.saved;
+      const payload = {
+        prenom: S.client.prenom, nom: S.client.nom, telephone: S.client.telephone, email: S.client.email,
+        commune: S.client.commune, adresse: S.client.adresse, type_terrain: S.client.lieu,
+        surface: S.cams.length,
+        type: 'devis', status: 'read', statut_devis: 'terrain',
+        devis_numero: numero, devis_date: new Date().toISOString().split('T')[0],
+        tva_pct: 20, total_ht: totalHT, total_tva: totalTVA, total_ttc: totalTTC,
+        lignes, notes: S.notes,
+        devis_terrain: terrain
+      };
+      const isNew = !S.demandeId;
+      if (isNew) Object.assign(payload, { projet: 'Devis sur place', source: 'terrain' });
+
+      const run = (p) => isNew
+        ? supabase.from('devis').insert([p]).select().single()
+        : supabase.from('devis').update(p).eq('id', S.demandeId).select().single();
+      let { data, error } = await run(payload);
+      if (error && (error.code === 'PGRST204' || /column/i.test(error.message || ''))) {
+        delete payload.devis_terrain; delete payload.source;
+        ({ data, error } = await run(payload));
+        if (!error) toast('Enregistré, mais lancez supabase-estimation.sql pour garder le relevé détaillé', 'warning');
+      }
+      if (error) throw error;
+
+      S.demandeId = data.id;
+      S.devisNumero = data.devis_numero;
+      S.saved = true;
+      const i = demandes.findIndex(x => x.id === data.id);
+      if (i >= 0) demandes[i] = data; else demandes.unshift(data);
+      await loadDemandes();
+      renderGlobal();
+      saveDraft();
+      toast(`Devis ${data.devis_numero} enregistré ✓`, 'success');
+    } catch (err) {
+      console.error('save terrain:', err);
+      toast('Erreur : ' + (err.message || err), 'error');
+    } finally {
+      btn.disabled = false;
+      loader(false);
+    }
+  }
+
+  /* ---------- évènements ---------- */
+  function readClient() {
+    S.client = {
+      prenom: $('cPrenom').value.trim(), nom: $('cNom').value.trim(), telephone: $('cTel').value.trim(),
+      email: $('cEmail').value.trim(), commune: $('cCommune').value.trim(), adresse: $('cAdresse').value.trim(),
+      lieu: $('cLieu').value
+    };
+  }
+
+  function bind() {
+    ['cPrenom', 'cNom', 'cTel', 'cEmail', 'cCommune', 'cAdresse', 'cLieu'].forEach(id => $(id).addEventListener('input', () => { readClient(); saveDraft(); }));
+    $('demandeSelect').addEventListener('change', (e) => applyDemande(demandes.find(d => d.id === e.target.value)));
+    document.querySelectorAll('#techSeg button').forEach(b => b.addEventListener('click', () => { S.tech = b.dataset.v; renderGlobal(); renderCams(); }));
+    $('gJours').addEventListener('change', e => { S.jours = +e.target.value; renderLines(); });
+    $('gInstRec').addEventListener('change', e => { S.instRec = e.target.checked; renderLines(); });
+    $('gDepl').addEventListener('input', e => { S.depl = e.target.value === '' ? null : num(e.target.value); renderLines(); });
+    $('gConfig').addEventListener('change', e => { S.config = e.target.checked; renderLines(); });
+    $('gRemise').addEventListener('input', e => { S.remise = num(e.target.value); renderTotals(); saveDraft(); });
+    $('gNotes').addEventListener('input', e => { S.notes = e.target.value; saveDraft(); });
+
+    // Caméras
+    const list = $('camList');
+    list.addEventListener('input', onCamInput);
+    list.addEventListener('change', onCamInput);
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const el = b.closest('.cam');
+      const c = S.cams.find(x => x.id === +el.dataset.cam);
+      const act = b.dataset.act;
+      if (act === 'del') { if (!confirm('Supprimer cette caméra ?')) return; S.cams = S.cams.filter(x => x !== c); }
+      if (act === 'dup') { const copy = newCam(JSON.parse(JSON.stringify(Object.assign({}, c, { id: undefined })))); copy.id = uid++; copy.nom = c.nom ? c.nom + ' (2)' : ''; S.cams.splice(S.cams.indexOf(c) + 1, 0, copy); }
+      if (act === 'addwall') c.walls.push({ type: 'brique', nb: 1 });
+      if (act === 'delwall') c.walls.splice(+b.dataset.i, 1);
+      renderCams();
+    });
+
+    // Lignes
+    const body = $('linesBody');
+    body.addEventListener('input', (e) => {
+      const tr = e.target.closest('tr[data-key]');
+      if (!tr) return;
+      const key = tr.dataset.key;
+      const v = e.target.value;
+      if (key.startsWith('free:')) {
+        const f = S.free[+key.split(':')[1]];
+        if (e.target.classList.contains('desc')) f.desc = v;
+        if (e.target.classList.contains('qte')) f.qte = num(v);
+        if (e.target.classList.contains('pu')) f.pu = num(v);
+      } else {
+        if (key.startsWith('extra:') && e.target.classList.contains('qte')) S.extras[+key.split(':')[1]].qte = num(v);
+        const o = S.overrides[key] = S.overrides[key] || {};
+        if (e.target.classList.contains('desc')) o.desc = v;
+        if (e.target.classList.contains('pu')) o.pu = v === '' ? null : num(v);
+      }
+      const L = compute();
+      const l = L.find(x => x.key === key);
+      if (l) { tr.querySelector('.tot').textContent = money(l.total); tr.classList.toggle('edited', !!l.edited); }
+      renderTotals(L);
+      saveDraft();
+    });
+    body.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-del]');
+      if (!b) return;
+      const [kind, i] = b.dataset.del.split(':');
+      if (kind === 'extra') S.extras.splice(+i, 1);
+      if (kind === 'free') S.free.splice(+i, 1);
+      Object.keys(S.overrides).filter(k => k.startsWith('extra:')).forEach(k => delete S.overrides[k]);
+      renderLines();
+    });
+  }
+
+  function onCamInput(e) {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    const el = e.target.closest('.cam');
+    const c = S.cams.find(x => x.id === +el.dataset.cam);
+    if (!c) return;
+    const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    if (f.startsWith('mix.')) c.mix[f.slice(4)] = num(v);
+    else if (f === 'wtype' || f === 'wnb') {
+      const w = c.walls[+e.target.closest('[data-wall]').dataset.wall];
+      if (f === 'wtype') w.type = v; else w.nb = parseInt(v, 10) || 0;
+    }
+    else if (f === 'dist') c.dist = v === '' ? '' : num(v);
+    else c[f] = v;
+    if (f === 'route') el.querySelector('.mix').classList.toggle('show', c.route === 'mixte');
+    el.querySelector('.cam-sub').textContent = camSummary(c);
+    updateMixRest(el, c);
+    renderLines();
+  }
+
+  /* ---------- API ---------- */
+  function addCam() {
+    const last = S.cams[S.cams.length - 1];
+    S.cams.push(newCam(last ? { pos: last.pos, q: last.q, route: last.route, cable: last.cable, dist: last.dist } : { dist: METRES[S.client.lieu] || 15 }));
+    renderCams();
+    const els = document.querySelectorAll('#camList .cam');
+    const lastEl = els[els.length - 1];
+    if (lastEl) { lastEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); lastEl.querySelector('[data-f="nom"]').focus({ preventScroll: true }); }
+  }
+  function addExtra() {
+    const code = $('extraSelect').value;
+    if (!code) return;
+    const ex = S.extras.find(x => x.code === code);
+    if (ex) ex.qte = num(ex.qte) + 1; else S.extras.push({ code, qte: 1 });
+    renderLines();
+  }
+  function addFree() { S.free.push({ desc: 'Article', qte: 1, unite: 'u', pu: 0 }); renderLines(); }
+  function resetPrices() { S.overrides = {}; renderLines(); toast('Prix du tarif remis', 'info'); }
+  function reset() {
+    if ((S.cams.length || S.client.prenom) && !confirm('Commencer un nouveau relevé ? Le brouillon actuel sera effacé.')) return;
+    S = blank();
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+    renderGlobal(); renderCams();
+  }
+
+  async function boot() {
+    bind();
+    loader(true);
+    const r = await T.load(supabase, false);
+    TL = r.list; TM = T.index(TL);
+    if (!r.fromDb) toast('Table "tarifs" introuvable : prix par défaut utilisés. Lancez supabase-estimation.sql.', 'warning');
+    fillSelects();
+    await loadDemandes();
+    const id = new URLSearchParams(location.search).get('id');
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+    if (id) {
+      const d = demandes.find(x => x.id === id);
+      if (draft && draft.demandeId === id) restore(draft);
+      else if (d) { S = blank(); applyDemande(d); renderCams(); }
+      else { renderGlobal(); renderCams(); }
+    } else if (draft && (draft.cams && draft.cams.length || (draft.client && draft.client.prenom))) {
+      restore(draft);
+      toast('Brouillon restauré', 'info');
+    } else {
+      renderGlobal(); renderCams();
+    }
+    loader(false);
+  }
+
+  return { boot, addCam, addExtra, addFree, resetPrices, reset, save, fromEstimation, materialToNotes };
+})();
+
+function bootWhenReady() {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', Terrain.boot);
+  else Terrain.boot();
+}
+if (window.__MNA_AUTH_OK__) bootWhenReady();
+else document.addEventListener('mna-auth-ok', bootWhenReady);
+</script>
+
+<!-- ⬇️ ADMIN MENU (Sidebar universel) -->
+<script src="admin-menu.js"></script>
+
+</body>
+</html>
