@@ -632,7 +632,7 @@
     .cam-head input { flex: 1; min-width: 160px; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(7,9,12,0.6); border: 1px solid var(--border); color: var(--white); font-weight: 700; outline: none; }
     .cam-head .cam-sub { font-size: 0.8rem; color: var(--teal-light); font-weight: 700; white-space: nowrap; }
     .cam-tools { display: flex; gap: 0.3rem; }
-    .cam-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 0.8rem; }
+    .cam-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-bottom: 0.8rem; }
     .chk { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--text-light); margin-right: 1rem; cursor: pointer; }
     .chk input { width: 17px; height: 17px; accent-color: var(--teal); }
     .fld label.chk { display: inline-flex; text-transform: none; letter-spacing: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-light); margin: 0 1.2rem 0.4rem 0; }
@@ -1082,7 +1082,7 @@ const Terrain = (function () {
 
   function newCam(over) {
     return Object.assign({
-      id: uid++, nom: '', pos: 'ext', q: '4mp', audio: false, couleur: false,
+      id: uid++, nom: '', pos: 'ext', type: 'fixe', q: '4mp', audio: false, couleur: false,
       cable: '', diff: 'normal',
       segs: [{ m: 15, mur: 'brique', meth: 'direct' }],
       walls: []
@@ -1123,6 +1123,12 @@ const Terrain = (function () {
       add('pose_cam_' + c.pos, 'pose_cam_' + c.pos, 1, 'Caméras');
       if (c.diff === 'echelle') add('diff_echelle', 'diff_echelle', 1, 'Caméras');
       if (c.diff === 'echafaudage') add('diff_echafaudage', 'diff_echafaudage', 1, 'Caméras');
+      // selon le type de caméra
+      const cfg = camCable(c) === 'rj45' ? 'config_cam_ip' : 'config_cam_analog';
+      add(cfg, cfg, 1, 'Caméras');
+      if (c.type === 'ptz') add('supp_ptz', 'supp_ptz', 1, 'Caméras');
+      if (c.couleur) add('supp_vision_nuit', 'supp_vision_nuit', 1, 'Caméras');
+      if (c.audio) add('supp_micro', 'supp_micro', 1, 'Caméras');
     });
     add('racc_camera', 'racc_camera', n, 'Caméras');
 
@@ -1170,7 +1176,7 @@ const Terrain = (function () {
     const groups = { 'Caméras et enregistrement': [], 'Câbles et passage': [], 'Petites fournitures': [], 'Autres': [] };
     const byModel = {};
     S.cams.forEach(c => {
-      const k = `Caméra ${c.pos === 'ext' ? 'extérieure' : 'intérieure'} ${QLABEL[c.q]} ${camCable(c) === 'rj45' ? 'IP' : 'analogique (HD-TVI/AHD)'}` + (c.couleur ? ', vision de nuit couleur' : '') + (c.audio ? ', micro' : '');
+      const k = `Caméra ${c.type === 'ptz' ? 'motorisée PTZ ' : ''}${c.pos === 'ext' ? 'extérieure' : 'intérieure'} ${QLABEL[c.q]} ${camCable(c) === 'rj45' ? 'IP' : 'analogique HD (HD-TVI/AHD)'}` + (c.couleur ? ', bonne vision de nuit (couleur ou infrarouge longue portée)' : '') + (c.audio ? ', avec micro' : '');
       byModel[k] = (byModel[k] || 0) + 1;
     });
     Object.keys(byModel).forEach(k => groups['Caméras et enregistrement'].push([byModel[k], k]));
@@ -1339,7 +1345,7 @@ const Terrain = (function () {
   }
 
   function camSummary(c) {
-    return [QLABEL[c.q], c.pos === 'ext' ? 'ext.' : 'int.', camDist(c) + ' m', camCable(c) === 'rj45' ? 'RJ45' : 'coax'].join(' · ');
+    return [c.type === 'ptz' ? 'PTZ' : 'fixe', QLABEL[c.q], c.pos === 'ext' ? 'ext.' : 'int.', camDist(c) + ' m', camCable(c) === 'rj45' ? 'IP' : 'analog. HD'].join(' · ');
   }
 
   function wallRow(c, w, i) {
@@ -1376,13 +1382,14 @@ const Terrain = (function () {
       </div>
       <div class="cam-row">
         <div class="fld"><label>Position</label><select data-f="pos">${opt({ ext: 'Extérieure', int: 'Intérieure' }, c.pos)}</select></div>
+        <div class="fld"><label>Type</label><select data-f="type">${opt({ fixe: 'Fixe', ptz: 'Motorisée (PTZ)' }, c.type || 'fixe')}</select></div>
         <div class="fld"><label>Pose</label><select data-f="diff">${opt(DIFFS, c.diff)}</select></div>
         <div class="fld"><label>Modèle (acheté par le client)</label><select data-f="q">${opt({ '2mp': '2 MP (1080p)', '4mp': '4 MP', '4k': '4K (8 MP)' }, c.q)}</select></div>
-        <div class="fld"><label>Câble</label><select data-f="cable">${opt({ '': 'Auto (' + (S.tech === 'ip' ? 'RJ45' : 'coaxial') + ')', rj45: 'RJ45 Cat6', coax: 'Coaxial + alim.' }, c.cable)}</select></div>
+        <div class="fld"><label>Technologie</label><select data-f="cable">${opt({ '': 'Auto (' + (S.tech === 'ip' ? 'IP, câble RJ45' : 'analogique HD, coaxial') + ')', rj45: 'IP (câble RJ45)', coax: 'Analogique HD (coaxial)' }, c.cable)}</select></div>
       </div>
       <div class="fld cam-opts" style="margin-bottom:0.6rem;">
-        <span class="hint" style="margin-right:0.8rem;">Pour la liste du matériel :</span>
-        <label class="chk"><input type="checkbox" data-f="couleur" ${c.couleur ? 'checked' : ''}> Vision de nuit couleur</label>
+        <span class="hint" style="margin-right:0.8rem;">Options (réglage en plus) :</span>
+        <label class="chk"><input type="checkbox" data-f="couleur" ${c.couleur ? 'checked' : ''}> Bonne vision de nuit</label>
         <label class="chk"><input type="checkbox" data-f="audio" ${c.audio ? 'checked' : ''}> Micro</label>
       </div>
       <div class="sub-title">Passage du câble jusqu'au DVR/NVR <span class="seg-total">Total : ${camDist(c)} m</span></div>
@@ -1442,7 +1449,7 @@ const Terrain = (function () {
     if (d && d.estimation && d.estimation_min != null) {
       const e = d.estimation;
       const nb = (v) => Math.max(0, Math.min(64, parseInt(v, 10) || 0));   // données venant du visiteur : nombres seulement
-      $('estText').innerHTML = `Estimation en ligne montrée au client (installation) : <b>${T.fmt(d.estimation_min)} – ${T.fmt(d.estimation_max)} DH</b> · ${nb(e.camInt)} int. + ${nb(e.camExt)} ext. · ${{ 2: '2 MP', 4: '4 MP', 8: '4K' }[e.qualite] || ''} · ${nb(e.jours)} jours`;
+      $('estText').innerHTML = `Estimation en ligne montrée au client (installation) : <b>${T.fmt(d.estimation_min)} – ${T.fmt(d.estimation_max)} DH</b> · ${nb(e.camInt)} int. + ${nb(e.camExt)} ext. · ${{ 2: '2 MP', 4: '4 MP', 8: '4K' }[e.qualite] || ''}${e.tech === 'analog' ? ' analogique HD' : e.tech === 'ip' ? ' IP' : ''}${nb(e.ptz) ? ' · ' + nb(e.ptz) + ' PTZ' : ''}${e.opt_couleur ? ' · vision de nuit' : ''}${e.opt_audio ? ' · micro' : ''} · ${nb(e.jours)} jours`;
       box.classList.add('show');
     } else box.classList.remove('show');
   }
@@ -1474,7 +1481,7 @@ const Terrain = (function () {
     const m = METRES[lieu] || 15;
     const q = { 2: '2mp', 4: '4mp', 8: '4k' }[e.qualite] || '4mp';
     S.client.lieu = lieu;
-    S.tech = q === '2mp' ? 'analog' : 'ip';
+    S.tech = e.tech === 'analog' || e.tech === 'ip' ? e.tech : (q === '2mp' ? 'analog' : 'ip');
     S.jours = [7, 15, 30].indexOf(+e.jours) >= 0 ? +e.jours : 15;
     S.cams = [];
     const nb = (v) => Math.max(0, Math.min(64, parseInt(v, 10) || 0));
@@ -1487,6 +1494,10 @@ const Terrain = (function () {
     const mm = e.metres != null ? Math.max(3, Math.min(200, parseInt(e.metres, 10) || m)) : m;
     for (let i = 0; i < nb(e.camExt); i++) S.cams.push(newCam({ nom: 'Extérieur ' + (i + 1), pos: 'ext', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, diff, segs: [{ m: mm, mur, meth: pExt }], walls: [{ type: mur, nb: 1 }] }));
     for (let i = 0; i < nb(e.camInt); i++) S.cams.push(newCam({ nom: 'Intérieur ' + (i + 1), pos: 'int', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, segs: [{ m: mm, mur, meth: pInt }] }));
+    // caméras motorisées (PTZ) demandées : d'abord à l'extérieur
+    let ptz = Math.min(nb(e.ptz), S.cams.length);
+    S.cams.forEach(c => { if (ptz > 0 && c.pos === 'ext') { c.type = 'ptz'; ptz--; } });
+    S.cams.forEach(c => { if (ptz > 0 && c.type !== 'ptz') { c.type = 'ptz'; ptz--; } });
     S.extras = S.extras.filter(x => x.code !== 'pose_alarme' && x.code !== 'pose_interphone');
     if (e.alarme) S.extras.push({ code: 'pose_alarme', qte: 1 });
     if (e.interphone) S.extras.push({ code: 'pose_interphone', qte: 1 });
@@ -1700,7 +1711,7 @@ const Terrain = (function () {
   /* ---------- API ---------- */
   function addCam() {
     const last = S.cams[S.cams.length - 1];
-    S.cams.push(newCam(last ? { pos: last.pos, q: last.q, cable: last.cable, diff: last.diff, segs: JSON.parse(JSON.stringify(last.segs)) } : { segs: [{ m: METRES[S.client.lieu] || 15, mur: 'brique', meth: 'direct' }] }));
+    S.cams.push(newCam(last ? { pos: last.pos, type: last.type, q: last.q, cable: last.cable, couleur: last.couleur, audio: last.audio, diff: last.diff, segs: JSON.parse(JSON.stringify(last.segs)) } : { segs: [{ m: METRES[S.client.lieu] || 15, mur: 'brique', meth: 'direct' }] }));
     renderCams();
     const els = document.querySelectorAll('#camList .cam');
     const lastEl = els[els.length - 1];

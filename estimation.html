@@ -767,6 +767,10 @@
     .est-detail li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.2rem 0; color: var(--mna-text-light); }
     .est-detail li b { color: var(--mna-white); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
     .est-detail li.tot { border-top: 1px solid var(--mna-border-teal); margin-top: 0.3rem; padding-top: 0.45rem; font-weight: 700; color: var(--mna-white); }
+    .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .tech-grid .radio-chip { flex-direction: column; gap: 0.25rem; padding: 0.9rem 0.6rem; position: relative; }
+    .tech-grid .radio-chip b { font-size: 0.95rem; }
+    .tech-grid .radio-chip small { font-size: 0.72rem; color: var(--mna-text-light); font-weight: 400; }
     .radio-group.days-group { grid-template-columns: repeat(3, 1fr) !important; }
   </style>
   <!-- Traduction FR / AR / EN -->
@@ -903,8 +907,33 @@
 
         <!-- 3 : QUALITÉ -->
         <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">4</span> Qualité d'image</h2>
-          <p class="form-step-sub">Pour vous conseiller le matériel à acheter. Plus la qualité est haute, plus on voit les détails (visages, plaques).</p>
+          <h2 class="form-step-title"><span class="step-num">4</span> Type de caméras</h2>
+          <p class="form-step-sub">Chaque type demande un travail différent, le prix change selon votre choix.</p>
+
+          <div class="sub-label">Technologie</div>
+          <div class="tech-grid">
+            <label class="radio-chip"><input type="radio" name="tech" value="ip" checked><b>IP</b><small>Image plus nette, câble réseau RJ45</small><span class="reco">Conseillé</span></label>
+            <label class="radio-chip"><input type="radio" name="tech" value="analog"><b>Analogique HD</b><small>Moins cher, câble coaxial</small></label>
+          </div>
+
+          <div class="counter-row" style="margin-top:1rem;">
+            <div class="counter">
+              <span class="c-label"><i class="fas fa-sync-alt"></i><span><span>Dont motorisées (PTZ)</span><small>Elles tournent et zooment</small></span></span>
+              <span class="c-ctrl">
+                <button type="button" data-step="-1" data-target="ptz" aria-label="Moins">−</button>
+                <input type="number" id="ptz" name="ptz" value="0" min="0" max="64" inputmode="numeric">
+                <button type="button" data-step="1" data-target="ptz" aria-label="Plus">+</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="options-grid" style="margin-top:0.8rem;">
+            <label class="opt-card"><input type="checkbox" name="opt_couleur"><span><b>Bonne vision de nuit</b><small>Couleur ou infrarouge longue portée</small></span></label>
+            <label class="opt-card"><input type="checkbox" name="opt_audio"><span><b>Avec micro (son)</b><small>Pour entendre ce qui se passe</small></span></label>
+          </div>
+
+          <div class="sub-label">Qualité d'image</div>
+          <p class="form-step-sub">Plus la qualité est haute, plus on voit les détails (visages, plaques).</p>
           <div class="quality-grid">
             <label class="radio-chip"><input type="radio" name="qualite" value="2"><b>2 MP</b><small>Full HD · économique</small></label>
             <label class="radio-chip"><input type="radio" name="qualite" value="4" checked><b>4 MP</b><small>Très net</small><span class="reco">Conseillé</span></label>
@@ -1255,6 +1284,10 @@
           passExt: pick(fd.get('passExt'), PASS_EXT, 'direct'),
           hauteur: pick(fd.get('hauteur'), HAUTEURS, 'normal'),
           qualite: parseInt(fd.get('qualite'), 10) || 4,
+          tech: fd.get('tech') === 'analog' ? 'analog' : 'ip',
+          ptz: Math.min(clampInt(fd.get('ptz')), clampInt(fd.get('camInt')) + clampInt(fd.get('camExt'))),
+          opt_couleur: !!fd.get('opt_couleur'),
+          opt_audio: !!fd.get('opt_audio'),
           jours: parseInt(fd.get('jours'), 10) || 15,
           alarme: !!fd.get('alarme'),
           interphone: !!fd.get('interphone')
@@ -1272,13 +1305,16 @@
         const n = inp.camInt + inp.camExt;
         if (n === 0) return { n: 0, total: 0, min: 0, max: 0, detail: [] };
         const mpc = inp.metres;                             // mètres de câble moyens par caméra
-        const ip = inp.qualite !== 2;                       // 2 MP = analogique (coaxial), sinon IP (RJ45)
+        const ip = inp.tech === 'ip';                       // IP = câble RJ45, analogique HD = coaxial
 
         const detail = [];
         const add = (label, v) => { v = Math.round(v); if (v > 0) detail.push([label, v]); return v; };
         let total = 0;
         total += add('Pose des caméras', inp.camInt * P('pose_cam_int') + inp.camExt * P('pose_cam_ext')
-          + (inp.hauteur !== 'normal' ? inp.camExt * P('diff_' + inp.hauteur) : 0));
+          + (inp.hauteur !== 'normal' ? inp.camExt * P('diff_' + inp.hauteur) : 0)
+          + inp.ptz * P('supp_ptz'));
+        total += add('Réglage des caméras', n * P(ip ? 'config_cam_ip' : 'config_cam_analog')
+          + (inp.opt_couleur ? n * P('supp_vision_nuit') : 0) + (inp.opt_audio ? n * P('supp_micro') : 0));
         total += add('Raccordement et test', n * P('racc_camera'));
         total += add('Passage des câbles', inp.camInt * mpc * P(passCode(inp.passInt, inp.mur))
           + inp.camExt * mpc * P(passCode(inp.passExt, inp.mur)));
@@ -1300,6 +1336,8 @@
           materiel: {
             cameras_int: inp.camInt, cameras_ext: inp.camExt,
             qualite: { 2: '2 MP', 4: '4 MP', 8: '4K' }[inp.qualite],
+            technologie: ip ? 'IP' : 'analogique HD',
+            ptz: inp.ptz, vision_nuit: inp.opt_couleur, micro: inp.opt_audio,
             enregistreur_voies: T.recVoies(n),
             disque_to: T.diskTo(stockage),
             cable_m: Math.ceil(n * mpc * 1.15 / 10) * 10,  // +15 % de marge, arrondi à 10 m
@@ -1324,7 +1362,9 @@
         setAll('[data-est-min]', T.fmt(res.min));
         setAll('[data-est-max]', T.fmt(res.max));
         setAll('[data-est-cams]', res.n);
-        setAll('[data-est-q]', m.qualite || '');
+        setAll('[data-est-q]', m.qualite ? m.qualite + ' ' + (m.technologie === 'IP' ? 'IP' : tr('Analogique HD')) : '');
+        const ptzEl = document.getElementById('ptz');
+        if (document.activeElement !== ptzEl && String(inp.ptz) !== ptzEl.value) ptzEl.value = inp.ptz;
         setAll('[data-est-rec]', m.enregistreur_voies || 0);
         setAll('[data-est-hdd]', m.disque_to || 0);
         setAll('[data-est-cable]', m.cable_m || 0);
@@ -1400,7 +1440,9 @@
         const m = res.materiel;
         const resume =
           `Estimation en ligne (installation seulement, matériel fourni par le client) : ` +
-          `${inp.camInt} caméra(s) intérieure(s) + ${inp.camExt} extérieure(s), ${qLabel}, ${inp.jours} jours d'enregistrement` +
+          `${inp.camInt} caméra(s) intérieure(s) + ${inp.camExt} extérieure(s), ${inp.tech === 'ip' ? 'IP' : 'analogique HD'} ${qLabel}` +
+          (inp.ptz ? `, dont ${inp.ptz} motorisée(s) PTZ` : '') + (inp.opt_couleur ? ', bonne vision de nuit' : '') + (inp.opt_audio ? ', avec micro' : '') +
+          `, ${inp.jours} jours d'enregistrement` +
           `, environ ${inp.metres} m de câble par caméra, murs : ${MUR_FR[inp.mur]}, câbles intérieurs : ${PASS_FR[inp.passInt]}, câbles extérieurs : ${PASS_FR[inp.passExt]}` +
           (inp.hauteur !== 'normal' ? `, caméras extérieures en hauteur (${inp.hauteur === 'echelle' ? 'grande échelle' : 'échafaudage'})` : '') +
           (opts.length ? `, ${opts.join(', ')}` : '') +
