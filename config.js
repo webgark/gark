@@ -5,8 +5,8 @@
 
 // 🔑 IDENTIFIANTS SUPABASE
 const SUPABASE_CONFIG = {
-  url: 'https://tptkefjciwmymjfeicrl.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwdGtlZmpjaXdteW1qZmVpY3JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1ODgyMTMsImV4cCI6MjEwNTE2NDIxM30.aL8KpW3IMjUbQSbNVlHPcls6TRrenwEfOpZUmfY2mS0'
+  url: 'https://stzydjjbhgyzdtqxvnvj.supabase.co',
+  anonKey: 'sb_publishable_aiC53eITTqIzxN74Ky5hOw_j4o0euHx'
 };
 
 // 🌍 INFOS SITE (fallback)
@@ -165,7 +165,7 @@ console.log('📦 config.js chargé — MNA:', window.MNA);
       theme.name = 'theme-color';
       document.head.appendChild(theme);
     }
-    theme.content = '#0096ab';
+    theme.content = '#3b82f6';
 
   } catch (err) {
     console.warn('⚠️ Favicon Supabase:', err.message);

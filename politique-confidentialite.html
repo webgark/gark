@@ -22,12 +22,12 @@
   </script>
 
   <!-- Placeholder favicon (remplacé par config.js) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ============================================================
@@ -35,22 +35,22 @@
        ============================================================ */
     :root,
     [data-theme="dark"] {
-      --mna-footer-bg: #082c47;
-      --mna-footer-bg-alt: #0d3b5c;
-      --mna-section-alt: linear-gradient(180deg, #051c2e 0%, #02111d 100%);
-      --mna-section-dark: linear-gradient(180deg, #02111d 0%, #051c2e 100%);
-      --mna-section-black: #02111d;
+      --mna-footer-bg: #111827;
+      --mna-footer-bg-alt: #1f2937;
+      --mna-section-alt: linear-gradient(180deg, #0d1117 0%, #07090c 100%);
+      --mna-section-dark: linear-gradient(180deg, #07090c 0%, #0d1117 100%);
+      --mna-section-black: #07090c;
 
-      --mna-card-bg: rgba(13, 59, 92, 0.55);
-      --mna-card-bg-hover: rgba(13, 59, 92, 0.75);
-      --mna-input-bg: rgba(2, 17, 29, 0.5);
+      --mna-card-bg: rgba(31, 41, 55, 0.55);
+      --mna-card-bg-hover: rgba(31, 41, 55, 0.75);
+      --mna-input-bg: rgba(7, 9, 12, 0.5);
 
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #00b4cc;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #60a5fa;
       --mna-coral: #eb4046;
       --mna-coral-hover: #ff5a60;
-      --mna-gold: #f4b942;
-      --mna-gold-light: #ffd76e;
+      --mna-gold: #ef4444;
+      --mna-gold-light: #fca5a5;
       --mna-green: #25d366;
       --mna-green-dark: #1da851;
 
@@ -59,14 +59,14 @@
       --mna-text-lighter: #cbd5e1;
 
       --mna-border: rgba(255, 255, 255, 0.08);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
 
       --mna-shadow-card: 0 25px 60px rgba(0, 0, 0, 0.4);
       --mna-shadow-hover: 0 30px 70px rgba(0, 0, 0, 0.5);
 
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
@@ -81,28 +81,28 @@
       --mna-card-bg-hover: #f1f5f9;
       --mna-input-bg: #ffffff;
 
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #007a8f;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #2563eb;
       --mna-coral: #eb4046;
       --mna-coral-hover: #d13540;
-      --mna-gold: #d99f1f;
-      --mna-gold-light: #f4b942;
+      --mna-gold: #dc2626;
+      --mna-gold-light: #ef4444;
       --mna-green: #16a34a;
       --mna-green-dark: #15803d;
 
-      --mna-white: #082c47;
+      --mna-white: #111827;
       --mna-text-light: #64748b;
       --mna-text-lighter: #334155;
 
-      --mna-border: rgba(0, 150, 171, 0.15);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border: rgba(59, 130, 246, 0.15);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
 
-      --mna-shadow-card: 0 15px 40px rgba(8, 44, 71, 0.08);
-      --mna-shadow-hover: 0 25px 55px rgba(8, 44, 71, 0.12);
+      --mna-shadow-card: 0 15px 40px rgba(17, 24, 39, 0.08);
+      --mna-shadow-hover: 0 25px 55px rgba(17, 24, 39, 0.12);
 
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
@@ -152,7 +152,7 @@
       padding: 4rem 1.5rem 4rem;
       background:
         radial-gradient(ellipse at 20% 10%, rgba(37,211,102,0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.12) 0%, transparent 50%),
         var(--mna-section-alt);
       overflow: hidden;
       text-align: center;
@@ -161,15 +161,15 @@
     [data-theme="light"] .hero-legal {
       background:
         radial-gradient(ellipse at 20% 10%, rgba(37,211,102,0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.08) 0%, transparent 50%),
         var(--mna-section-alt);
     }
     .hero-legal::before {
       content: '';
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(0,150,171,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,150,171,0.04) 1px, transparent 1px);
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
@@ -184,7 +184,7 @@
 
     .breadcrumb {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal-strong);
       border-radius: 9999px;
       padding: 0.4rem 1.2rem;
@@ -361,7 +361,7 @@
       flex-shrink: 0;
     }
     .legal-toc a:hover {
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       color: var(--mna-white);
       padding-left: 1rem;
     }
@@ -394,10 +394,10 @@
       width: 48px; height: 48px;
       flex-shrink: 0;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.15rem;
-      box-shadow: 0 10px 20px rgba(0,150,171,0.3);
+      box-shadow: 0 10px 20px rgba(59,130,246,0.3);
     }
     .legal-block-header h2 {
       font-family: var(--mna-font-display);
@@ -457,7 +457,7 @@
     /* Encadrés */
     .info-callout {
       display: flex; align-items: flex-start; gap: 0.9rem;
-      background: rgba(0,150,171,0.08);
+      background: rgba(59,130,246,0.08);
       border-left: 3px solid var(--mna-teal);
       border-radius: 10px;
       padding: 1rem 1.2rem;
@@ -532,14 +532,14 @@
       margin-top: 1rem;
     }
     .right-card {
-      background: rgba(0,150,171,0.06);
+      background: rgba(59,130,246,0.06);
       border: 1px solid var(--mna-border-teal);
       border-radius: 12px;
       padding: 1rem 1.1rem;
       transition: var(--mna-transition);
     }
     .right-card:hover {
-      background: rgba(0,150,171,0.12);
+      background: rgba(59,130,246,0.12);
       border-color: var(--mna-border-teal-strong);
       transform: translateY(-2px);
     }
@@ -548,7 +548,7 @@
       align-items: center; justify-content: center;
       width: 34px; height: 34px;
       border-radius: 9px;
-      background: rgba(0,150,171,0.15);
+      background: rgba(59,130,246,0.15);
       color: var(--mna-teal-hover);
       font-size: 0.9rem;
       margin-bottom: 0.6rem;
@@ -718,6 +718,10 @@
       }
     }
   </style>
+  <!-- Traduction FR / AR / EN -->
+  <script src="i18n.js"></script>
+  <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
+  <script src="components.js"></script>
 </head>
 <body>
 
@@ -1015,7 +1019,7 @@
             <h2>11. Cookies et stockage local</h2>
           </div>
           <p>
-            Le site n'utilise pas de cookies publicitaires ni d'outils de suivi. Il utilise uniquement le stockage local du navigateur pour mémoriser le thème d'affichage choisi et, pour l'espace administrateur, la session de connexion. Vous pouvez effacer ces données à tout moment depuis votre navigateur.
+            Le site n'utilise pas de cookies publicitaires ni d'outils de suivi. Il utilise uniquement le stockage local du navigateur pour mémoriser la langue et le thème d'affichage choisis et, pour l'espace administrateur, la session de connexion. Vous pouvez effacer ces données à tout moment depuis votre navigateur.
           </p>
 
         </article>
@@ -1117,13 +1121,9 @@
         const placeholder = document.getElementById(id);
         if (!placeholder) return;
 
-        if (isFileProtocol) {
-          document.getElementById('mnaAlert').classList.add('show');
-          return;
-        }
-
-        fetch(path)
-          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+        (isFileProtocol
+          ? ((window.GARK_COMPONENTS || {})[path] ? Promise.resolve(window.GARK_COMPONENTS[path]) : Promise.reject('file'))
+          : fetch(path).then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status)))
           .then(html => {
             placeholder.innerHTML = html;
             placeholder.classList.add('loaded');

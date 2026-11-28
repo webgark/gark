@@ -21,12 +21,12 @@
   </script>
 
   <!-- Placeholder favicon (remplacé par config.js) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- ✅ Supabase SDK + config.js -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -43,25 +43,25 @@
     :root,
     [data-theme="dark"] {
       /* ----- Fonds & sections ----- */
-      --mna-footer-bg: #082c47;
-      --mna-footer-bg-alt: #0d3b5c;
-      --mna-section-alt: linear-gradient(180deg, #051c2e 0%, #02111d 100%);
-      --mna-section-dark: linear-gradient(180deg, #02111d 0%, #051c2e 100%);
-      --mna-section-black: #02111d;
+      --mna-footer-bg: #111827;
+      --mna-footer-bg-alt: #1f2937;
+      --mna-section-alt: linear-gradient(180deg, #0d1117 0%, #07090c 100%);
+      --mna-section-dark: linear-gradient(180deg, #07090c 0%, #0d1117 100%);
+      --mna-section-black: #07090c;
 
       /* ----- Cartes & inputs ----- */
-      --mna-card-bg: rgba(13, 59, 92, 0.55);
-      --mna-card-bg-hover: rgba(13, 59, 92, 0.75);
-      --mna-input-bg: rgba(2, 17, 29, 0.5);
-      --mna-input-bg-focus: rgba(2, 17, 29, 0.7);
+      --mna-card-bg: rgba(31, 41, 55, 0.55);
+      --mna-card-bg-hover: rgba(31, 41, 55, 0.75);
+      --mna-input-bg: rgba(7, 9, 12, 0.5);
+      --mna-input-bg-focus: rgba(7, 9, 12, 0.7);
 
       /* ----- Couleurs de marque ----- */
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #00b4cc;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #60a5fa;
       --mna-coral: #eb4046;
       --mna-coral-hover: #ff5a60;
-      --mna-gold: #f4b942;
-      --mna-gold-light: #ffd76e;
+      --mna-gold: #ef4444;
+      --mna-gold-light: #fca5a5;
 
       /* ----- Textes ----- */
       --mna-white: #ffffff;
@@ -70,16 +70,16 @@
 
       /* ----- Bordures ----- */
       --mna-border: rgba(255, 255, 255, 0.08);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
 
       /* ----- Ombres ----- */
       --mna-shadow-card: 0 25px 60px rgba(0, 0, 0, 0.4);
       --mna-shadow-hover: 0 30px 70px rgba(0, 0, 0, 0.5);
 
       /* ----- Typo & transitions ----- */
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
@@ -98,30 +98,30 @@
       --mna-input-bg-focus: #f8fafc;
 
       /* ----- Couleurs de marque ----- */
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #007a8f;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #2563eb;
       --mna-coral: #eb4046;
       --mna-coral-hover: #d13540;
-      --mna-gold: #d99f1f;
-      --mna-gold-light: #f4b942;
+      --mna-gold: #dc2626;
+      --mna-gold-light: #ef4444;
 
       /* ----- Textes ----- */
-      --mna-white: #082c47;
+      --mna-white: #111827;
       --mna-text-light: #64748b;
       --mna-text-lighter: #334155;
 
       /* ----- Bordures ----- */
-      --mna-border: rgba(0, 150, 171, 0.15);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border: rgba(59, 130, 246, 0.15);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
 
       /* ----- Ombres ----- */
-      --mna-shadow-card: 0 15px 40px rgba(8, 44, 71, 0.08);
-      --mna-shadow-hover: 0 25px 55px rgba(8, 44, 71, 0.12);
+      --mna-shadow-card: 0 15px 40px rgba(17, 24, 39, 0.08);
+      --mna-shadow-hover: 0 25px 55px rgba(17, 24, 39, 0.12);
 
       /* ----- Typo & transitions ----- */
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
@@ -185,8 +185,8 @@
       position: relative;
       padding: 5rem 1.5rem 4rem;
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.12) 0%, transparent 50%),
         var(--mna-section-alt);
       overflow: hidden;
       text-align: center;
@@ -194,16 +194,16 @@
     }
     [data-theme="light"] .hero-services {
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.10) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.07) 0%, transparent 50%),
         var(--mna-section-alt);
     }
     .hero-services::before {
       content: '';
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(0,150,171,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,150,171,0.04) 1px, transparent 1px);
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
@@ -218,7 +218,7 @@
 
     .breadcrumb {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal-strong);
       border-radius: 9999px;
       padding: 0.4rem 1.2rem;
@@ -247,7 +247,7 @@
       opacity: 0; animation: fadeInUp 0.9s 0.25s ease forwards;
     }
     .hero-services h1 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #4dd0e1 50%, var(--mna-gold) 100%);
+      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #93c5fd 50%, var(--mna-gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -370,7 +370,7 @@
     .zone-city {
       position: relative;
       padding: 0.5rem 1.1rem;
-      background: rgba(0,150,171,0.08);
+      background: rgba(59,130,246,0.08);
       border: 1px solid var(--mna-border-teal);
       border-radius: 9999px;
       font-size: 0.82rem; font-weight: 600;
@@ -382,14 +382,14 @@
       background: var(--mna-teal);
       color: #ffffff;
       transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 10px 25px rgba(0,150,171,0.45);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.45);
       border-color: var(--mna-teal-hover);
     }
     .zone-city.active {
       background: linear-gradient(135deg, var(--mna-teal), var(--mna-teal-hover));
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 8px 22px rgba(0,150,171,0.5);
+      box-shadow: 0 8px 22px rgba(59,130,246,0.5);
     }
     .zone-city.active::before {
       content: '';
@@ -442,7 +442,7 @@
       width: 50px; height: 50px;
       margin: 0 auto 0.8rem;
       display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, rgba(0,150,171,0.2), rgba(0,150,171,0.05));
+      background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.05));
       border: 1px solid var(--mna-border-teal);
       border-radius: 14px;
       color: var(--mna-teal-hover);
@@ -488,7 +488,7 @@
     }
     .section-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal-strong);
       color: var(--mna-teal-hover);
       padding: 0.3rem 1rem;
@@ -550,7 +550,7 @@
     .service-card:hover {
       border-color: var(--mna-border-teal-strong);
       transform: translateY(-8px);
-      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(0,150,171,0.15);
+      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(59,130,246,0.15);
     }
 
     .service-image {
@@ -572,9 +572,9 @@
       content: '';
       position: absolute; inset: 0;
       background: linear-gradient(180deg,
-        rgba(2,17,29,0.05) 0%,
-        rgba(2,17,29,0.4) 60%,
-        rgba(2,17,29,0.9) 100%);
+        rgba(7,9,12,0.05) 0%,
+        rgba(7,9,12,0.4) 60%,
+        rgba(7,9,12,0.9) 100%);
       z-index: 1;
     }
 
@@ -585,8 +585,8 @@
       transition: opacity 0.5s ease;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(0,180,204,0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,180,204,0.22) 1px, transparent 1px);
+        linear-gradient(rgba(96,165,250,0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,165,250,0.22) 1px, transparent 1px);
       background-size: 22px 22px;
     }
     .service-image .blueprint::before,
@@ -611,7 +611,7 @@
       top: 1rem; left: 1rem;
       z-index: 3;
       display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(0,150,171,0.95);
+      background: rgba(59,130,246,0.95);
       color: #ffffff;
       padding: 0.35rem 0.9rem;
       border-radius: 9999px;
@@ -649,7 +649,7 @@
       color: var(--mna-text-lighter);
       font-weight: 500;
       padding: 0.25rem 0.65rem;
-      background: rgba(0,150,171,0.08);
+      background: rgba(59,130,246,0.08);
       border: 1px solid var(--mna-border-teal);
       border-radius: 9999px;
     }
@@ -693,7 +693,7 @@
       position: absolute;
       top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(0,150,171,0.12) 0%, transparent 40%);
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 40%);
       animation: rotateGlow 25s linear infinite;
       pointer-events: none;
     }
@@ -706,16 +706,16 @@
     .cta-icon {
       width: 70px; height: 70px;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.8rem;
       margin: 0 auto 1.5rem;
-      box-shadow: 0 15px 35px rgba(0,150,171,0.4);
+      box-shadow: 0 15px 35px rgba(59,130,246,0.4);
       animation: pulseIcon 3s ease-in-out infinite;
     }
     @keyframes pulseIcon {
-      0%, 100% { box-shadow: 0 15px 35px rgba(0,150,171,0.4); transform: scale(1); }
-      50% { box-shadow: 0 15px 50px rgba(0,150,171,0.6); transform: scale(1.03); }
+      0%, 100% { box-shadow: 0 15px 35px rgba(59,130,246,0.4); transform: scale(1); }
+      50% { box-shadow: 0 15px 50px rgba(59,130,246,0.6); transform: scale(1.03); }
     }
 
     .cta-box h2 {
@@ -729,7 +729,7 @@
       color: var(--mna-white);
     }
     .cta-box h2 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover), #4dd0e1);
+      background: linear-gradient(135deg, var(--mna-teal-hover), #93c5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -748,13 +748,13 @@
     }
     .btn-cta {
       display: inline-flex; align-items: center; gap: 0.7rem;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff;
       font-weight: 700; font-size: 0.98rem;
       padding: 1.1rem 2.4rem;
       border-radius: 9999px;
       transition: var(--mna-transition);
-      box-shadow: 0 12px 28px rgba(0,150,171,0.4);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
       white-space: nowrap;
       position: relative; overflow: hidden;
     }
@@ -769,7 +769,7 @@
     .btn-cta:hover::before { left: 100%; }
     .btn-cta:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0,150,171,0.55);
+      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-cta i { transition: transform 0.25s ease; }
@@ -852,6 +852,10 @@
       }
     }
   </style>
+  <!-- Traduction FR / AR / EN -->
+  <script src="i18n.js"></script>
+  <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
+  <script src="components.js"></script>
 </head>
 <body>
 
@@ -1008,13 +1012,9 @@
         const placeholder = document.getElementById(id);
         if (!placeholder) return;
 
-        if (isFileProtocol) {
-          document.getElementById('mnaAlert').classList.add('show');
-          return;
-        }
-
-        fetch(path)
-          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+        (isFileProtocol
+          ? ((window.GARK_COMPONENTS || {})[path] ? Promise.resolve(window.GARK_COMPONENTS[path]) : Promise.reject('file'))
+          : fetch(path).then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status)))
           .then(html => {
             placeholder.innerHTML = html;
             placeholder.classList.add('loaded');
@@ -1044,11 +1044,12 @@
          2. ICÔNES PAR SLUG (fallback)
          ============================================================ */
       const ICONS = {
-        maconnerie: 'fas fa-hard-hat',
-        villa: 'fas fa-home',
-        piscine: 'fas fa-swimmer',
-        extension: 'fas fa-expand-arrows-alt',
-        amenagement: 'fas fa-tree'
+        'installation-cameras': 'fas fa-video',
+        'acces-smartphone': 'fas fa-mobile-alt',
+        'enregistreurs-dvr-nvr': 'fas fa-hdd',
+        'maintenance-depannage': 'fas fa-tools',
+        'alarmes': 'fas fa-bell',
+        'interphones-video': 'fas fa-door-open'
       };
 
       /* ============================================================
@@ -1059,12 +1060,12 @@
       let cityIndex = 0, charIndex = 0, deleting = false;
 
       function typeCity() {
-        const current = CITIES[cityIndex];
+        const current = window.GARK_I18N ? window.GARK_I18N.t(CITIES[cityIndex]) : CITIES[cityIndex];
 
         if (!deleting) {
           charIndex++;
           typeEl.textContent = current.slice(0, charIndex);
-          if (charIndex === current.length) {
+          if (charIndex >= current.length) {
             deleting = true;
             setTimeout(typeCity, 1800);
             return;
@@ -1073,7 +1074,7 @@
         } else {
           charIndex--;
           typeEl.textContent = current.slice(0, charIndex);
-          if (charIndex === 0) {
+          if (charIndex <= 0) {
             deleting = false;
             cityIndex = (cityIndex + 1) % CITIES.length;
             setTimeout(typeCity, 300);
@@ -1211,7 +1212,7 @@
          ============================================================ */
       function renderServices(services) {
         servicesGrid.innerHTML = services.map(service => {
-          const image = service.image || 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800';
+          const image = service.image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%23111827%22/%3E%3Cg fill=%22none%22 stroke=%22%2393c5fd%22 stroke-width=%2212%22 stroke-linejoin=%22round%22 opacity=%22.6%22%3E%3Cpath d=%22M300 200h170l50 40v40l-50 40H300z%22/%3E%3Cpath d=%22M520 250l60-30v80l-60-30%22/%3E%3C/g%3E%3Ccircle cx=%22370%22 cy=%22260%22 r=%2228%22 fill=%22%2393c5fd%22 opacity=%22.6%22/%3E%3C/svg%3E';
           const badge = service.badge || 'Service';
           const shortDesc = service.short_description || service.description || 'Découvrez ce service en détail.';
 

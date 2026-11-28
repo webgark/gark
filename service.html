@@ -6,11 +6,11 @@
   <meta name="description" id="metaDescription" content="Découvrez nos services de vidéosurveillance : caméras, enregistreurs, alarmes et interphones à Fès.">
   <title id="pageTitle">Nos Services · GARK</title>
 <!-- Placeholder temporaire (remplacé par config.js) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -32,37 +32,37 @@
   <style>
     :root,
     html[data-theme="dark"] {
-      --mna-footer-bg: #082c47;
-      --mna-footer-bg-alt: #0d3b5c;
-      --mna-section-alt: linear-gradient(180deg, #051c2e 0%, #02111d 100%);
-      --mna-section-dark: linear-gradient(180deg, #02111d 0%, #051c2e 100%);
-      --mna-section-black: #02111d;
+      --mna-footer-bg: #111827;
+      --mna-footer-bg-alt: #1f2937;
+      --mna-section-alt: linear-gradient(180deg, #0d1117 0%, #07090c 100%);
+      --mna-section-dark: linear-gradient(180deg, #07090c 0%, #0d1117 100%);
+      --mna-section-black: #07090c;
 
-      --mna-card-bg: rgba(13, 59, 92, 0.55);
-      --mna-card-bg-hover: rgba(13, 59, 92, 0.75);
-      --mna-input-bg: rgba(2, 17, 29, 0.5);
-      --mna-input-bg-focus: rgba(2, 17, 29, 0.7);
+      --mna-card-bg: rgba(31, 41, 55, 0.55);
+      --mna-card-bg-hover: rgba(31, 41, 55, 0.75);
+      --mna-input-bg: rgba(7, 9, 12, 0.5);
+      --mna-input-bg-focus: rgba(7, 9, 12, 0.7);
 
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #00b4cc;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #60a5fa;
       --mna-coral: #eb4046;
       --mna-coral-hover: #ff5a60;
-      --mna-gold: #f4b942;
-      --mna-gold-light: #ffd76e;
+      --mna-gold: #ef4444;
+      --mna-gold-light: #fca5a5;
 
       --mna-white: #ffffff;
       --mna-text-light: #94a3b8;
       --mna-text-lighter: #cbd5e1;
 
       --mna-border: rgba(255, 255, 255, 0.08);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
 
       --mna-shadow-card: 0 25px 60px rgba(0, 0, 0, 0.4);
       --mna-shadow-hover: 0 30px 70px rgba(0, 0, 0, 0.5);
 
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
@@ -78,31 +78,31 @@
       --mna-input-bg: #ffffff;
       --mna-input-bg-focus: #f8fafc;
 
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #007a8f;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #2563eb;
       --mna-coral: #eb4046;
       --mna-coral-hover: #d13540;
-      --mna-gold: #d99f1f;
-      --mna-gold-light: #f4b942;
+      --mna-gold: #dc2626;
+      --mna-gold-light: #ef4444;
 
-      --mna-white: #082c47;
+      --mna-white: #111827;
       --mna-text-light: #64748b;
       --mna-text-lighter: #334155;
 
-      --mna-border: rgba(0, 150, 171, 0.15);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border: rgba(59, 130, 246, 0.15);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
 
-      --mna-shadow-card: 0 15px 40px rgba(8, 44, 71, 0.08);
-      --mna-shadow-hover: 0 25px 55px rgba(8, 44, 71, 0.12);
+      --mna-shadow-card: 0 15px 40px rgba(17, 24, 39, 0.08);
+      --mna-shadow-hover: 0 25px 55px rgba(17, 24, 39, 0.12);
 
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
     /* Sécurité : couleur de fond sur html (avant chargement footer) */
-    html[data-theme="dark"] { background: #02111d; }
+    html[data-theme="dark"] { background: #07090c; }
     html[data-theme="light"] { background: #f8fafc; }
   </style>
 
@@ -162,7 +162,7 @@
     }
     .loading-screen .spinner {
       width: 50px; height: 50px;
-      border: 3px solid rgba(0,150,171,0.2);
+      border: 3px solid rgba(59,130,246,0.2);
       border-top-color: var(--mna-teal);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -187,10 +187,10 @@
     .error-screen a {
       margin-top: 1rem;
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff; font-weight: 700;
       padding: 0.9rem 1.8rem; border-radius: 9999px;
-      box-shadow: 0 10px 25px rgba(0,150,171,0.4);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.4);
       transition: var(--mna-transition);
     }
     .error-screen a:hover { transform: translateY(-3px); }
@@ -219,18 +219,18 @@
       content: '';
       position: absolute; inset: 0;
       background: linear-gradient(90deg,
-        rgba(2,17,29,0.92) 0%,
-        rgba(2,17,29,0.85) 40%,
-        rgba(2,17,29,0.55) 100%);
+        rgba(7,9,12,0.92) 0%,
+        rgba(7,9,12,0.85) 40%,
+        rgba(7,9,12,0.55) 100%);
       z-index: 1;
     }
     .hero-service::after {
       content: '';
       position: absolute; inset: 0;
       background: linear-gradient(180deg,
-        rgba(2,17,29,0.3) 0%,
-        rgba(2,17,29,0) 40%,
-        rgba(2,17,29,0.75) 100%);
+        rgba(7,9,12,0.3) 0%,
+        rgba(7,9,12,0) 40%,
+        rgba(7,9,12,0.75) 100%);
       z-index: 1;
     }
     .hero-inner {
@@ -327,12 +327,12 @@
     }
     .btn-hero-primary {
       display: inline-flex; align-items: center; gap: 0.6rem;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff; font-weight: 700;
       font-size: 0.98rem;
       padding: 1rem 2rem;
       border-radius: 9999px;
-      box-shadow: 0 12px 28px rgba(0,150,171,0.45);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.45);
       transition: var(--mna-transition);
       position: relative; overflow: hidden;
     }
@@ -346,7 +346,7 @@
     .btn-hero-primary:hover::before { left: 100%; }
     .btn-hero-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0,150,171,0.6);
+      box-shadow: 0 18px 40px rgba(59,130,246,0.6);
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-hero-secondary {
@@ -434,7 +434,7 @@
     }
     .section-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal);
       color: var(--mna-teal-hover);
       padding: 0.3rem 1rem;
@@ -465,7 +465,7 @@
       position: absolute;
       top: 28px; left: 10%; right: 10%;
       height: 2px;
-      background: linear-gradient(90deg, rgba(0,150,171,0.15), rgba(0,150,171,0.8), rgba(0,150,171,0.15));
+      background: linear-gradient(90deg, rgba(59,130,246,0.15), rgba(59,130,246,0.8), rgba(59,130,246,0.15));
       z-index: 0;
     }
     .steps-grid {
@@ -482,7 +482,7 @@
       border: 2px solid var(--mna-teal);
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 1.3rem;
-      box-shadow: 0 0 0 6px rgba(0,150,171,0.15), 0 0 20px rgba(0,150,171,0.3);
+      box-shadow: 0 0 0 6px rgba(59,130,246,0.15), 0 0 20px rgba(59,130,246,0.3);
       font-family: var(--mna-font-display);
       font-size: 1.15rem; font-weight: 800;
       color: var(--mna-teal-hover);
@@ -493,7 +493,7 @@
       background: var(--mna-teal);
       color: #ffffff;
       transform: scale(1.08);
-      box-shadow: 0 0 0 8px rgba(0,150,171,0.25), 0 0 35px rgba(0,150,171,0.5);
+      box-shadow: 0 0 0 8px rgba(59,130,246,0.25), 0 0 35px rgba(59,130,246,0.5);
     }
     .step-title {
       font-size: 0.98rem; font-weight: 700;
@@ -515,7 +515,7 @@
     .cta-box {
       position: relative;
       background:
-        linear-gradient(135deg, rgba(0,150,171,0.15), rgba(0,150,171,0.04)),
+        linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.04)),
         var(--mna-card-bg);
       border: 1px solid var(--mna-border-teal-strong);
       border-radius: 28px;
@@ -529,7 +529,7 @@
       position: absolute;
       top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(0,150,171,0.12) 0%, transparent 40%);
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 40%);
       animation: rotateGlow 25s linear infinite;
       pointer-events: none;
     }
@@ -542,16 +542,16 @@
     .cta-icon {
       width: 70px; height: 70px;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.8rem;
       margin: 0 auto 1.5rem;
-      box-shadow: 0 15px 35px rgba(0,150,171,0.4);
+      box-shadow: 0 15px 35px rgba(59,130,246,0.4);
       animation: pulseIcon 3s ease-in-out infinite;
     }
     @keyframes pulseIcon {
-      0%, 100% { box-shadow: 0 15px 35px rgba(0,150,171,0.4); }
-      50% { box-shadow: 0 15px 50px rgba(0,150,171,0.6); }
+      0%, 100% { box-shadow: 0 15px 35px rgba(59,130,246,0.4); }
+      50% { box-shadow: 0 15px 50px rgba(59,130,246,0.6); }
     }
     .cta-box h2 {
       font-family: var(--mna-font-display);
@@ -574,11 +574,11 @@
     }
     .btn-cta {
       display: inline-flex; align-items: center; gap: 0.7rem;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff; font-weight: 700; font-size: 0.98rem;
       padding: 1.1rem 2.4rem;
       border-radius: 9999px;
-      box-shadow: 0 12px 28px rgba(0,150,171,0.4);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
       transition: var(--mna-transition);
       position: relative; overflow: hidden;
     }
@@ -592,7 +592,7 @@
     .btn-cta:hover::before { left: 100%; }
     .btn-cta:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0,150,171,0.55);
+      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-cta-secondary {
@@ -641,7 +641,7 @@
     .related-image::after {
       content: '';
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(2,17,29,0.9) 100%);
+      background: linear-gradient(180deg, transparent 40%, rgba(7,9,12,0.9) 100%);
     }
     .related-body { padding: 1.4rem 1.5rem; }
     .related-body h3 {
@@ -697,6 +697,10 @@
       }
     }
   </style>
+  <!-- Traduction FR / AR / EN -->
+  <script src="i18n.js"></script>
+  <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
+  <script src="components.js"></script>
 </head>
 <body>
 
@@ -832,13 +836,9 @@
         const placeholder = document.getElementById(id);
         if (!placeholder) return;
 
-        if (isFileProtocol) {
-          document.getElementById('mnaAlert').classList.add('show');
-          return;
-        }
-
-        fetch(path)
-          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+        (isFileProtocol
+          ? ((window.GARK_COMPONENTS || {})[path] ? Promise.resolve(window.GARK_COMPONENTS[path]) : Promise.reject('file'))
+          : fetch(path).then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status)))
           .then(html => {
             placeholder.innerHTML = html;
             placeholder.classList.add('loaded');
@@ -862,7 +862,7 @@
          2. RÉCUPÉRATION DU SLUG
          ============================================================ */
       const params = new URLSearchParams(window.location.search);
-      const slug = params.get('slug') || 'maconnerie';
+      const slug = params.get('slug') || 'installation-cameras';
 
       /* ============================================================
          3. VÉRIFICATION CONFIG
@@ -941,11 +941,11 @@
         document.getElementById('heroStats').style.display = 'none';
 
         const defaultSteps = [
-          { title: 'Prise de contact', description: 'Vous nous décrivez votre projet par téléphone ou via le formulaire.' },
-          { title: 'Visite technique', description: 'Notre chargé d\'études se déplace gratuitement sur site.' },
+          { title: 'Prise de contact', description: 'Vous nous décrivez votre besoin par téléphone, WhatsApp ou via le formulaire.' },
+          { title: 'Visite technique', description: 'Notre technicien se déplace gratuitement pour repérer les zones à couvrir.' },
           { title: 'Devis sous 48h', description: 'Vous recevez un chiffre précis, transparent et sans surprise.' },
-          { title: 'Réalisation', description: 'Exécution par nos artisans qualifiés dans le respect des délais.' },
-          { title: 'Réception & garantie', description: 'Contrôle qualité, remise des clés et garantie décennale.' }
+          { title: 'Installation', description: 'Pose des caméras, câblage propre et configuration du système.' },
+          { title: 'Mise en service', description: 'Tests, application installée sur votre smartphone et prise en main expliquée.' }
         ];
 
         document.getElementById('stepsGrid').innerHTML = defaultSteps.map((e, i) => `

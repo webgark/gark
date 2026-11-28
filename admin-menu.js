@@ -57,7 +57,7 @@
       .replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
     return parts.length > 1
       ? parts.map(p => p[0]).slice(0, 2).join('').toUpperCase()
-      : String(name || 'MB').substring(0, 2).toUpperCase();
+      : String(name || 'GK').substring(0, 2).toUpperCase();
   }
 
   function getCurrentPage() {
@@ -113,7 +113,7 @@
     if (!logoUrl || !String(logoUrl).trim()) {
       return {
         html: escapeHtml(initials),
-        style: 'background: linear-gradient(135deg, #0096ab, #006e82); box-shadow: 0 6px 16px rgba(0,150,171,0.4);'
+        style: 'background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 6px 16px rgba(59,130,246,0.4);'
       };
     }
 
@@ -121,7 +121,7 @@
     return {
       html: `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(brandState.name)}"
               style="width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit;"
-              onerror="this.style.display='none';this.parentNode.textContent='${escapeHtml(initials)}';this.parentNode.style.background='linear-gradient(135deg,#0096ab,#006e82)';this.parentNode.style.boxShadow='0 6px 16px rgba(0,150,171,0.4)';this.parentNode.style.padding='';" />`,
+              onerror="this.style.display='none';this.parentNode.textContent='${escapeHtml(initials)}';this.parentNode.style.background='linear-gradient(135deg,#3b82f6,#1d4ed8)';this.parentNode.style.boxShadow='0 6px 16px rgba(59,130,246,0.4)';this.parentNode.style.padding='';" />`,
       style: 'background: transparent; box-shadow: none; padding: 2px;'
     };
   }
@@ -221,12 +221,12 @@
       :root {
         --mna-sidebar-w: 240px;
         --mna-sidebar-w-collapsed: 76px;
-        --mna-sidebar-bg: #02111d;
-        --mna-sidebar-border: rgba(0,150,171,0.18);
+        --mna-sidebar-bg: #07090c;
+        --mna-sidebar-border: rgba(59,130,246,0.18);
         --mna-sidebar-text: #cbd5e1;
         --mna-sidebar-text-muted: #94a3b8;
-        --mna-sidebar-teal: #0096ab;
-        --mna-sidebar-teal-light: #00b4cc;
+        --mna-sidebar-teal: #3b82f6;
+        --mna-sidebar-teal-light: #60a5fa;
         --mna-notif-red: #eb4046;
         --mna-mobile-bar-h: 60px;
       }
@@ -263,7 +263,7 @@
         transition: width 0.3s ease, transform 0.3s ease;
         overflow-y: auto;
         overflow-x: hidden;
-        font-family: 'Poppins', system-ui, sans-serif;
+        font-family: 'Manrope', system-ui, sans-serif;
       }
 
       .mna-admin-wrapper.collapsed .mna-admin-sidebar {
@@ -272,7 +272,7 @@
 
       .mna-admin-sidebar::-webkit-scrollbar { width: 4px; }
       .mna-admin-sidebar::-webkit-scrollbar-thumb {
-        background: rgba(0,150,171,0.3);
+        background: rgba(59,130,246,0.3);
         border-radius: 2px;
       }
 
@@ -304,16 +304,16 @@
         width: 40px;
         height: 40px;
         flex-shrink: 0;
-        background: linear-gradient(135deg, #0096ab, #006e82);
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
         border-radius: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Chakra Petch', sans-serif;
         font-weight: 800;
         font-size: 0.95rem;
-        box-shadow: 0 6px 16px rgba(0,150,171,0.4);
+        box-shadow: 0 6px 16px rgba(59,130,246,0.4);
         overflow: hidden;
         transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
       }
@@ -374,7 +374,7 @@
       }
 
       .mna-sidebar-toggle:hover {
-        background: rgba(0,150,171,0.15);
+        background: rgba(59,130,246,0.15);
         border-color: var(--mna-sidebar-teal);
         color: var(--mna-sidebar-teal-light);
       }
@@ -446,17 +446,17 @@
       }
 
       .mna-sidebar-link:hover {
-        background: rgba(0,150,171,0.1);
+        background: rgba(59,130,246,0.1);
         color: #fff;
       }
 
       .mna-sidebar-link:hover i { opacity: 1; }
 
       .mna-sidebar-link.active {
-        background: linear-gradient(135deg, rgba(0,150,171,0.28), rgba(0,150,171,0.08));
+        background: linear-gradient(135deg, rgba(59,130,246,0.28), rgba(59,130,246,0.08));
         color: #fff;
         font-weight: 600;
-        box-shadow: inset 0 0 0 1px rgba(0,150,171,0.4);
+        box-shadow: inset 0 0 0 1px rgba(59,130,246,0.4);
       }
 
       .mna-sidebar-link.active i {
@@ -549,7 +549,7 @@
         position: fixed;
         top: 0; left: 0; right: 0;
         height: var(--mna-mobile-bar-h);
-        background: rgba(2,17,29,0.95);
+        background: rgba(7,9,12,0.95);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--mna-sidebar-border);
@@ -562,7 +562,7 @@
       .mna-mobile-burger {
         width: 40px; height: 40px;
         border-radius: 10px;
-        background: rgba(0,150,171,0.15);
+        background: rgba(59,130,246,0.15);
         border: 1px solid var(--mna-sidebar-border);
         color: var(--mna-sidebar-teal-light);
         font-size: 1rem;
@@ -574,7 +574,7 @@
         flex-shrink: 0;
       }
 
-      .mna-mobile-burger:hover { background: rgba(0,150,171,0.25); }
+      .mna-mobile-burger:hover { background: rgba(59,130,246,0.25); }
 
       .mna-mobile-brand {
         display: flex;
@@ -583,7 +583,7 @@
         color: #fff;
         font-size: 0.85rem;
         font-weight: 700;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Manrope', sans-serif;
         flex: 1;
         min-width: 0;
         overflow: hidden;
@@ -606,7 +606,7 @@
         position: relative;
         width: 40px; height: 40px;
         border-radius: 10px;
-        background: rgba(0,150,171,0.15);
+        background: rgba(59,130,246,0.15);
         border: 1px solid var(--mna-sidebar-border);
         color: var(--mna-sidebar-teal-light);
         font-size: 1rem;
@@ -618,7 +618,7 @@
         flex-shrink: 0;
       }
 
-      .mna-mobile-notif-btn:hover { background: rgba(0,150,171,0.25); }
+      .mna-mobile-notif-btn:hover { background: rgba(59,130,246,0.25); }
 
       .mna-mobile-notif-count {
         display: none;
@@ -634,7 +634,7 @@
         align-items: center;
         justify-content: center;
         box-shadow: 0 3px 8px rgba(235,64,70,0.6);
-        border: 2px solid #02111d;
+        border: 2px solid #07090c;
       }
 
       .mna-mobile-notif-count.show { display: inline-flex; }
@@ -643,7 +643,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(2,17,29,0.7);
+        background: rgba(7,9,12,0.7);
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
         z-index: 450;
@@ -666,10 +666,10 @@
       }
 
       .mna-notif-toast {
-        background: rgba(13,59,92,0.98);
+        background: rgba(31,41,55,0.98);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(0,150,171,0.4);
+        border: 1px solid rgba(59,130,246,0.4);
         border-left: 4px solid var(--mna-sidebar-teal);
         border-radius: 14px;
         padding: 1rem 1.1rem;
@@ -686,8 +686,8 @@
 
       .mna-notif-toast:hover { transform: translateX(-4px); }
 
-      .mna-notif-toast.devis    { border-left-color: #f4b942; }
-      .mna-notif-toast.contact  { border-left-color: #0096ab; }
+      .mna-notif-toast.devis    { border-left-color: #ef4444; }
+      .mna-notif-toast.contact  { border-left-color: #3b82f6; }
 
       .mna-notif-toast .mna-notif-icon {
         width: 42px; height: 42px;
@@ -700,13 +700,13 @@
       }
 
       .mna-notif-toast.devis .mna-notif-icon {
-        background: rgba(244,185,66,0.18);
-        color: #f4b942;
+        background: rgba(239,68,68,0.18);
+        color: #ef4444;
       }
 
       .mna-notif-toast.contact .mna-notif-icon {
-        background: rgba(0,150,171,0.18);
-        color: #00b4cc;
+        background: rgba(59,130,246,0.18);
+        color: #60a5fa;
       }
 
       .mna-notif-toast .mna-notif-content { flex: 1; min-width: 0; }
@@ -716,7 +716,7 @@
         font-weight: 700;
         margin-bottom: 0.2rem;
         color: #fff;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Chakra Petch', sans-serif;
       }
 
       .mna-notif-toast .mna-notif-msg {

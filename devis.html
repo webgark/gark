@@ -6,11 +6,11 @@
   <meta name="description" content="Devis gratuit GARK sous 48h : caméras de surveillance, enregistreurs, alarmes, interphones. Sans engagement.">
   <title>Devis Gratuit en 48h · GARK</title>
 <!-- Placeholder temporaire (remplacé par config.js) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -82,8 +82,8 @@
       position: relative;
       padding: 4rem 1.5rem 4rem;
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.12) 0%, transparent 50%),
         var(--mna-section-alt);
       overflow: hidden;
       transition: background 0.4s ease;
@@ -92,8 +92,8 @@
       content: '';
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(0,150,171,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,150,171,0.04) 1px, transparent 1px);
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
@@ -181,10 +181,10 @@
     .reassurance-icon {
       width: 48px; height: 48px; flex-shrink: 0;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.15rem;
-      box-shadow: 0 6px 16px rgba(0,150,171,0.3);
+      box-shadow: 0 6px 16px rgba(59,130,246,0.3);
     }
     .reassurance-card h4 {
       font-size: 0.98rem; font-weight: 700;
@@ -224,7 +224,7 @@
     .form-step-title .step-num {
       display: inline-flex; align-items: center; justify-content: center;
       width: 28px; height: 28px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       font-size: 0.8rem; font-weight: 800;
       color: #ffffff; flex-shrink: 0;
     }
@@ -270,13 +270,13 @@
     .field select:focus,
     .field textarea:focus {
       border-color: var(--mna-teal);
-      box-shadow: 0 0 0 3px rgba(0,150,171,0.18);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
       background: var(--mna-input-bg-focus);
     }
 
     .field select {
       appearance: none;
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230096ab' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
       background-repeat: no-repeat;
       background-position: right 1rem center;
       padding-right: 2.5rem;
@@ -310,15 +310,15 @@
     }
     .radio-chip:hover {
       border-color: var(--mna-border-teal-strong);
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
     }
     .radio-chip input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-chip:has(input:checked) {
       border-color: var(--mna-teal);
-      background: linear-gradient(135deg, rgba(0,150,171,0.3), rgba(0,150,171,0.1));
+      background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(59,130,246,0.1));
       color: var(--mna-white);
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0,150,171,0.25);
+      box-shadow: 0 4px 12px rgba(59,130,246,0.25);
     }
 
     .checkbox-row {
@@ -338,10 +338,10 @@
       display: inline-flex; align-items: center; justify-content: center;
       gap: 0.7rem; width: 100%;
       padding: 1.15rem 2rem; margin-top: 1.5rem;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff; font-weight: 700; font-size: 1rem;
       border-radius: 9999px;
-      box-shadow: 0 12px 28px rgba(0,150,171,0.4);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
       transition: var(--mna-transition);
       position: relative; overflow: hidden;
     }
@@ -355,7 +355,7 @@
     .btn-submit:hover::before { left: 100%; }
     .btn-submit:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0,150,171,0.55);
+      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-submit i { transition: transform 0.25s ease; }
@@ -374,9 +374,9 @@
       padding: 1.6rem 1.5rem;
     }
     .side-card.primary {
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff;
-      box-shadow: 0 15px 35px rgba(0,150,171,0.35);
+      box-shadow: 0 15px 35px rgba(59,130,246,0.35);
     }
     .side-card.primary h3 {
       font-size: 1.05rem; font-weight: 700;
@@ -394,7 +394,7 @@
       transition: var(--mna-transition);
     }
     .side-card.primary .phone-link:hover {
-      background: #f0f9fb; transform: translateY(-2px);
+      background: #eff6ff; transform: translateY(-2px);
     }
     .side-card.primary .phone-link i { font-size: 1.1rem; }
 
@@ -442,7 +442,7 @@
     }
     .section-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal);
       color: var(--mna-teal-hover);
       padding: 0.3rem 1rem;
@@ -489,7 +489,7 @@
     }
     .step-icon {
       width: 48px; height: 48px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.15rem;
       margin-bottom: 1rem;
@@ -569,11 +569,11 @@
       color: var(--mna-white);
       transition: var(--mna-transition);
     }
-    .faq-trigger:hover { background: rgba(0,150,171,0.06); }
+    .faq-trigger:hover { background: rgba(59,130,246,0.06); }
     .faq-trigger .faq-icon {
       flex-shrink: 0;
       width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(0,150,171,0.15);
+      background: rgba(59,130,246,0.15);
       border: 1px solid var(--mna-border-teal);
       display: flex; align-items: center; justify-content: center;
       color: var(--mna-teal-hover);
@@ -637,6 +637,10 @@
       }
     }
   </style>
+  <!-- Traduction FR / AR / EN -->
+  <script src="i18n.js"></script>
+  <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
+  <script src="components.js"></script>
 </head>
 <body>
 
@@ -751,7 +755,7 @@
           </div>
         </div>
 
-        <!-- STEP 2 : TERRAIN -->
+        <!-- STEP 2 : LIEU -->
         <div class="form-step">
           <h2 class="form-step-title">
             <span class="step-num">2</span>
@@ -1031,13 +1035,9 @@
         const placeholder = document.getElementById(id);
         if (!placeholder) return;
 
-        if (isFileProtocol) {
-          document.getElementById('mnaAlert').classList.add('show');
-          return;
-        }
-
-        fetch(path)
-          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+        (isFileProtocol
+          ? ((window.GARK_COMPONENTS || {})[path] ? Promise.resolve(window.GARK_COMPONENTS[path]) : Promise.reject('file'))
+          : fetch(path).then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status)))
           .then(html => {
             placeholder.innerHTML = html;
             placeholder.classList.add('loaded');
@@ -1193,12 +1193,12 @@
          3. TYPES DE PROJET DEPUIS SUPABASE
          ============================================================ */
       const FALLBACK_PROJECTS = [
-        'Maçonnerie générale',
-        'Construction de villa',
-        'Piscine sur-mesure',
-        'Extension de maison',
-        'Aménagements extérieurs',
-        'Rénovation complète',
+        'Installation de caméras',
+        'Accès depuis le smartphone',
+        'Enregistreur DVR / NVR',
+        'Maintenance et dépannage',
+        'Alarme et détecteurs',
+        'Interphone vidéo',
         'Autre / projet multiple'
       ];
 

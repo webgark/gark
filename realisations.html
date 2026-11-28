@@ -18,11 +18,11 @@
     })();
   </script>
 <!-- Placeholder temporaire (remplacé par config.js) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230096ab'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -35,31 +35,31 @@
 
     /* ---- FALLBACKS ---- */
     :root {
-      --mna-footer-bg: #082c47;
-      --mna-footer-bg-alt: #0d3b5c;
-      --mna-section-alt: linear-gradient(180deg, #051c2e 0%, #02111d 100%);
-      --mna-section-dark: linear-gradient(180deg, #02111d 0%, #051c2e 100%);
-      --mna-section-black: #02111d;
-      --mna-card-bg: rgba(13, 59, 92, 0.55);
-      --mna-card-bg-hover: rgba(13, 59, 92, 0.75);
-      --mna-input-bg: rgba(2, 17, 29, 0.5);
-      --mna-input-bg-focus: rgba(2, 17, 29, 0.7);
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #00b4cc;
+      --mna-footer-bg: #111827;
+      --mna-footer-bg-alt: #1f2937;
+      --mna-section-alt: linear-gradient(180deg, #0d1117 0%, #07090c 100%);
+      --mna-section-dark: linear-gradient(180deg, #07090c 0%, #0d1117 100%);
+      --mna-section-black: #07090c;
+      --mna-card-bg: rgba(31, 41, 55, 0.55);
+      --mna-card-bg-hover: rgba(31, 41, 55, 0.75);
+      --mna-input-bg: rgba(7, 9, 12, 0.5);
+      --mna-input-bg-focus: rgba(7, 9, 12, 0.7);
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #60a5fa;
       --mna-coral: #eb4046;
       --mna-coral-hover: #ff5a60;
-      --mna-gold: #f4b942;
-      --mna-gold-light: #ffd76e;
+      --mna-gold: #ef4444;
+      --mna-gold-light: #fca5a5;
       --mna-white: #ffffff;
       --mna-text-light: #94a3b8;
       --mna-text-lighter: #cbd5e1;
       --mna-border: rgba(255, 255, 255, 0.08);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
       --mna-shadow-card: 0 25px 60px rgba(0, 0, 0, 0.4);
       --mna-shadow-hover: 0 30px 70px rgba(0, 0, 0, 0.5);
-      --mna-font: 'Poppins', system-ui, sans-serif;
-      --mna-font-display: 'Space Grotesk', system-ui, sans-serif;
+      --mna-font: 'Manrope', system-ui, sans-serif;
+      --mna-font-display: 'Chakra Petch', system-ui, sans-serif;
       --mna-transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
@@ -74,20 +74,20 @@
       --mna-card-bg-hover: #f1f5f9;
       --mna-input-bg: #ffffff;
       --mna-input-bg-focus: #f8fafc;
-      --mna-teal: #0096ab;
-      --mna-teal-hover: #007a8f;
+      --mna-teal: #3b82f6;
+      --mna-teal-hover: #2563eb;
       --mna-coral: #eb4046;
       --mna-coral-hover: #d13540;
-      --mna-gold: #d99f1f;
-      --mna-gold-light: #f4b942;
-      --mna-white: #082c47;
+      --mna-gold: #dc2626;
+      --mna-gold-light: #ef4444;
+      --mna-white: #111827;
       --mna-text-light: #64748b;
       --mna-text-lighter: #334155;
-      --mna-border: rgba(0, 150, 171, 0.15);
-      --mna-border-teal: rgba(0, 150, 171, 0.25);
-      --mna-border-teal-strong: rgba(0, 150, 171, 0.5);
-      --mna-shadow-card: 0 15px 40px rgba(8, 44, 71, 0.08);
-      --mna-shadow-hover: 0 25px 55px rgba(8, 44, 71, 0.12);
+      --mna-border: rgba(59, 130, 246, 0.15);
+      --mna-border-teal: rgba(59, 130, 246, 0.25);
+      --mna-border-teal-strong: rgba(59, 130, 246, 0.5);
+      --mna-shadow-card: 0 15px 40px rgba(17, 24, 39, 0.08);
+      --mna-shadow-hover: 0 25px 55px rgba(17, 24, 39, 0.12);
     }
 
     /* ============================================================
@@ -140,8 +140,8 @@
       position: relative;
       padding: 4rem 1.5rem 5rem;
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.12) 0%, transparent 50%),
         var(--mna-section-alt);
       overflow: hidden;
       text-align: center;
@@ -149,16 +149,16 @@
     }
     [data-theme="light"] .hero-realisations {
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(0,150,171,0.10) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(0,150,171,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.07) 0%, transparent 50%),
         var(--mna-section-alt);
     }
     .hero-realisations::before {
       content: '';
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(0,150,171,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,150,171,0.04) 1px, transparent 1px);
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
@@ -173,7 +173,7 @@
 
     .breadcrumb {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal-strong);
       border-radius: 9999px;
       padding: 0.4rem 1.2rem;
@@ -202,7 +202,7 @@
       opacity: 0; animation: fadeInUp 0.9s 0.25s ease forwards;
     }
     .hero-realisations h1 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #4dd0e1 50%, var(--mna-gold) 100%);
+      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #93c5fd 50%, var(--mna-gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -284,7 +284,7 @@
     }
     .section-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(0,150,171,0.1);
+      background: rgba(59,130,246,0.1);
       border: 1px solid var(--mna-border-teal-strong);
       color: var(--mna-teal-hover);
       padding: 0.3rem 1rem;
@@ -324,10 +324,10 @@
       transform: translateY(-2px);
     }
     .filter-tab.active {
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       border-color: var(--mna-teal);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(0,150,171,0.35);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.35);
     }
     .filter-tab.active i { color: #ffffff; }
 
@@ -392,7 +392,7 @@
     .project-card:hover {
       border-color: var(--mna-border-teal-strong);
       transform: translateY(-8px);
-      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(0,150,171,0.15);
+      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(59,130,246,0.15);
     }
 
     .project-img {
@@ -403,15 +403,15 @@
     .project-img::after {
       content: '';
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(2,17,29,0.05) 0%, rgba(2,17,29,0.85) 100%);
+      background: linear-gradient(180deg, rgba(7,9,12,0.05) 0%, rgba(7,9,12,0.85) 100%);
       transition: var(--mna-transition);
       pointer-events: none;
     }
     [data-theme="light"] .project-img::after {
-      background: linear-gradient(180deg, rgba(248,250,252,0.05) 0%, rgba(8,44,71,0.55) 100%);
+      background: linear-gradient(180deg, rgba(248,250,252,0.05) 0%, rgba(17,24,39,0.55) 100%);
     }
     .project-card:hover .project-img::after {
-      background: linear-gradient(180deg, rgba(2,17,29,0.15) 0%, rgba(2,17,29,0.75) 100%);
+      background: linear-gradient(180deg, rgba(7,9,12,0.15) 0%, rgba(7,9,12,0.75) 100%);
     }
     .project-img .project-bg {
       position: absolute; inset: 0;
@@ -437,7 +437,7 @@
     .project-year {
       position: absolute; top: 1rem; right: 1rem;
       z-index: 2;
-      background: rgba(2,17,29,0.7);
+      background: rgba(7,9,12,0.7);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.15);
       color: #ffffff;
@@ -506,7 +506,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(2,17,29,0.75);
+      background: rgba(7,9,12,0.75);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.18);
       color: #ffffff;
@@ -540,13 +540,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(0,150,171,0.95);
+      background: rgba(59,130,246,0.95);
       color: #fff;
       padding: 0.7rem 1.4rem;
       border-radius: 9999px;
       font-size: 0.82rem;
       font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0,150,171,0.5);
+      box-shadow: 0 10px 30px rgba(59,130,246,0.5);
       transform: translateY(10px);
       transition: var(--mna-transition);
     }
@@ -559,7 +559,7 @@
       position: fixed;
       inset: 0;
       z-index: 100000;
-      background: rgba(2,17,29,0.96);
+      background: rgba(7,9,12,0.96);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       display: none;
@@ -626,7 +626,7 @@
       cursor: pointer;
     }
     .lb-btn:hover {
-      background: rgba(0,150,171,0.9);
+      background: rgba(59,130,246,0.9);
       border-color: var(--mna-teal);
       transform: scale(1.05);
     }
@@ -763,7 +763,7 @@
     }
     .lightbox-thumbs::-webkit-scrollbar { height: 6px; }
     .lightbox-thumbs::-webkit-scrollbar-thumb {
-      background: rgba(0,150,171,0.5);
+      background: rgba(59,130,246,0.5);
       border-radius: 3px;
     }
     .lb-thumb {
@@ -783,7 +783,7 @@
     .lb-thumb.active {
       opacity: 1;
       border-color: var(--mna-teal);
-      box-shadow: 0 0 0 3px rgba(0,150,171,0.3);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
     }
 
     @media (max-width: 700px) {
@@ -826,7 +826,7 @@
       position: absolute;
       top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(0,150,171,0.12) 0%, transparent 40%);
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 40%);
       animation: rotateGlow 25s linear infinite;
       pointer-events: none;
     }
@@ -838,16 +838,16 @@
 
     .cta-icon {
       width: 70px; height: 70px; border-radius: 20px;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.8rem;
       margin: 0 auto 1.5rem;
-      box-shadow: 0 15px 35px rgba(0,150,171,0.4);
+      box-shadow: 0 15px 35px rgba(59,130,246,0.4);
       animation: pulseIcon 3s ease-in-out infinite;
     }
     @keyframes pulseIcon {
-      0%, 100% { box-shadow: 0 15px 35px rgba(0,150,171,0.4); transform: scale(1); }
-      50% { box-shadow: 0 15px 50px rgba(0,150,171,0.6); transform: scale(1.03); }
+      0%, 100% { box-shadow: 0 15px 35px rgba(59,130,246,0.4); transform: scale(1); }
+      50% { box-shadow: 0 15px 50px rgba(59,130,246,0.6); transform: scale(1.03); }
     }
 
     .cta-box h2 {
@@ -860,7 +860,7 @@
       color: var(--mna-white);
     }
     .cta-box h2 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover), #4dd0e1);
+      background: linear-gradient(135deg, var(--mna-teal-hover), #93c5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -877,11 +877,11 @@
     }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 0.7rem;
-      background: linear-gradient(135deg, var(--mna-teal), #006e82);
+      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
       color: #ffffff; font-weight: 700; font-size: 0.98rem;
       padding: 1.1rem 2.4rem; border-radius: 9999px;
       transition: var(--mna-transition);
-      box-shadow: 0 12px 28px rgba(0,150,171,0.4);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
       white-space: nowrap; position: relative; overflow: hidden;
     }
     .btn-primary::before {
@@ -894,7 +894,7 @@
     .btn-primary:hover::before { left: 100%; }
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0,150,171,0.55);
+      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-primary i { transition: transform 0.25s ease; }
@@ -952,6 +952,10 @@
       }
     }
   </style>
+  <!-- Traduction FR / AR / EN -->
+  <script src="i18n.js"></script>
+  <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
+  <script src="components.js"></script>
 </head>
 <body>
 
@@ -973,8 +977,8 @@
       </nav>
 
       <h1>
-        Plus de <span class="accent">100 Projets</span><br>
-        Livrés avec Passion
+        Nos <span class="accent">Installations</span><br>
+        Réalisées avec Soin
       </h1>
 
       <p class="lead">
@@ -987,20 +991,20 @@
   <section class="stats-bar">
     <div class="stats-bar-inner">
       <div class="stat-item">
-        <div class="stat-val" data-count="100" data-suffix="+">0</div>
-        <div class="stat-lbl">Projets livrés</div>
+        <div class="stat-val" data-count="24" data-suffix="/7">0</div>
+        <div class="stat-lbl">Accès à distance</div>
       </div>
       <div class="stat-item">
-        <div class="stat-val" data-count="25" data-suffix=" Ans">0</div>
-        <div class="stat-lbl">D'expérience</div>
+        <div class="stat-val" data-count="4" data-suffix="K">0</div>
+        <div class="stat-lbl">Résolution jusqu'à</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" data-count="48" data-suffix="h">0</div>
+        <div class="stat-lbl">Pour votre devis</div>
       </div>
       <div class="stat-item">
         <div class="stat-val" data-count="100" data-suffix="%">0</div>
-        <div class="stat-lbl">Clients satisfaits</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-val" data-count="10" data-suffix=" Ans">0</div>
-        <div class="stat-lbl">Garantie décennale</div>
+        <div class="stat-lbl">Devis gratuit</div>
       </div>
     </div>
   </section>
@@ -1128,13 +1132,9 @@
         const placeholder = document.getElementById(id);
         if (!placeholder) return;
 
-        if (isFileProtocol) {
-          document.getElementById('mnaAlert').classList.add('show');
-          return;
-        }
-
-        fetch(path)
-          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+        (isFileProtocol
+          ? ((window.GARK_COMPONENTS || {})[path] ? Promise.resolve(window.GARK_COMPONENTS[path]) : Promise.reject('file'))
+          : fetch(path).then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status)))
           .then(html => {
             placeholder.innerHTML = html;
             placeholder.classList.add('loaded');
@@ -1177,27 +1177,19 @@
 
       // Mapping slug → icône FontAwesome (fallback : fa-tag)
       const ICON_MAP = {
-        villa: 'fa-home',
-        piscine: 'fa-swimmer',
-        extension: 'fa-expand-arrows-alt',
-        maconnerie: 'fa-hard-hat',
-        amenagement: 'fa-tree',
-        renovation: 'fa-hammer',
-        toiture: 'fa-home',
-        carrelage: 'fa-th-large',
-        plomberie: 'fa-wrench',
-        electricite: 'fa-bolt',
-        peinture: 'fa-paint-roller',
-        isolation: 'fa-layer-group',
-        terrasse: 'fa-border-all',
-        cloture: 'fa-border-style'
+        'installation-cameras': 'fa-video',
+        'acces-smartphone': 'fa-mobile-alt',
+        'enregistreurs-dvr-nvr': 'fa-hdd',
+        'maintenance-depannage': 'fa-tools',
+        'alarmes': 'fa-bell',
+        'interphones-video': 'fa-door-open'
       };
 
       // Palette de couleurs pour les tags de catégorie
       const TAG_COLORS = [
-        { bg: 'rgba(0,150,171,0.95)',  text: '#ffffff' },
+        { bg: 'rgba(59,130,246,0.95)',  text: '#ffffff' },
         { bg: 'rgba(37,211,102,0.95)', text: '#ffffff' },
-        { bg: 'rgba(244,185,66,0.95)', text: '#02111d' },
+        { bg: 'rgba(239,68,68,0.95)', text: '#07090c' },
         { bg: 'rgba(235,64,70,0.95)',  text: '#ffffff' },
         { bg: 'rgba(148,163,184,0.95)', text: '#ffffff' },
         { bg: 'rgba(168,85,247,0.95)', text: '#ffffff' },
@@ -1342,7 +1334,7 @@
         }
 
         grid.innerHTML = items.map((p, idx) => {
-          const catClass = p.category || 'villa';
+          const catClass = p.category || 'installation-cameras';
           const catLabel = getCategoryLabel(catClass);
           const catIcon = getCategoryIcon(catClass);
           const tagColor = getTagColor(catClass);
@@ -1351,7 +1343,7 @@
             ? p.images
             : (p.image ? [p.image] : []);
           const cover = images[0]
-            || 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=70&fm=webp';
+            || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%23111827%22/%3E%3Cg fill=%22none%22 stroke=%22%2393c5fd%22 stroke-width=%2212%22 stroke-linejoin=%22round%22 opacity=%22.6%22%3E%3Cpath d=%22M300 200h170l50 40v40l-50 40H300z%22/%3E%3Cpath d=%22M520 250l60-30v80l-60-30%22/%3E%3C/g%3E%3Ccircle cx=%22370%22 cy=%22260%22 r=%2228%22 fill=%22%2393c5fd%22 opacity=%22.6%22/%3E%3C/svg%3E';
           const imgCount = images.length;
 
           return `
@@ -1551,7 +1543,7 @@
 
         const images = getProjectImages(project);
         if (images.length === 0) {
-          images.push('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80&fm=webp');
+          images.push('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%23111827%22/%3E%3Cg fill=%22none%22 stroke=%22%2393c5fd%22 stroke-width=%2212%22 stroke-linejoin=%22round%22 opacity=%22.6%22%3E%3Cpath d=%22M300 200h170l50 40v40l-50 40H300z%22/%3E%3Cpath d=%22M520 250l60-30v80l-60-30%22/%3E%3C/g%3E%3Ccircle cx=%22370%22 cy=%22260%22 r=%2228%22 fill=%22%2393c5fd%22 opacity=%22.6%22/%3E%3C/svg%3E');
         }
 
         lightboxState.projectIdx = projectIdx;
@@ -1560,7 +1552,7 @@
         lightboxState.isOpen = true;
 
         // Header
-        const catClass = project.category || 'villa';
+        const catClass = project.category || 'installation-cameras';
         document.getElementById('lbTitle').textContent = project.title || '—';
         document.getElementById('lbCategory').innerHTML = `
           <i class="fas ${getCategoryIcon(catClass)}"></i>

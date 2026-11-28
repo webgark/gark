@@ -6,14 +6,14 @@
   :root,
   [data-theme="dark"] {
     --hdr-bg: #ffffff;
-    --hdr-bg-top: #0c3b5e;
+    --hdr-bg-top: #1f2937;
     --hdr-text: #1e293b;
-    --hdr-text-strong: #0c3b5e;
+    --hdr-text-strong: #1f2937;
     --hdr-text-muted: #64748b;
     --hdr-border: #e2e8f0;
     --hdr-hover-bg: #f8fafc;
-    --hdr-teal: #0096ab;
-    --hdr-teal-dark: #007d8f;
+    --hdr-teal: #3b82f6;
+    --hdr-teal-dark: #2563eb;
     --hdr-teal-soft: #e0f2fe;
     --hdr-teal-soft-2: #f0f9ff;
     --hdr-star: #fbbc04;
@@ -22,18 +22,18 @@
 
   [data-theme="light"] {
     --hdr-bg: #ffffff;
-    --hdr-bg-top: #082c47;
+    --hdr-bg-top: #111827;
     --hdr-text: #1e293b;
-    --hdr-text-strong: #082c47;
+    --hdr-text-strong: #111827;
     --hdr-text-muted: #64748b;
     --hdr-border: #e2e8f0;
     --hdr-hover-bg: #f8fafc;
-    --hdr-teal: #0096ab;
-    --hdr-teal-dark: #007d8f;
+    --hdr-teal: #3b82f6;
+    --hdr-teal-dark: #2563eb;
     --hdr-teal-soft: #e0f2fe;
     --hdr-teal-soft-2: #f0f9ff;
     --hdr-star: #fbbc04;
-    --hdr-shadow: 0 2px 10px rgba(8, 44, 71, 0.06);
+    --hdr-shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
   }
 
   /* Base Reset & Fonts */
@@ -131,7 +131,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(0, 150, 171, 0.3);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
     overflow: hidden;
     padding: 4px;
     transition: background 0.3s ease, box-shadow 0.3s ease;
@@ -291,7 +291,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(0,150,171,0.06), transparent);
+    background: linear-gradient(135deg, rgba(59,130,246,0.06), transparent);
     opacity: 0;
     transition: opacity 0.25s;
     pointer-events: none;
@@ -299,7 +299,7 @@
 
   .rating-badge:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0,150,171,0.22);
+    box-shadow: 0 6px 16px rgba(59,130,246,0.22);
     border-color: var(--hdr-teal);
   }
 
@@ -396,7 +396,7 @@
     font-weight: 700;
     font-size: 15px;
     transition: background 0.2s, transform 0.1s;
-    box-shadow: 0 4px 12px rgba(0, 150, 171, 0.25);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
     white-space: nowrap;
   }
 
@@ -470,7 +470,7 @@
     align-items: center;
     justify-content: center;
     z-index: 1001;
-    box-shadow: 0 4px 12px rgba(0, 150, 171, 0.35);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
     transition: background 0.2s, transform 0.2s;
   }
 
@@ -767,11 +767,12 @@
      CONSTANTES
      ============================================================ */
   const ICONS = {
-    maconnerie: 'fa-solid fa-hard-hat',
-    villa: 'fa-solid fa-home',
-    piscine: 'fa-solid fa-swimmer',
-    extension: 'fa-solid fa-expand-arrows-alt',
-    amenagement: 'fa-solid fa-tree'
+    'installation-cameras': 'fa-solid fa-video',
+    'acces-smartphone': 'fa-solid fa-mobile-alt',
+    'enregistreurs-dvr-nvr': 'fa-solid fa-hdd',
+    'maintenance-depannage': 'fa-solid fa-tools',
+    'alarmes': 'fa-solid fa-bell',
+    'interphones-video': 'fa-solid fa-door-open'
   };
 
   const ROW_ID = 1;
@@ -1001,7 +1002,7 @@
         Erreur de chargement
       </li>
       <li>
-        <a href="services.html" style="color:#0096ab;">
+        <a href="services.html" style="color:#3b82f6;">
           <i class="fa-solid fa-arrow-right"></i> Voir tous les services
         </a>
       </li>
