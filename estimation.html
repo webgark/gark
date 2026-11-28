@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="tarifs.js"></script>
 
@@ -756,6 +756,17 @@
       .est-mobile { display: block; }
       .sidebar .estimate-card { display: none; }
     }
+    .sub-label { font-size: 0.82rem; font-weight: 600; color: var(--mna-text-lighter); margin: 1rem 0 0.5rem; }
+    .radio-group.five { grid-template-columns: repeat(5, 1fr); }
+    .radio-group.three { grid-template-columns: repeat(3, 1fr); }
+    .metres-row { display: flex; align-items: center; gap: 0.8rem; }
+    .metres-row input { max-width: 110px; }
+    .metres-row small { font-size: 0.75rem; color: var(--mna-text-light); }
+    @media (max-width: 640px) { .radio-group.five { grid-template-columns: 1fr 1fr; } .radio-group.three { grid-template-columns: 1fr 1fr 1fr; } }
+    .est-detail { list-style: none; margin: 0.9rem 0 0; padding: 0.8rem 0 0; border-top: 1px dashed var(--mna-border-teal); font-size: 0.8rem; }
+    .est-detail li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.2rem 0; color: var(--mna-text-light); }
+    .est-detail li b { color: var(--mna-white); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+    .est-detail li.tot { border-top: 1px solid var(--mna-border-teal); margin-top: 0.3rem; padding-top: 0.45rem; font-weight: 700; color: var(--mna-white); }
     .radio-group.days-group { grid-template-columns: repeat(3, 1fr) !important; }
   </style>
   <!-- Traduction FR / AR / EN -->
@@ -844,9 +855,55 @@
           </div>
         </div>
 
+        <!-- 3 : CÂBLES -->
+        <div class="form-step">
+          <h2 class="form-step-title"><span class="step-num">3</span> Passage des câbles</h2>
+          <p class="form-step-sub">Ces choix changent le prix. Si vous ne savez pas, laissez les choix par défaut.</p>
+
+          <div class="field">
+            <label for="metres">Longueur moyenne de câble par caméra (mètres)</label>
+            <div class="metres-row">
+              <input type="number" id="metres" name="metres" value="15" min="3" max="200" inputmode="numeric">
+              <small>Distance entre la caméra et l'enregistreur. Proposée selon le lieu, modifiable.</small>
+            </div>
+          </div>
+
+          <div class="sub-label">Type de murs</div>
+          <div class="radio-group">
+            <label class="radio-chip"><input type="radio" name="mur" value="placo"><span>Placo</span></label>
+            <label class="radio-chip"><input type="radio" name="mur" value="brique" checked><span>Brique</span></label>
+            <label class="radio-chip"><input type="radio" name="mur" value="beton"><span>Béton</span></label>
+            <label class="radio-chip"><input type="radio" name="mur" value="pierre"><span>Pierre</span></label>
+          </div>
+
+          <div class="sub-label">Câbles à l'intérieur</div>
+          <div class="radio-group">
+            <label class="radio-chip"><input type="radio" name="passInt" value="goulotte" checked><span>Dans une goulotte</span></label>
+            <label class="radio-chip"><input type="radio" name="passInt" value="gaine"><span>Dans une gaine</span></label>
+            <label class="radio-chip"><input type="radio" name="passInt" value="direct"><span>Fixé directement</span></label>
+            <label class="radio-chip"><input type="radio" name="passInt" value="saignee"><span>Encastré dans le mur</span></label>
+          </div>
+
+          <div class="sub-label">Câbles à l'extérieur</div>
+          <div class="radio-group five">
+            <label class="radio-chip"><input type="radio" name="passExt" value="direct" checked><span>Fixé directement</span></label>
+            <label class="radio-chip"><input type="radio" name="passExt" value="gaine"><span>Dans une gaine</span></label>
+            <label class="radio-chip"><input type="radio" name="passExt" value="goulotte"><span>Dans une goulotte</span></label>
+            <label class="radio-chip"><input type="radio" name="passExt" value="saignee"><span>Encastré dans le mur</span></label>
+            <label class="radio-chip"><input type="radio" name="passExt" value="enterre"><span>Sous terre</span></label>
+          </div>
+
+          <div class="sub-label">Hauteur des caméras extérieures</div>
+          <div class="radio-group three">
+            <label class="radio-chip"><input type="radio" name="hauteur" value="normal" checked><span>Normale</span></label>
+            <label class="radio-chip"><input type="radio" name="hauteur" value="echelle"><span>Grande échelle</span></label>
+            <label class="radio-chip"><input type="radio" name="hauteur" value="echafaudage"><span>Échafaudage</span></label>
+          </div>
+        </div>
+
         <!-- 3 : QUALITÉ -->
         <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">3</span> Qualité d'image</h2>
+          <h2 class="form-step-title"><span class="step-num">4</span> Qualité d'image</h2>
           <p class="form-step-sub">Pour vous conseiller le matériel à acheter. Plus la qualité est haute, plus on voit les détails (visages, plaques).</p>
           <div class="quality-grid">
             <label class="radio-chip"><input type="radio" name="qualite" value="2"><b>2 MP</b><small>Full HD · économique</small></label>
@@ -857,7 +914,7 @@
 
         <!-- 4 : ENREGISTREMENT + OPTIONS -->
         <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">4</span> Enregistrement et autres installations</h2>
+          <h2 class="form-step-title"><span class="step-num">5</span> Enregistrement et autres installations</h2>
           <p class="form-step-sub">Combien de jours de vidéo voulez-vous garder ? (pour choisir la taille du disque dur)</p>
           <div class="field">
             <div class="radio-group days-group">
@@ -879,12 +936,13 @@
           <h3>Prix approximatif de l'installation</h3>
           <div class="estimate-range" data-est-range><span>Entre</span> <b data-est-min>0</b> <span>et</span> <b data-est-max>0</b> <span class="cur">DH</span></div>
           <div class="estimate-empty" data-est-empty style="display:none;">Ajoutez au moins une caméra.</div>
+          <ul class="est-detail" data-est-detail></ul>
           <div class="estimate-note"><i class="fas fa-info-circle"></i><span>Prix de l'installation uniquement, matériel non compris. Le prix final est donné après la visite sur place.</span></div>
         </div>
 
         <!-- 5 : COORDONNÉES -->
         <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">5</span> Recevoir l'estimation et planifier la visite</h2>
+          <h2 class="form-step-title"><span class="step-num">6</span> Recevoir l'estimation et planifier la visite</h2>
           <p class="form-step-sub">On vous appelle pour fixer la visite gratuite et vous donner le prix final.</p>
           <div class="grid-2">
             <div class="field">
@@ -946,12 +1004,14 @@
           <h3>Prix approximatif de l'installation</h3>
           <div class="estimate-range" data-est-range><span>Entre</span> <b data-est-min>0</b> <span>et</span> <b data-est-max>0</b> <span class="cur">DH</span></div>
           <div class="estimate-empty" data-est-empty style="display:none;">Ajoutez au moins une caméra.</div>
+          <ul class="est-detail" data-est-detail></ul>
           <div class="mat-title">Matériel à acheter (à votre charge)</div>
           <ul class="estimate-meta">
             <li><i class="fas fa-video"></i><span><span>Caméras :</span> <b data-est-cams>4</b> <span>×</span> <b data-est-q>4 MP</b></span></li>
             <li><i class="fas fa-hdd"></i><span><span>Enregistreur :</span> <b data-est-rec>4</b> <span>voies</span></span></li>
             <li><i class="fas fa-database"></i><span><span>Disque dur :</span> <b data-est-hdd>2</b> <span>To</span></span></li>
             <li><i class="fas fa-network-wired"></i><span><span>Câble :</span> <span>environ</span> <b data-est-cable>60</b> <span>m</span> <span data-est-cabletype>(RJ45)</span></span></li>
+            <li data-est-protline style="display:none;"><i class="fas fa-grip-lines"></i><span><span data-est-protname>Goulotte</span> <span>environ</span> <b data-est-prot>0</b> <span>m</span></span></li>
           </ul>
           <div class="estimate-note"><i class="fas fa-info-circle"></i><span>Prix de l'installation uniquement, matériel non compris. Le prix final est donné après la visite sur place.</span></div>
         </div>
@@ -1171,14 +1231,29 @@
       };
 
       const form = document.getElementById('estForm');
+      const tr = (s) => (window.GARK_I18N ? window.GARK_I18N.t(s) : s);
       const clampInt = (v) => Math.max(0, Math.min(64, parseInt(v, 10) || 0));
+
+      const pick = (v, list, def) => (list.indexOf(v) >= 0 ? v : def);
+      const MURS = ['placo', 'brique', 'beton', 'pierre'];
+      const PASS_INT = ['goulotte', 'gaine', 'direct', 'saignee'];
+      const PASS_EXT = ['direct', 'gaine', 'goulotte', 'saignee', 'enterre'];
+      const HAUTEURS = ['normal', 'echelle', 'echafaudage'];
+      const metresInput = document.getElementById('metres');
+      let metresTouched = false;   // tant que le visiteur n'a rien tapé, la longueur suit le lieu
 
       function readInputs() {
         const fd = new FormData(form);
+        const lieu = fd.get('lieu') || 'maison';
         return {
-          lieu: fd.get('lieu') || 'maison',
+          lieu,
           camInt: clampInt(fd.get('camInt')),
           camExt: clampInt(fd.get('camExt')),
+          metres: Math.max(3, Math.min(200, parseInt(fd.get('metres'), 10) || METRES[lieu] || 15)),
+          mur: pick(fd.get('mur'), MURS, 'brique'),
+          passInt: pick(fd.get('passInt'), PASS_INT, 'goulotte'),
+          passExt: pick(fd.get('passExt'), PASS_EXT, 'direct'),
+          hauteur: pick(fd.get('hauteur'), HAUTEURS, 'normal'),
           qualite: parseInt(fd.get('qualite'), 10) || 4,
           jours: parseInt(fd.get('jours'), 10) || 15,
           alarme: !!fd.get('alarme'),
@@ -1186,28 +1261,41 @@
         };
       }
 
+      // code du tarif « par mètre » selon la façon de passer le câble et le mur
+      const MUR_FR = { placo: 'placo', brique: 'brique', beton: 'béton', pierre: 'pierre' };
+      const PASS_FR = { goulotte: 'goulotte', gaine: 'gaine', direct: 'fixés directement', saignee: 'encastrés', enterre: 'sous terre' };
+      const passCode = (meth, mur) => (meth === 'enterre' ? 'route_enterre' : 'pass_' + meth + '_' + mur);
+
       // Prix de l'INSTALLATION seulement (GARK ne vend pas le matériel)
       function compute(inp) {
         const P = (c) => T.price(TM, c);
         const n = inp.camInt + inp.camExt;
-        if (n === 0) return { n: 0, total: 0, min: 0, max: 0 };
-        const mpc = METRES[inp.lieu] || 15;                 // mètres de câble moyens par caméra
+        if (n === 0) return { n: 0, total: 0, min: 0, max: 0, detail: [] };
+        const mpc = inp.metres;                             // mètres de câble moyens par caméra
         const ip = inp.qualite !== 2;                       // 2 MP = analogique (coaxial), sinon IP (RJ45)
 
+        const detail = [];
+        const add = (label, v) => { v = Math.round(v); if (v > 0) detail.push([label, v]); return v; };
         let total = 0;
-        total += inp.camInt * P('pose_cam_int') + inp.camExt * P('pose_cam_ext');
-        total += n * P('racc_camera');
-        total += inp.camInt * mpc * P('pass_goulotte_brique');   // intérieur : câble en goulotte (mur en brique)
-        total += inp.camExt * mpc * P('pass_direct_brique');     // extérieur : câble fixé directement (mur en brique)
-        total += inp.camExt * P('mur_brique');              // 1 perçage de mur par caméra extérieure
-        total += P('inst_enregistreur') + P('config_app') + P('deplacement');
-        if (inp.alarme) total += P('pose_alarme');
-        if (inp.interphone) total += P('pose_interphone');
+        total += add('Pose des caméras', inp.camInt * P('pose_cam_int') + inp.camExt * P('pose_cam_ext')
+          + (inp.hauteur !== 'normal' ? inp.camExt * P('diff_' + inp.hauteur) : 0));
+        total += add('Raccordement et test', n * P('racc_camera'));
+        total += add('Passage des câbles', inp.camInt * mpc * P(passCode(inp.passInt, inp.mur))
+          + inp.camExt * mpc * P(passCode(inp.passExt, inp.mur)));
+        total += add('Perçage des murs', inp.camExt * P('mur_' + inp.mur));   // 1 perçage par caméra extérieure
+        total += add('Enregistreur et application', P('inst_enregistreur') + P('config_app'));
+        total += add('Déplacement', P('deplacement'));
+        if (inp.alarme) total += add('Installation alarme', P('pose_alarme'));
+        if (inp.interphone) total += add('Installation interphone', P('pose_interphone'));
 
-        // Matériel conseillé (acheté par le client)
+        // Matériel conseillé (acheté par le client), +15 % de marge
         const stockage = T.storageNeededTo([{ mp: inp.qualite, qte: n }], inp.jours);
+        const protM = (meth) => (meth === 'goulotte' || meth === 'gaine' || meth === 'enterre') ? mpc : 0;
+        const goul = inp.camInt * (inp.passInt === 'goulotte' ? mpc : 0) + inp.camExt * (inp.passExt === 'goulotte' ? mpc : 0);
+        const gaine = inp.camInt * (protM(inp.passInt) && inp.passInt !== 'goulotte' ? mpc : 0)
+          + inp.camExt * (protM(inp.passExt) && inp.passExt !== 'goulotte' ? mpc : 0);
         return {
-          n, total: Math.round(total),
+          n, total: Math.round(total), detail,
           min: T.round100(total * 0.9), max: T.round100(total * 1.2),
           materiel: {
             cameras_int: inp.camInt, cameras_ext: inp.camExt,
@@ -1216,7 +1304,8 @@
             disque_to: T.diskTo(stockage),
             cable_m: Math.ceil(n * mpc * 1.15 / 10) * 10,  // +15 % de marge, arrondi à 10 m
             cable: ip ? 'RJ45 Cat6' : 'coaxial',
-            goulotte_m: Math.ceil(inp.camInt * mpc * 1.15 / 2) * 2
+            goulotte_m: goul ? Math.ceil(goul * 1.15 / 2) * 2 : 0,
+            gaine_m: gaine ? Math.ceil(gaine * 1.15 / 5) * 5 : 0
           }
         };
       }
@@ -1240,8 +1329,29 @@
         setAll('[data-est-hdd]', m.disque_to || 0);
         setAll('[data-est-cable]', m.cable_m || 0);
         setAll('[data-est-cabletype]', m.cable === 'coaxial' ? '(coaxial)' : '(RJ45)');
+        const esc = window.GARK_SAFE ? window.GARK_SAFE.esc : (x) => x;
+        const html = (res.detail || []).map(([l, v]) => `<li><span>${esc(tr(l))}</span><b>${T.fmt(v)} DH</b></li>`).join('')
+          + (has ? `<li class="tot"><span>${esc(tr('Total calculé'))}</span><b>${T.fmt(res.total)} DH</b></li>` : '');
+        document.querySelectorAll('[data-est-detail]').forEach(el => { el.innerHTML = html; el.style.display = has ? '' : 'none'; });
+        const prot = [];
+        if (m.goulotte_m) prot.push(tr('Goulotte') + ' : ' + m.goulotte_m + ' m');
+        if (m.gaine_m) prot.push(tr('Gaine') + ' : ' + m.gaine_m + ' m');
+        document.querySelectorAll('[data-est-protline]').forEach(el => {
+          el.style.display = prot.length ? '' : 'none';
+          el.querySelector('span').textContent = prot.join(' · ');
+        });
       }
 
+      metresInput.addEventListener('input', () => { metresTouched = true; });
+      form.addEventListener('change', (e) => {
+        if (e.target.name === 'lieu' && !metresTouched) metresInput.value = METRES[e.target.value] || 15;
+      });
+      metresInput.addEventListener('blur', () => {
+        const v = parseInt(metresInput.value, 10);
+        metresInput.value = Math.max(3, Math.min(200, v || 15));
+        render();
+      });
+      metresInput.value = METRES[(new FormData(form)).get('lieu')] || 15;
       form.addEventListener('input', render);
       form.addEventListener('change', render);
       document.querySelectorAll('.counter button').forEach(b => {
@@ -1265,10 +1375,10 @@
       /* ============================================================
          4. ENVOI — table "devis" (source = estimation)
          ============================================================ */
-      const tr = (s) => (window.GARK_I18N ? window.GARK_I18N.t(s) : s);
       const errBox = document.getElementById('formError');
       function showError(msg) { errBox.textContent = tr(msg); errBox.style.display = 'block'; }
 
+      if (window.GARK_SPAM) window.GARK_SPAM.arm(form);
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         errBox.style.display = 'none';
@@ -1291,10 +1401,12 @@
         const resume =
           `Estimation en ligne (installation seulement, matériel fourni par le client) : ` +
           `${inp.camInt} caméra(s) intérieure(s) + ${inp.camExt} extérieure(s), ${qLabel}, ${inp.jours} jours d'enregistrement` +
+          `, environ ${inp.metres} m de câble par caméra, murs : ${MUR_FR[inp.mur]}, câbles intérieurs : ${PASS_FR[inp.passInt]}, câbles extérieurs : ${PASS_FR[inp.passExt]}` +
+          (inp.hauteur !== 'normal' ? `, caméras extérieures en hauteur (${inp.hauteur === 'echelle' ? 'grande échelle' : 'échafaudage'})` : '') +
           (opts.length ? `, ${opts.join(', ')}` : '') +
           `. Prix estimé de l'installation : ${T.fmt(res.min)} – ${T.fmt(res.max)} DH TTC.` +
           `\nMatériel conseillé : enregistreur ${m.enregistreur_voies} voies, disque ${m.disque_to} To, environ ${m.cable_m} m de câble ${m.cable}` +
-          (m.goulotte_m ? `, environ ${m.goulotte_m} m de goulotte` : '') + '.';
+          (m.goulotte_m ? `, environ ${m.goulotte_m} m de goulotte` : '') + (m.gaine_m ? `, environ ${m.gaine_m} m de gaine` : '') + '.';
         const userMsg = (fd.get('message') || '').toString().trim();
 
         const base = {
@@ -1327,6 +1439,11 @@
         const client = window.MNA ? window.MNA.getClient() : null;
         try {
           if (!client) throw new Error('Supabase indisponible');
+          if (window.GARK_SPAM && window.GARK_SPAM.isBot(form)) {   // robot : on n'enregistre rien
+            form.style.display = 'none';
+            document.getElementById('estSuccess').classList.add('show');
+            return;
+          }
           let { error } = await client.from('devis').insert([Object.assign({}, base, extra)]);
           // Si le script supabase-estimation.sql n'a pas encore été lancé : on envoie sans les nouveaux champs
           if (error && (error.code === 'PGRST204' || /column/i.test(error.message || ''))) {
@@ -1338,7 +1455,7 @@
           document.getElementById('estSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
         } catch (err) {
           console.error('❌ Erreur envoi estimation :', err);
-          showError('Erreur d\'envoi. Réessayez ou appelez-nous.');
+          showError(window.GARK_SPAM ? window.GARK_SPAM.message(err) : 'Erreur d\'envoi. Réessayez ou appelez-nous.');
         } finally {
           btn.disabled = false;
           btn.innerHTML = original;

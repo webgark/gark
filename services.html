@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- ✅ Supabase SDK + config.js -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
 
   <style>
@@ -1219,13 +1219,13 @@
           return `
             <a class="service-card" href="service.html?slug=${encodeURIComponent(service.slug)}">
               <div class="service-image">
-                <div class="service-bg" style="background-image: url('${image}');"></div>
+                <div class="service-bg" style="background-image: url('${GARK_SAFE.url(image)}');"></div>
                 <div class="blueprint"></div>
-                ${badge ? `<span class="service-badge">${badge}</span>` : ''}
+                ${badge ? `<span class="service-badge">${GARK_SAFE.esc(badge)}</span>` : ''}
               </div>
               <div class="service-body">
-                <h3>${service.title}</h3>
-                <p>${shortDesc}</p>
+                <h3>${GARK_SAFE.esc(service.title)}</h3>
+                <p>${GARK_SAFE.esc(shortDesc)}</p>
                 <span class="service-link">
                   Découvrir <i class="fas fa-arrow-right"></i>
                 </span>

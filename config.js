@@ -171,3 +171,58 @@ console.log('📦 config.js chargé — MNA:', window.MNA);
     console.warn('⚠️ Favicon Supabase:', err.message);
   }
 })();
+/* ============================================================
+   🔒 Affichage sûr du contenu venant de la base
+   (évite qu'un texte contenant du code soit exécuté dans la page)
+   ============================================================ */
+window.GARK_SAFE = {
+  // texte → HTML échappé
+  esc: function (s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  },
+  // texte avec retours à la ligne → HTML
+  text: function (s) { return window.GARK_SAFE.esc(s).replace(/\n/g, '<br>'); },
+  // URL d'image utilisable dans style="background-image:url(...)"
+  url: function (u) {
+    u = String(u || '').trim();
+    if (!/^(https:\/\/|data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,])/i.test(u)) return '';
+    return u.replace(/["'()\\\s<>]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'); });
+  },
+  // classe d'icône (lettres, chiffres, tirets et espaces seulement)
+  icon: function (c) { return String(c || '').replace(/[^\w\s-]/g, ''); }
+};
+
+/* ============================================================
+   🛡️ Anti-spam des formulaires publics
+   - champ piège invisible (les robots le remplissent)
+   - temps minimum de remplissage (3 secondes)
+   ============================================================ */
+window.GARK_SPAM = {
+  arm: function (form) {
+    if (!form || form.dataset.garkArmed) return;
+    form.dataset.garkArmed = '1';
+    form.dataset.garkT0 = String(Date.now());
+    var wrap = document.createElement('div');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.cssText = 'position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden;';
+    wrap.innerHTML = '<label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>';
+    form.appendChild(wrap);
+  },
+  // true = probablement un robot (on fait semblant d'envoyer, sans rien enregistrer)
+  isBot: function (form) {
+    var hp = form.querySelector('input[name="site_web"]');
+    if (hp && hp.value) return true;
+    var t0 = parseInt(form.dataset.garkT0, 10) || 0;
+    return t0 > 0 && (Date.now() - t0) < 3000;
+  },
+  // message clair selon l'erreur renvoyée par la base
+  message: function (err) {
+    var c = err && err.code, m = (err && err.message) || '';
+    if (c === '54000' || /Trop de demandes/i.test(m)) return 'Trop de demandes envoyées. Réessayez plus tard ou appelez-nous.';
+    if (c === '22001' || /trop long/i.test(m)) return 'Un des champs est trop long.';
+    if (c === '22023' || /invalide|obligatoire/i.test(m)) return 'Vérifiez votre téléphone ou votre email.';
+    return 'Erreur d\'envoi. Réessayez ou appelez-nous.';
+  }
+};

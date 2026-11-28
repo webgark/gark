@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
 
   <!-- 🔒 GARDE D'AUTHENTIFICATION -->
@@ -37,7 +37,7 @@
             await client.auth.signOut();
             window.location.replace(LOGIN_PAGE); return;
           }
-          if (profile && profile.role && profile.role !== 'admin') {
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
             await client.auth.signOut();
             window.location.replace(LOGIN_PAGE); return;
           }
@@ -472,7 +472,7 @@
           <strong>Taille recommandée :</strong> 400×400 px minimum, fond transparent
         </div>
 
-        <input type="file" id="logoFileInput" accept="image/*" style="display:none;">
+        <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp" style="display:none;">
 
         <div class="actions">
           <button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('logoFileInput').click()">
@@ -801,8 +801,8 @@ const SettingsAdmin = (function () {
     if (!file) return;
 
     // Validation
-    if (!file.type.startsWith('image/')) {
-      toast('Le fichier doit être une image', 'error');
+    if (['image/png', 'image/jpeg', 'image/webp'].indexOf(file.type) < 0) {
+      toast('Image PNG, JPG ou WEBP seulement', 'error');
       return;
     }
     if (file.size > 2 * 1024 * 1024) {
@@ -818,7 +818,7 @@ const SettingsAdmin = (function () {
   }
 
   async function uploadLogo(file) {
-    const ext = file.name.split('.').pop().toLowerCase();
+    const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' })[file.type] || 'png';
     const filename = `logo-${Date.now()}.${ext}`;
     const path = `logos/${filename}`;
 

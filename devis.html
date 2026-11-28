@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
 
   <script>
@@ -1294,6 +1294,7 @@
          5. FORM SUBMIT — Envoi vers Supabase (table : devis)
          ============================================================ */
       const form = document.getElementById('devisForm');
+      if (window.GARK_SPAM) window.GARK_SPAM.arm(form);
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -1337,7 +1338,8 @@
             status: 'new'
           };
 
-          const { error } = await client.from('devis').insert([data]);
+          const isBot = window.GARK_SPAM && window.GARK_SPAM.isBot(form);
+          const { error } = isBot ? { error: null } : await client.from('devis').insert([data]);
           if (error) throw error;
 
           btn.innerHTML = '<i class="fas fa-check"></i> Demande envoyée !';
@@ -1353,7 +1355,8 @@
 
         } catch (err) {
           console.error('❌ Erreur envoi devis :', err);
-          btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Erreur — réessayez';
+          const tr = (x) => (window.GARK_I18N ? window.GARK_I18N.t(x) : x);
+          btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + tr(window.GARK_SPAM ? window.GARK_SPAM.message(err) : 'Erreur — réessayez');
           btn.style.background = 'linear-gradient(135deg, #eb4046, #c5303a)';
           setTimeout(() => {
             btn.innerHTML = original;

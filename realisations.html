@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
 
   <style>
@@ -1264,7 +1264,7 @@
           const btn = document.createElement('button');
           btn.className = 'filter-tab';
           btn.setAttribute('data-filter', c.slug);
-          btn.innerHTML = `<i class="fas ${c.icon}"></i> ${esc(c.title)}`;
+          btn.innerHTML = `<i class="fas ${GARK_SAFE.icon(c.icon)}"></i> ${esc(c.title)}`;
           tabsContainer.appendChild(btn);
         });
       }
@@ -1354,7 +1354,7 @@
                      tabindex="0"
                      aria-label="Voir la galerie : ${esc(p.title)}">
               <div class="project-img">
-                <div class="project-bg" style="background-image: url('${esc(cover)}');"></div>
+                <div class="project-bg" style="background-image: url('${GARK_SAFE.url(cover)}');"></div>
                 <span class="project-tag" style="background:${tagColor.bg};color:${tagColor.text};">
                   <i class="fas ${catIcon}"></i> ${esc(catLabel)}
                 </span>
@@ -1673,7 +1673,7 @@
 
         thumbs.innerHTML = images.map((url, i) => `
           <div class="lb-thumb ${i === lightboxState.imageIdx ? 'active' : ''}" 
-               style="background-image: url('${esc(url)}');"
+               style="background-image: url('${GARK_SAFE.url(url)}');"
                data-idx="${i}"
                role="button"
                aria-label="Image ${i + 1}"></div>

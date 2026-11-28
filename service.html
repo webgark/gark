@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK + Config -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
 
   <script>
@@ -926,7 +926,7 @@
           service.short_description || service.description || '');
 
         document.getElementById('heroBg').style.backgroundImage =
-          `url('${service.image || ''}')`;
+          `url('${GARK_SAFE.url(service.image)}')`;
         document.getElementById('heroBreadcrumb').textContent = service.title;
         document.getElementById('heroBadgeText').textContent =
           service.badge || 'Installation professionnelle · Devis gratuit';
@@ -934,7 +934,7 @@
         document.getElementById('heroSubtitle').textContent =
           service.short_description || '';
         document.getElementById('heroDescription').innerHTML =
-          service.description || '';
+          GARK_SAFE.text(service.description || '');
         document.getElementById('heroCtaLabel').textContent =
           `Devis ${service.title.toLowerCase()} gratuit`;
 
@@ -958,18 +958,18 @@
 
         const ctaTitle = document.getElementById('ctaTitle');
         if (ctaTitle) {
-          ctaTitle.innerHTML = `de <span class="cta-highlight">${service.title.toLowerCase()}</span> ?`;
+          ctaTitle.innerHTML = `de <span class="cta-highlight">${GARK_SAFE.esc(String(service.title || '').toLowerCase())}</span> ?`;
         }
 
         const others = (allServices || []).filter(s => s.slug !== service.slug).slice(0, 3);
         if (others.length > 0) {
           document.getElementById('relatedSection').style.display = 'block';
           document.getElementById('relatedGrid').innerHTML = others.map(r => `
-            <a href="service.html?slug=${r.slug}" class="related-card">
-              <div class="related-image" style="background-image: url('${r.image || ''}');"></div>
+            <a href="service.html?slug=${encodeURIComponent(r.slug || '')}" class="related-card">
+              <div class="related-image" style="background-image: url('${GARK_SAFE.url(r.image)}');"></div>
               <div class="related-body">
-                <h3>${r.title}</h3>
-                <p>${r.short_description || ''}</p>
+                <h3>${GARK_SAFE.esc(r.title)}</h3>
+                <p>${GARK_SAFE.esc(r.short_description || '')}</p>
                 <span class="related-link">Découvrir <i class="fas fa-arrow-right"></i></span>
               </div>
             </a>

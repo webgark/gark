@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- SDK Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 
   <script>
     (function() {
@@ -1962,8 +1962,8 @@
               const item = data[idx];
               if (!item) return;
 
-              beforeEl.style.backgroundImage = `url('${item.before_image}')`;
-              afterEl.style.backgroundImage = `url('${item.after_image}')`;
+              beforeEl.style.backgroundImage = `url('${GARK_SAFE.url(item.before_image)}')`;
+              afterEl.style.backgroundImage = `url('${GARK_SAFE.url(item.after_image)}')`;
 
               // ✅ Reset : Après clippé à GAUCHE (visible à droite)
               afterEl.style.clipPath = 'inset(0 0 0 50%)';
@@ -2122,7 +2122,7 @@
           container.innerHTML = `
             <div class="services-error">
               <i class="fas fa-exclamation-triangle"></i>
-              Erreur lors du chargement des services : ${err.message || 'Erreur inconnue'}
+              Erreur lors du chargement des services : ${escapeHtml(err.message || 'Erreur inconnue')}
             </div>`;
         }
       }
@@ -2143,7 +2143,7 @@
               <a href="${link}" class="service-card-link" aria-label="Découvrir le service ${escapeHtml(s.title || '')}">
                 <article class="service-card">
                   <span class="service-number">${num}</span>
-                  <div class="service-icon"><i class="${iconClass}"></i></div>
+                  <div class="service-icon"><i class="${GARK_SAFE.icon(iconClass)}"></i></div>
                   <h3>${escapeHtml(s.title || 'Service')}</h3>
                   ${tagline ? `<p class="service-tagline">${escapeHtml(tagline)}</p>` : ''}
                   <p>${escapeHtml(description).substring(0, 180)}${description.length > 180 ? '…' : ''}</p>

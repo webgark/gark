@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- 1️⃣ Supabase SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 
   <!-- 2️⃣ Config -->
   <script src="config.js"></script>
@@ -64,7 +64,7 @@
             return;
           }
 
-          if (profile && profile.role && profile.role !== 'admin') {
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
             await client.auth.signOut();
             window.location.replace(LOGIN_PAGE);
             return;
@@ -1441,7 +1441,8 @@ const Terrain = (function () {
     const box = $('estBox');
     if (d && d.estimation && d.estimation_min != null) {
       const e = d.estimation;
-      $('estText').innerHTML = `Estimation en ligne montrée au client (installation) : <b>${T.fmt(d.estimation_min)} – ${T.fmt(d.estimation_max)} DH</b> · ${e.camInt || 0} int. + ${e.camExt || 0} ext. · ${{ 2: '2 MP', 4: '4 MP', 8: '4K' }[e.qualite] || ''} · ${e.jours || ''} jours`;
+      const nb = (v) => Math.max(0, Math.min(64, parseInt(v, 10) || 0));   // données venant du visiteur : nombres seulement
+      $('estText').innerHTML = `Estimation en ligne montrée au client (installation) : <b>${T.fmt(d.estimation_min)} – ${T.fmt(d.estimation_max)} DH</b> · ${nb(e.camInt)} int. + ${nb(e.camExt)} ext. · ${{ 2: '2 MP', 4: '4 MP', 8: '4K' }[e.qualite] || ''} · ${nb(e.jours)} jours`;
       box.classList.add('show');
     } else box.classList.remove('show');
   }
@@ -1474,10 +1475,18 @@ const Terrain = (function () {
     const q = { 2: '2mp', 4: '4mp', 8: '4k' }[e.qualite] || '4mp';
     S.client.lieu = lieu;
     S.tech = q === '2mp' ? 'analog' : 'ip';
-    S.jours = +e.jours || 15;
+    S.jours = [7, 15, 30].indexOf(+e.jours) >= 0 ? +e.jours : 15;
     S.cams = [];
-    for (let i = 0; i < (+e.camExt || 0); i++) S.cams.push(newCam({ nom: 'Extérieur ' + (i + 1), pos: 'ext', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, segs: [{ m, mur: 'brique', meth: 'direct' }], walls: [{ type: 'brique', nb: 1 }] }));
-    for (let i = 0; i < (+e.camInt || 0); i++) S.cams.push(newCam({ nom: 'Intérieur ' + (i + 1), pos: 'int', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, segs: [{ m, mur: 'brique', meth: 'goulotte' }] }));
+    const nb = (v) => Math.max(0, Math.min(64, parseInt(v, 10) || 0));
+    // choix du visiteur (vérifiés : seulement des valeurs connues)
+    const one = (v, list, def) => (list.indexOf(v) >= 0 ? v : def);
+    const mur = one(e.mur, ['placo', 'brique', 'beton', 'pierre'], 'brique');
+    const pInt = one(e.passInt, ['goulotte', 'gaine', 'direct', 'saignee'], 'goulotte');
+    const pExt = one(e.passExt, ['direct', 'gaine', 'goulotte', 'saignee', 'enterre'], 'direct');
+    const diff = one(e.hauteur, ['normal', 'echelle', 'echafaudage'], 'normal');
+    const mm = e.metres != null ? Math.max(3, Math.min(200, parseInt(e.metres, 10) || m)) : m;
+    for (let i = 0; i < nb(e.camExt); i++) S.cams.push(newCam({ nom: 'Extérieur ' + (i + 1), pos: 'ext', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, diff, segs: [{ m: mm, mur, meth: pExt }], walls: [{ type: mur, nb: 1 }] }));
+    for (let i = 0; i < nb(e.camInt); i++) S.cams.push(newCam({ nom: 'Intérieur ' + (i + 1), pos: 'int', q, audio: !!e.opt_audio, couleur: !!e.opt_couleur, segs: [{ m: mm, mur, meth: pInt }] }));
     S.extras = S.extras.filter(x => x.code !== 'pose_alarme' && x.code !== 'pose_interphone');
     if (e.alarme) S.extras.push({ code: 'pose_alarme', qte: 1 });
     if (e.interphone) S.extras.push({ code: 'pose_interphone', qte: 1 });

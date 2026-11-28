@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 
   <style>
     :root {
@@ -750,7 +750,7 @@ const Admin = (function () {
 
       state.profile = profile;
 
-      if (profile && profile.role && profile.role !== 'admin') {
+      if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
         await supabase.auth.signOut();
         authCheckText.textContent = 'Accès refusé : vous n\'êtes pas administrateur.';
         authError.classList.add('show');

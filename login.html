@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 
   <style>
     :root {
@@ -700,15 +700,13 @@
           }
 
           // إلا كان profile موجود وبغيتي تتحقق من role
-          if (profile) {
-            if (profile.is_active === false) {
-              await supabase.auth.signOut();
-              throw new Error('Votre compte est désactivé.');
-            }
-            if (profile.role && profile.role !== 'admin') {
-              await supabase.auth.signOut();
-              throw new Error('Accès refusé : vous n\'êtes pas administrateur.');
-            }
+          if (!profile || profile.is_active === false) {
+            await supabase.auth.signOut();
+            throw new Error(profile ? 'Votre compte est désactivé.' : 'Accès refusé : vous n\'êtes pas administrateur.');
+          }
+          if (profile.role !== 'admin') {
+            await supabase.auth.signOut();
+            throw new Error('Accès refusé : vous n\'êtes pas administrateur.');
           }
 
           // Remember me
@@ -777,7 +775,10 @@
       /* ============================================================
          🔑 MOT DE PASSE OUBLIÉ
          ============================================================ */
-      document.getElementById('forgotLink').addEventListener('click', async (e) => {
+      // Le lien « mot de passe oublié » n'est pas affiché : pour changer le mot de passe,
+      // passez par Supabase > Authentication > Users.
+      const forgotLink = document.getElementById('forgotLink');
+      if (forgotLink) forgotLink.addEventListener('click', async (e) => {
         e.preventDefault();
         hideAlerts();
 

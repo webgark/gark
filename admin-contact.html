@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- 1️⃣ Supabase SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 
   <!-- 2️⃣ Config -->
   <script src="config.js"></script>
@@ -57,7 +57,7 @@
             return;
           }
 
-          if (profile && profile.role && profile.role !== 'admin') {
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
             await client.auth.signOut();
             window.location.replace(LOGIN_PAGE);
             return;
