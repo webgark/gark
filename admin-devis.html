@@ -1446,8 +1446,8 @@ const DevisAdmin = (function () {
         </div>
 
         <div class="info-item">
-          <div class="info-label">Caméras</div>
-          <div class="info-value">${d.surface ? d.surface + ' caméra(s)' : '—'}</div>
+          <div class="info-label">${/r[ée]seau/i.test(d.projet || '') && !/cam[ée]ra/i.test(d.projet || '') ? 'Prises réseau' : (/r[ée]seau/i.test(d.projet || '') ? 'Caméras + prises' : 'Caméras')}</div>
+          <div class="info-value">${d.surface ? esc(String(d.surface)) : '—'}</div>
         </div>
         <div class="info-item">
           <div class="info-label">Commune</div>

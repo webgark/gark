@@ -33,8 +33,8 @@
     --mna-teal-hover: #60a5fa;
     --mna-coral: #eb4046;
     --mna-coral-hover: #ff5a60;
-    --mna-gold: #ef4444;
-    --mna-gold-light: #fca5a5;
+    --mna-gold: #10b981;
+    --mna-gold-light: #34d399;
     --mna-white: #ffffff;
     --mna-text-light: #94a3b8;
     --mna-text-lighter: #cbd5e1;
@@ -66,8 +66,8 @@
     --mna-teal-hover: #2563eb;
     --mna-coral: #eb4046;
     --mna-coral-hover: #d13540;
-    --mna-gold: #dc2626;
-    --mna-gold-light: #ef4444;
+    --mna-gold: #059669;
+    --mna-gold-light: #10b981;
     --mna-white: #111827;
     --mna-text-light: #64748b;
     --mna-text-lighter: #334155;
@@ -262,7 +262,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    background: linear-gradient(135deg, var(--mna-coral), #d13540);
+    background: linear-gradient(135deg, #3b82f6, #10b981);
     color: #ffffff;
     font-weight: 700;
     font-size: 0.85rem;
@@ -270,7 +270,7 @@
     border-radius: 9999px;
     letter-spacing: 0.4px;
     margin-top: 0.8rem;
-    box-shadow: 0 6px 18px rgba(235, 64, 70, 0.3);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
     transition: var(--mna-transition);
     position: relative;
     overflow: hidden;
@@ -292,9 +292,9 @@
   }
 
   .mna-footer-cta .cta-button:hover {
-    background: linear-gradient(135deg, var(--mna-coral-hover), #e04a50);
+    background: linear-gradient(135deg, #60a5fa, #34d399);
     transform: translateY(-3px);
-    box-shadow: 0 10px 26px rgba(235, 64, 70, 0.4);
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.4);
   }
 
   .mna-footer-cta .cta-button .arrow {
@@ -584,12 +584,12 @@
     <div class="mna-footer-top">
 
       <div class="mna-footer-brand">
-        <span class="mna-footer-subtitle">Spécialiste en Vidéosurveillance</span>
+        <span class="mna-footer-subtitle">Caméras &amp; Réseau local</span>
         <h2>
           <span data-settings-text="name">GARK</span><span class="accent-dot">.</span>
         </h2>
         <p>
-          Installation de caméras de surveillance, alarmes et interphones pour particuliers et professionnels. De l'étude sur place à la mise en service, un seul interlocuteur pour protéger ce qui compte.
+          Installation de caméras de surveillance et de réseau local pour particuliers et professionnels. De l'étude sur place à la mise en service, un seul interlocuteur pour vos caméras et votre câblage.
         </p>
       </div>
 
@@ -746,11 +746,7 @@
     // ✅ Mêmes icônes que le header
     const ICONS = {
       'installation-cameras': 'fas fa-video',
-      'acces-smartphone': 'fas fa-mobile-alt',
-      'enregistreurs-dvr-nvr': 'fas fa-hdd',
-      'maintenance-depannage': 'fas fa-tools',
-      'alarmes': 'fas fa-bell',
-      'interphones-video': 'fas fa-door-open'
+      'installation-reseau-local': 'fas fa-network-wired'
     };
 
     function escapeHtml(str) {

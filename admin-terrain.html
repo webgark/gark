@@ -1216,8 +1216,6 @@ const Terrain = (function () {
     if (n) F.push([Math.ceil((n * 6 + len.goulotte / 2 * 2) / 10) * 10, 'Chevilles + vis']);
 
     S.extras.forEach(x => {
-      if (x.code === 'pose_alarme') groups['Autres'].push([x.qte, 'Kit alarme (centrale, détecteurs, sirène)']);
-      if (x.code === 'pose_interphone') groups['Autres'].push([x.qte, 'Interphone vidéo (platine + écran)']);
       if (x.code === 'pose_ecran') groups['Autres'].push([x.qte, 'Écran + câble HDMI']);
     });
     Object.keys(groups).forEach(k => { if (!groups[k].length) delete groups[k]; });
@@ -1499,8 +1497,6 @@ const Terrain = (function () {
     S.cams.forEach(c => { if (ptz > 0 && c.pos === 'ext') { c.type = 'ptz'; ptz--; } });
     S.cams.forEach(c => { if (ptz > 0 && c.type !== 'ptz') { c.type = 'ptz'; ptz--; } });
     S.extras = S.extras.filter(x => x.code !== 'pose_alarme' && x.code !== 'pose_interphone');
-    if (e.alarme) S.extras.push({ code: 'pose_alarme', qte: 1 });
-    if (e.interphone) S.extras.push({ code: 'pose_interphone', qte: 1 });
     renderGlobal();
     renderCams();
     toast('Caméras pré-remplies : ajustez les distances et les murs sur place', 'info');

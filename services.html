@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Découvrez tous les services GARK : installation de caméras de surveillance, enregistreurs, accès à distance, alarmes et interphones à Fès et ses environs.">
+  <meta name="description" content="Les deux services GARK à Fès : installation de caméras de surveillance et installation de réseau local (câbles RJ45, prises, Wi-Fi). Devis gratuit sous 48h.">
   <title>Nos Services · GARK — Caméras de Surveillance à Fès</title>
 
   <!-- ============================================================
@@ -856,6 +856,7 @@
   <script src="i18n.js"></script>
   <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
   <script src="components.js"></script>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -878,8 +879,7 @@
       </nav>
 
       <h1>
-        Des Solutions <span class="accent">Complètes</span><br>
-        Pour Votre Sécurité
+        Deux Métiers, <span class="accent">Un Seul Installateur</span>
       </h1>
 
       <div class="hero-typing">
@@ -890,7 +890,7 @@
       </div>
 
       <p class="lead">
-        Caméras intérieures et extérieures, enregistreurs DVR/NVR, accès à distance sur smartphone, alarmes et interphones vidéo : un seul interlocuteur pour sécuriser vos lieux.
+        Nous installons vos caméras de surveillance et câblons votre réseau local. Vous achetez le matériel selon notre liste, nous faisons la pose, le câblage et la configuration.
       </p>
 
       <div class="hero-trust">
@@ -924,9 +924,9 @@
   <section class="stats-section">
     <div class="stats-inner">
       <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-video"></i></div>
-        <div class="stat-number" data-target="4">0<span class="suffix">K</span></div>
-        <div class="stat-label">Résolution jusqu'à</div>
+        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="stat-number" data-target="2">0<span class="suffix"></span></div>
+        <div class="stat-label">Métiers : caméras et réseau</div>
       </div>
       <div class="stat-card">
         <div class="stat-icon"><i class="fas fa-mobile-alt"></i></div>
@@ -946,24 +946,78 @@
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- LES 2 SERVICES -->
   <section class="services-section">
     <div class="services-container">
 
       <div class="section-header">
-        <div class="section-badge"><i class="fas fa-th-large"></i> Notre expertise</div>
-        <h2 class="section-title">Découvrez nos <span class="accent">prestations</span></h2>
+        <div class="section-badge"><i class="fas fa-layer-group"></i> Nos 2 Métiers</div>
+        <h2 class="section-title">Ce que nous <span class="accent">faisons pour vous</span></h2>
         <p class="section-subtitle">
-          De la visite sur place à la mise en service, nous vous accompagnons à chaque étape — partout à Fès et ses environs.
+          Deux services bien définis, faits avec soin, partout à Fès et ses environs.
         </p>
       </div>
 
-      <div class="loading-screen" id="loadingScreen">
-        <div class="spinner"></div>
-        <p>Chargement des services…</p>
+      <div class="duo-grid">
+        <article class="duo-card cam" id="service-cameras">
+          <div class="duo-head">
+            <span class="duo-icon"><i class="fas fa-video"></i></span>
+            <div>
+              <span class="duo-kicker">Service 01</span>
+              <h3>Installation de caméras</h3>
+            </div>
+          </div>
+          <p>Surveillez votre maison, votre commerce ou votre entrepôt en direct depuis votre téléphone, de jour comme de nuit.</p>
+          <ul class="duo-list">
+            <li><i class="fas fa-check"></i> Étude des emplacements et des angles morts</li>
+            <li><i class="fas fa-check"></i> Pose des caméras intérieures et extérieures</li>
+            <li><i class="fas fa-check"></i> Câblage propre, sous goulotte ou sous gaine</li>
+            <li><i class="fas fa-check"></i> Configuration de l'enregistreur (DVR / NVR)</li>
+            <li><i class="fas fa-check"></i> Détection de mouvement et durée d'enregistrement réglées</li>
+            <li><i class="fas fa-check"></i> Application installée sur votre smartphone</li>
+          </ul>
+          <div class="duo-for"><span>Maison</span><span>Commerce</span><span>Bureau</span><span>Entrepôt</span></div>
+          <div class="duo-actions">
+            <a href="estimation.html" class="duo-btn"><i class="fas fa-calculator"></i> Estimer le prix</a>
+            <a href="service.html?slug=installation-cameras" class="duo-btn ghost">En savoir plus <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="duo-card net" id="service-reseau">
+          <div class="duo-head">
+            <span class="duo-icon"><i class="fas fa-network-wired"></i></span>
+            <div>
+              <span class="duo-kicker">Service 02</span>
+              <h3>Installation réseau local</h3>
+            </div>
+          </div>
+          <p>Une connexion stable dans chaque pièce : câbles réseau bien rangés, prises murales et Wi-Fi qui couvre tout le lieu.</p>
+          <ul class="duo-list">
+            <li><i class="fas fa-check"></i> Passage des câbles réseau Cat6</li>
+            <li><i class="fas fa-check"></i> Pose des prises RJ45 murales</li>
+            <li><i class="fas fa-check"></i> Coffret ou baie de brassage et switch</li>
+            <li><i class="fas fa-check"></i> Points d'accès Wi-Fi bien répartis</li>
+            <li><i class="fas fa-check"></i> Raccordement à votre box internet</li>
+            <li><i class="fas fa-check"></i> Test de chaque prise et étiquetage</li>
+          </ul>
+          <div class="duo-for"><span>Maison</span><span>Bureau</span><span>Commerce</span><span>Caméras IP</span></div>
+          <div class="duo-actions">
+            <a href="devis.html?service=reseau" class="duo-btn"><i class="fas fa-file-signature"></i> Demander un devis</a>
+            <a href="service.html?slug=installation-reseau-local" class="duo-btn ghost">En savoir plus <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
       </div>
 
-      <div class="services-grid" id="servicesGrid" style="display:none;"></div>
+      <div class="combo-band">
+        <span class="combo-icons"><i class="fas fa-video"></i><i class="fas fa-network-wired"></i></span>
+        <div>
+          <h4>Les deux ensemble ?</h4>
+          <p>Des caméras IP sur un réseau bien câblé, c'est une image plus stable et un seul chantier. Nous faisons les deux en même temps.</p>
+        </div>
+        <a href="devis.html?service=les-deux" class="duo-btn">Devis caméras + réseau <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <p class="duo-note"><i class="fas fa-info-circle"></i> Nous vendons la main-d'œuvre seulement : vous achetez le matériel selon la liste que nous vous donnons.</p>
 
     </div>
   </section>
@@ -975,7 +1029,7 @@
       <div class="cta-icon"><i class="fas fa-video"></i></div>
 
       <h2>
-        Besoin de sécuriser vos lieux ?<br>
+        Caméras, réseau ou les deux ?<br>
         <span class="accent">Parlons-en dès aujourd'hui.</span>
       </h2>
 
@@ -1271,7 +1325,6 @@
       /* ============================================================
          10. LANCEMENT
          ============================================================ */
-      loadServicesFromSupabase();
 
     })();
   </script>

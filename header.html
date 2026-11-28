@@ -502,6 +502,14 @@
   /* ============================================================
      5. RESPONSIVE — TABLETTES
      ============================================================ */
+  @media (min-width: 1025px) {
+    .nav-links > li > a { white-space: nowrap; }
+  }
+  @media (min-width: 1025px) and (max-width: 1360px) {
+    .nav-links { gap: 22px; }
+    .phone-btn span { display: none; }
+  }
+
   @media (max-width: 1200px) {
     .nav-links { gap: 20px; }
     .nav-links > li > a { font-size: 14px; }
@@ -673,6 +681,11 @@
       font-size: 14px;
     }
   }
+
+  /* Téléphone : pas de bandeau du haut, plus de place pour le site */
+  @media (max-width: 768px) {
+    .top-bar { display: none; }
+  }
 </style>
 
 <header class="site-header">
@@ -680,8 +693,8 @@
   <div class="top-bar">
     <div class="top-bar-left">
       <div class="top-item"><i class="fa-solid fa-circle-check"></i> Devis gratuit sous 48h</div>
-      <div class="top-item"><i class="fa-solid fa-circle-check"></i> Accès à distance 24h/24</div>
-      <div class="top-item"><i class="fa-solid fa-circle-check"></i> Installation &amp; maintenance</div>
+      <div class="top-item"><i class="fa-solid fa-video"></i> Caméras de surveillance</div>
+      <div class="top-item"><i class="fa-solid fa-network-wired"></i> Réseau local</div>
     </div>
     <div class="top-bar-right">
       <a href="mailto:webgark@gmail.com"
@@ -708,7 +721,7 @@
       </div>
       <div class="brand-text">
         <h1 data-settings-text="name">GARK</h1>
-        <span>VOTRE SPÉCIALISTE VIDÉOSURVEILLANCE</span>
+        <span>CAMÉRAS &amp; RÉSEAU LOCAL</span>
       </div>
     </a>
 
@@ -769,11 +782,7 @@
      ============================================================ */
   const ICONS = {
     'installation-cameras': 'fa-solid fa-video',
-    'acces-smartphone': 'fa-solid fa-mobile-alt',
-    'enregistreurs-dvr-nvr': 'fa-solid fa-hdd',
-    'maintenance-depannage': 'fa-solid fa-tools',
-    'alarmes': 'fa-solid fa-bell',
-    'interphones-video': 'fa-solid fa-door-open'
+    'installation-reseau-local': 'fa-solid fa-network-wired'
   };
 
   const ROW_ID = 1;

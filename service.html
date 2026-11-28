@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" id="metaDescription" content="Découvrez nos services de vidéosurveillance : caméras, enregistreurs, alarmes et interphones à Fès.">
+  <meta name="description" id="metaDescription" content="Installation de caméras de surveillance et installation de réseau local à Fès : pose, câblage et configuration. Devis gratuit sous 48h.">
   <title id="pageTitle">Nos Services · GARK</title>
 <!-- Placeholder temporaire (remplacé par config.js) -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
@@ -696,11 +696,23 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* Ce qui est inclus */
+    .included-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; max-width:1100px; margin:0 auto; }
+    .included-item { --c: var(--svc-cam); display:flex; align-items:center; gap:.9rem; padding:1.1rem 1.2rem; border-radius:16px; background:var(--mna-card-bg); border:1px solid color-mix(in srgb, var(--c) 30%, transparent); color:var(--mna-white); font-weight:600; line-height:1.45; }
+    .included-item.net { --c: var(--svc-net); }
+    .included-icon { width:44px; height:44px; flex-shrink:0; border-radius:12px; display:grid; place-items:center; color:#fff; background:var(--c); }
+    body.svc-net .step-circle { border-color: var(--svc-net); box-shadow: 0 0 0 6px rgba(16,185,129,0.15), 0 0 20px rgba(16,185,129,0.3); }
+    body.svc-cam .hero-service { background-image: radial-gradient(circle at 80% 30%, rgba(59,130,246,.28), transparent 55%), radial-gradient(circle at 10% 90%, rgba(16,185,129,.10), transparent 50%); }
+    body.svc-net .hero-service { background-image: radial-gradient(circle at 80% 30%, rgba(16,185,129,.28), transparent 55%), radial-gradient(circle at 10% 90%, rgba(59,130,246,.10), transparent 50%); }
+    @media (max-width:900px){ .included-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px){ .included-grid { grid-template-columns:1fr; } }
   </style>
   <!-- Traduction FR / AR / EN -->
   <script src="i18n.js"></script>
   <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
   <script src="components.js"></script>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -758,8 +770,8 @@
           <p class="hero-description" id="heroDescription">—</p>
 
           <div class="hero-cta">
-            <a href="devis.html" class="btn-hero-primary">
-              <span id="heroCtaLabel">Devis gratuit en 48h</span>
+            <a href="devis.html" class="btn-hero-primary" id="heroCtaLink">
+              <span id="heroCtaLabel">Demander un devis gratuit</span>
               <i class="fas fa-arrow-right"></i>
             </a>
             <a href="tel:+212783281379" class="btn-hero-secondary">
@@ -773,6 +785,16 @@
         </aside>
 
       </div>
+    </section>
+
+    <!-- CE QUI EST INCLUS -->
+    <section class="section full" id="includedSection" style="display:none;">
+      <div class="section-header">
+        <div class="section-badge"><i class="fas fa-list-check"></i> Ce qui est inclus</div>
+        <h2 class="section-title">Notre travail, <span class="accent">point par point</span></h2>
+        <p class="section-subtitle">Vous achetez le matériel selon notre liste, nous faisons la pose, le câblage et la configuration.</p>
+      </div>
+      <div class="included-grid" id="includedGrid"></div>
     </section>
 
     <!-- ÉTAPES -->
@@ -794,11 +816,11 @@
         <div class="cta-icon"><i class="fas fa-drafting-compass"></i></div>
         <h2>
           Prêt à démarrer votre projet<br>
-          <span class="accent" id="ctaTitle">de <span class="cta-highlight">service</span> ?</span>
+          <span class="accent" id="ctaTitle">avec GARK ?</span>
         </h2>
         <p>Parlons de votre projet, de vos envies et de vos contraintes. Nous vous accompagnons de la visite sur place à la mise en service.</p>
         <div class="cta-buttons">
-          <a href="devis.html" class="btn-cta">
+          <a href="devis.html" class="btn-cta" id="ctaDevisLink">
             Obtenir mon devis gratuit <i class="fas fa-arrow-right"></i>
           </a>
           <a href="contact.html" class="btn-cta-secondary">
@@ -812,8 +834,8 @@
     <section class="section full" id="relatedSection" style="display:none;">
       <div class="section-header">
         <div class="section-badge"><i class="fas fa-th-large"></i> Autres services</div>
-        <h2 class="section-title">Vous pourriez aussi être <span class="accent">intéressé par</span></h2>
-        <p class="section-subtitle">Découvrez nos autres prestations.</p>
+        <h2 class="section-title">Découvrez <span class="accent">notre autre métier</span></h2>
+        <p class="section-subtitle">Caméras et réseau se complètent : nous pouvons faire les deux en même temps.</p>
       </div>
       <div class="related-grid" id="relatedGrid"></div>
     </section>
@@ -864,9 +886,76 @@
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('slug') || 'installation-cameras';
 
+      /* Contenu fixe des 2 services (utilisé aussi si la base ne répond pas) */
+      const SERVICE_INFO = {
+        'installation-cameras': {
+          kind: 'cam', devis: 'cameras',
+          fallback: {
+            slug: 'installation-cameras', title: 'Installation de caméras', icon: 'fas fa-video', image: '',
+            badge: 'Le plus demandé',
+            short_description: 'Caméras intérieures et extérieures, enregistreur et accès depuis le smartphone.',
+            description: 'Nous étudions vos lieux, choisissons les bons emplacements et posons vos caméras intérieures et extérieures. Nous raccordons et configurons l\'enregistreur (DVR / NVR) et installons l\'application sur votre smartphone pour voir vos caméras en direct, où que vous soyez. Câblage propre et discret, système testé avant notre départ.'
+          },
+          included: [
+            ['fas fa-crosshairs', 'Étude des emplacements et des angles morts'],
+            ['fas fa-video', 'Pose des caméras intérieures et extérieures'],
+            ['fas fa-grip-lines', 'Câblage propre, sous goulotte ou sous gaine'],
+            ['fas fa-hdd', 'Configuration de l\'enregistreur (DVR / NVR)'],
+            ['fas fa-running', 'Détection de mouvement et durée d\'enregistrement réglées'],
+            ['fas fa-mobile-alt', 'Application installée sur votre smartphone']
+          ],
+          steps: [
+            { title: 'Prise de contact', description: 'Vous nous décrivez votre besoin par téléphone, WhatsApp ou via le formulaire.' },
+            { title: 'Visite technique', description: 'Notre technicien se déplace gratuitement pour repérer les zones à couvrir.' },
+            { title: 'Devis sous 48h', description: 'Vous recevez un chiffre précis et la liste du matériel à acheter.' },
+            { title: 'Installation', description: 'Pose des caméras, câblage propre et configuration de l\'enregistreur.' },
+            { title: 'Mise en service', description: 'Tests, application installée sur votre smartphone et prise en main expliquée.' }
+          ]
+        },
+        'installation-reseau-local': {
+          kind: 'net', devis: 'reseau',
+          fallback: {
+            slug: 'installation-reseau-local', title: 'Installation réseau local', icon: 'fas fa-network-wired', image: '',
+            badge: '',
+            short_description: 'Câblage RJ45, prises réseau, coffret de brassage et Wi-Fi dans toutes les pièces.',
+            description: 'Nous tirons les câbles réseau (Cat6) jusqu\'aux prises RJ45, posons le coffret ou la baie de brassage, raccordons le switch et les points d\'accès Wi-Fi, puis testons chaque prise. Idéal pour une maison, un bureau, un commerce ou pour relier des caméras IP. Un réseau stable et bien rangé, sans câbles qui traînent.'
+          },
+          included: [
+            ['fas fa-ethernet', 'Passage des câbles réseau Cat6'],
+            ['fas fa-plug', 'Pose des prises RJ45 murales'],
+            ['fas fa-server', 'Coffret ou baie de brassage et switch'],
+            ['fas fa-wifi', 'Points d\'accès Wi-Fi bien répartis'],
+            ['fas fa-globe', 'Raccordement à votre box internet'],
+            ['fas fa-tags', 'Test de chaque prise et étiquetage']
+          ],
+          steps: [
+            { title: 'Prise de contact', description: 'Vous nous dites combien de pièces et de postes vous voulez relier.' },
+            { title: 'Visite technique', description: 'Nous repérons le chemin des câbles et l\'emplacement du coffret réseau.' },
+            { title: 'Devis sous 48h', description: 'Vous recevez un chiffre précis et la liste du matériel à acheter.' },
+            { title: 'Câblage', description: 'Passage des câbles, pose des prises, du switch et des points Wi-Fi.' },
+            { title: 'Tests', description: 'Chaque prise est testée et étiquetée, le Wi-Fi est vérifié dans chaque pièce.' }
+          ]
+        }
+      };
+      const INFO = SERVICE_INFO[slug] || null;
+
+      function renderFallbackOrError() {
+        if (INFO) {
+          renderService(INFO.fallback, Object.values(SERVICE_INFO).map(x => x.fallback));
+          return true;
+        }
+        document.getElementById('loadingScreen').style.display = 'none';
+        document.getElementById('errorScreen').style.display = 'flex';
+        return false;
+      }
+
       /* ============================================================
          3. VÉRIFICATION CONFIG
          ============================================================ */
+      if ((!window.MNA || typeof window.MNA.getClient !== 'function') && INFO) {
+        renderFallbackOrError();
+        return;
+      }
       if (!window.MNA || typeof window.MNA.getClient !== 'function') {
         console.error('❌ config.js non chargé');
         document.getElementById('loadingScreen').style.display = 'none';
@@ -878,6 +967,10 @@
 
       const supabase = window.MNA.getClient();
 
+      if (!supabase && INFO) {
+        renderFallbackOrError();
+        return;
+      }
       if (!supabase) {
         document.getElementById('loadingScreen').style.display = 'none';
         document.getElementById('errorScreen').style.display = 'flex';
@@ -911,8 +1004,7 @@
           renderService(service, allServices || []);
         } catch (err) {
           console.error('Erreur chargement service :', err);
-          document.getElementById('loadingScreen').style.display = 'none';
-          document.getElementById('errorScreen').style.display = 'flex';
+          renderFallbackOrError();
         }
       }
 
@@ -935,12 +1027,23 @@
           service.short_description || '';
         document.getElementById('heroDescription').innerHTML =
           GARK_SAFE.text(service.description || '');
-        document.getElementById('heroCtaLabel').textContent =
-          `Devis ${service.title.toLowerCase()} gratuit`;
+        const devisHref = 'devis.html' + (INFO ? '?service=' + INFO.devis : '');
+        document.getElementById('heroCtaLink').setAttribute('href', devisHref);
+        document.getElementById('ctaDevisLink').setAttribute('href', devisHref);
+        if (INFO) {
+          document.body.classList.add('svc-' + INFO.kind);
+          document.getElementById('includedSection').style.display = 'block';
+          document.getElementById('includedGrid').innerHTML = INFO.included.map(it => `
+            <div class="included-item ${INFO.kind}">
+              <span class="included-icon"><i class="${it[0]}"></i></span>
+              <span>${GARK_SAFE.esc(it[1])}</span>
+            </div>
+          `).join('');
+        }
 
         document.getElementById('heroStats').style.display = 'none';
 
-        const defaultSteps = [
+        const defaultSteps = INFO ? INFO.steps : [
           { title: 'Prise de contact', description: 'Vous nous décrivez votre besoin par téléphone, WhatsApp ou via le formulaire.' },
           { title: 'Visite technique', description: 'Notre technicien se déplace gratuitement pour repérer les zones à couvrir.' },
           { title: 'Devis sous 48h', description: 'Vous recevez un chiffre précis, transparent et sans surprise.' },
@@ -956,12 +1059,8 @@
           </div>
         `).join('');
 
-        const ctaTitle = document.getElementById('ctaTitle');
-        if (ctaTitle) {
-          ctaTitle.innerHTML = `de <span class="cta-highlight">${GARK_SAFE.esc(String(service.title || '').toLowerCase())}</span> ?`;
-        }
 
-        const others = (allServices || []).filter(s => s.slug !== service.slug).slice(0, 3);
+        const others = (allServices || []).filter(s => s.slug !== service.slug && SERVICE_INFO[s.slug]).slice(0, 1);
         if (others.length > 0) {
           document.getElementById('relatedSection').style.display = 'block';
           document.getElementById('relatedGrid').innerHTML = others.map(r => `

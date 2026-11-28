@@ -76,8 +76,6 @@ insert into public.tarifs (code, categorie, label, label_ar, unite, prix, sort_o
 ('mur_pierre', 'mur', 'Perçage mur en pierre', 'تثقاب حيط الحجر', 'trou', 120, 53),
 ('inst_enregistreur', 'forfait', 'Installation de l''enregistreur (DVR/NVR) et du disque dur', 'تركيب جهاز التسجيل والديسك دور', 'forfait', 200, 60),
 ('config_app', 'forfait', 'Configuration : date et heure, mode d''enregistrement (continu ou détection), application sur le téléphone du client et explication', 'الإعدادات: الوقت والتاريخ، طريقة التسجيل، التطبيق فالتيليفون والشرح', 'forfait', 200, 61),
-('pose_alarme', 'forfait', 'Installation d''une alarme (centrale, détecteurs, sirène)', 'تركيب إنذار (سنطرال، كاشفات، سيرينة)', 'forfait', 500, 62),
-('pose_interphone', 'forfait', 'Installation d''un interphone vidéo', 'تركيب أنترفون بالفيديو', 'forfait', 400, 63),
 ('pose_ecran', 'forfait', 'Installation d''un écran de visualisation', 'تركيب شاشة', 'forfait', 100, 64),
 ('deplacement', 'forfait', 'Déplacement', 'التنقل', 'forfait', 0, 70)
 on conflict (code) do update

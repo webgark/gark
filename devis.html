@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Devis gratuit GARK sous 48h : caméras de surveillance, enregistreurs, alarmes, interphones. Sans engagement.">
+  <meta name="description" content="Devis gratuit GARK sous 48h : installation de caméras de surveillance et installation de réseau local à Fès. Sans engagement.">
   <title>Devis Gratuit en 48h · GARK</title>
 <!-- Placeholder temporaire (remplacé par config.js) -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
@@ -152,12 +152,12 @@
     .est-link {
       display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem;
       padding: 0.75rem 1.2rem; border-radius: 9999px;
-      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45);
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.45);
       color: var(--mna-white); font-weight: 700; font-size: 0.9rem;
       transition: var(--mna-transition);
     }
-    .est-link:hover { background: rgba(239,68,68,0.22); transform: translateY(-2px); }
-    .est-link i { color: #f87171; }
+    .est-link:hover { background: rgba(16,185,129,0.22); transform: translateY(-2px); }
+    .est-link i { color: #34d399; }
 
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(30px); }
@@ -646,11 +646,21 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* Demande rapide : détails facultatifs */
+    .field label .opt { font-weight: 500; color: var(--mna-text-light); font-size: .85em; }
+    .more-details { margin: .4rem 0 1.2rem; border: 1px dashed var(--mna-border-teal); border-radius: 14px; }
+    .more-details summary { cursor: pointer; list-style: none; padding: .9rem 1.1rem; font-weight: 700; color: var(--mna-teal-hover); }
+    .more-details summary::-webkit-details-marker { display: none; }
+    .more-details summary i { margin-inline-end: .4rem; transition: transform .2s; }
+    .more-details[open] summary i { transform: rotate(45deg); }
+    .more-body { padding: 0 1.1rem 1rem; }
   </style>
   <!-- Traduction FR / AR / EN -->
   <script src="i18n.js"></script>
   <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
   <script src="components.js"></script>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -681,10 +691,10 @@
       </h1>
 
       <p class="lead">
-        Décrivez votre projet en 3 minutes. Un conseiller <span data-settings-text="name">GARK</span> revient vers vous sous 48 h,
+        Laissez vos coordonnées en 1 minute. Un conseiller <span data-settings-text="name">GARK</span> revient vers vous sous 48 h,
         avec un devis détaillé et adapté à vos lieux.
       </p>
-      <a href="estimation.html" class="est-link"><i class="fas fa-calculator"></i> <span>Pas encore de chiffres ? Estimez le prix en ligne</span> <i class="fas fa-arrow-right"></i></a>
+      <a href="estimation.html" class="est-link"><i class="fas fa-calculator"></i> <span>Pour des caméras : estimez le prix en ligne</span> <i class="fas fa-arrow-right"></i></a>
     </div>
   </section>
 
@@ -709,7 +719,7 @@
         <div class="reassurance-icon"><i class="fas fa-video"></i></div>
         <div>
           <h4>Conseil matériel</h4>
-          <p>Nous vous disons quel matériel acheter selon vos lieux et votre budget.</p>
+          <p>Caméras, câbles, prises, switch : nous vous disons quoi acheter selon vos lieux et votre budget.</p>
         </div>
       </div>
     </div>
@@ -722,125 +732,100 @@
       <!-- FORM -->
       <form class="devis-form" id="devisForm" action="#" method="POST">
 
-        <!-- STEP 1 : PROJET -->
+        <!-- DEMANDE RAPIDE -->
         <div class="form-step">
           <h2 class="form-step-title">
-            <span class="step-num">1</span>
-            Votre projet
+            <span class="step-num"><i class="fas fa-bolt"></i></span>
+            Demande rapide
           </h2>
-          <p class="form-step-sub">Quel type de projet souhaitez-vous chiffrer ?</p>
+          <p class="form-step-sub">4 informations suffisent. Nous vous rappelons sous 48h.</p>
 
           <div class="field">
-            <label for="projet">Type de projet <span class="req">*</span></label>
+            <label for="projet">Service souhaité <span class="req">*</span></label>
             <select id="projet" name="projet" required>
               <option value="" disabled selected>Chargement…</option>
             </select>
           </div>
 
-          <div class="field">
-            <label>Délai souhaité <span class="req">*</span></label>
-            <div class="radio-group">
-              <label class="radio-chip">
-                <input type="radio" name="delai" value="Urgent (< 1 mois)" required>
-                <span>Urgent (&lt; 1 mois)</span>
-              </label>
-              <label class="radio-chip">
-                <input type="radio" name="delai" value="Sous 3 mois">
-                <span>Sous 3 mois</span>
-              </label>
-              <label class="radio-chip">
-                <input type="radio" name="delai" value="Sous 6 mois">
-                <span>Sous 6 mois</span>
-              </label>
-              <label class="radio-chip">
-                <input type="radio" name="delai" value="Je m'informe">
-                <span>Je m'informe</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="message">Précisez votre besoin (facultatif)</label>
-            <textarea id="message" name="message" rows="3"
-              placeholder="Ex : 4 caméras extérieures et 2 intérieures pour une maison, avec vision de nuit et accès sur smartphone…"></textarea>
-          </div>
-        </div>
-
-        <!-- STEP 2 : LIEU -->
-        <div class="form-step">
-          <h2 class="form-step-title">
-            <span class="step-num">2</span>
-            Votre lieu
-          </h2>
-          <p class="form-step-sub">Quelques infos pour mieux préparer le devis.</p>
-
           <div class="grid-2">
             <div class="field">
-              <label for="type_terrain">Type de lieu <span class="req">*</span></label>
-              <select id="type_terrain" name="type_terrain" required>
-                <option value="" disabled selected>Sélectionnez…</option>
-                <option>Maison / appartement</option>
-                <option>Commerce / boutique</option>
-                <option>Bureau / entreprise / entrepôt</option>
-                <option>Je ne sais pas encore</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="surface">Nombre de caméras souhaité</label>
-              <input type="number" id="surface" name="surface" placeholder="Ex : 4" min="0">
-            </div>
-            <div class="field">
-              <label for="commune">Commune du projet</label>
-              <input type="text" id="commune" name="commune" placeholder="Ex : Fès, Saïss">
-            </div>
-            <div class="field">
-              <label for="budget">Budget envisagé</label>
-              <select id="budget" name="budget">
-                <option value="" disabled selected>Sélectionnez…</option>
-                <option>Moins de 3 000 DH</option>
-                <option>3 000 – 6 000 DH</option>
-                <option>6 000 – 12 000 DH</option>
-                <option>12 000 – 25 000 DH</option>
-                <option>Plus de 25 000 DH</option>
-                <option>Je ne sais pas encore</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 3 : COORDONNÉES -->
-        <div class="form-step">
-          <h2 class="form-step-title">
-            <span class="step-num">3</span>
-            Vos coordonnées
-          </h2>
-          <p class="form-step-sub">Pour vous recontacter sous 48h.</p>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="prenom">Prénom <span class="req">*</span></label>
-              <input type="text" id="prenom" name="prenom" required>
-            </div>
-            <div class="field">
-              <label for="nom">Nom <span class="req">*</span></label>
-              <input type="text" id="nom" name="nom" required>
-            </div>
-            <div class="field">
-              <label for="email">Email <span class="req">*</span></label>
-              <input type="email" id="email" name="email" required>
+              <label for="nom">Nom complet <span class="req">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="name" placeholder="Ex : Youssef Alaoui" required>
             </div>
             <div class="field">
               <label for="telephone">Téléphone <span class="req">*</span></label>
-              <input type="tel" id="telephone" name="telephone" required>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" placeholder="Ex : 06 12 34 56 78" required>
             </div>
-            <div class="field" style="grid-column: 1 / -1;">
-              <label for="code_postal">Code postal <span class="req">*</span></label>
-              <input type="text" id="code_postal" name="code_postal"
-                     inputmode="numeric" pattern="[0-9]{5}"
-                     placeholder="Ex : 30000" required
-                     style="max-width: 220px;">
+            <div class="field">
+              <label for="commune">Ville / quartier <span class="req">*</span></label>
+              <input type="text" id="commune" name="commune" placeholder="Ex : Fès, Saïss" required>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="opt">(facultatif)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email">
             </div>
           </div>
+
+          <!-- DÉTAILS FACULTATIFS -->
+          <details class="more-details">
+            <summary><i class="fas fa-plus-circle"></i> Ajouter des détails (facultatif)</summary>
+            <div class="more-body">
+              <div class="field">
+                <label>Délai souhaité</label>
+                <div class="radio-group">
+                  <label class="radio-chip">
+                    <input type="radio" name="delai" value="Urgent (< 1 mois)">
+                    <span>Urgent (&lt; 1 mois)</span>
+                  </label>
+                  <label class="radio-chip">
+                    <input type="radio" name="delai" value="Sous 3 mois">
+                    <span>Sous 3 mois</span>
+                  </label>
+                  <label class="radio-chip">
+                    <input type="radio" name="delai" value="Sous 6 mois">
+                    <span>Sous 6 mois</span>
+                  </label>
+                  <label class="radio-chip">
+                    <input type="radio" name="delai" value="Je m'informe">
+                    <span>Je m'informe</span>
+                  </label>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="type_terrain">Type de lieu</label>
+                  <select id="type_terrain" name="type_terrain">
+                    <option value="" selected>Sélectionnez…</option>
+                    <option>Maison / appartement</option>
+                    <option>Commerce / boutique</option>
+                    <option>Bureau / entreprise / entrepôt</option>
+                    <option>Je ne sais pas encore</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="surface" id="surfaceLabel">Nombre de caméras ou de prises</label>
+                  <input type="number" id="surface" name="surface" placeholder="Ex : 4" min="0">
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="budget">Budget envisagé</label>
+                  <select id="budget" name="budget">
+                    <option value="" selected>Sélectionnez…</option>
+                    <option>Moins de 3 000 DH</option>
+                    <option>3 000 – 6 000 DH</option>
+                    <option>6 000 – 12 000 DH</option>
+                    <option>12 000 – 25 000 DH</option>
+                    <option>Plus de 25 000 DH</option>
+                    <option>Je ne sais pas encore</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="message">Précisez votre besoin</label>
+                <textarea id="message" name="message" rows="3"
+                  placeholder="Ex : 4 caméras extérieures pour une maison, ou 8 prises réseau et du Wi-Fi pour un bureau…"></textarea>
+              </div>
+            </div>
+          </details>
 
           <label class="checkbox-row">
             <input type="checkbox" required>
@@ -854,10 +839,9 @@
 
         <!-- SUBMIT -->
         <button type="submit" class="btn-submit">
-          Envoyer ma demande de devis
+          Envoyer ma demande
           <i class="fas fa-arrow-right"></i>
         </button>
-
       </form>
 
       <!-- SIDEBAR -->
@@ -1217,28 +1201,65 @@
          ============================================================ */
       const FALLBACK_PROJECTS = [
         'Installation de caméras',
-        'Accès depuis le smartphone',
-        'Enregistreur DVR / NVR',
-        'Maintenance et dépannage',
-        'Alarme et détecteurs',
-        'Interphone vidéo',
-        'Autre / projet multiple'
+        'Installation réseau local'
       ];
+      const BOTH_LABEL = 'Caméras + réseau local (les deux)';
 
       function buildOptions(titles) {
         let html = '<option value="" disabled selected>Sélectionnez…</option>';
         titles.forEach(t => {
-          html += `<option>${t}</option>`;
+          html += `<option>${GARK_SAFE.esc(t)}</option>`;
         });
-        if (!titles.some(t => t.toLowerCase().includes('autre'))) {
-          html += '<option>Autre / projet multiple</option>';
-        }
+        html += `<option>${BOTH_LABEL}</option>`;
         return html;
       }
+
+      // Type de projet choisi : 'cam', 'net' ou 'both'
+      function projectKind(text) {
+        const t = String(text || '').toLowerCase();
+        if (t === BOTH_LABEL.toLowerCase()) return 'both';
+        if (t.includes('réseau') || t.includes('reseau')) return 'net';
+        if (t.includes('caméra') || t.includes('camera')) return 'cam';
+        return '';
+      }
+
+      // Le champ « nombre » s'adapte au service choisi
+      const COUNT_LABELS = {
+        cam:  ['Nombre de caméras souhaité', 'Ex : 4'],
+        net:  ['Nombre de prises réseau souhaité', 'Ex : 6'],
+        both: ['Nombre total de caméras et de prises', 'Ex : 10'],
+        '':   ['Nombre de caméras ou de prises', 'Ex : 4']
+      };
+      function updateCountField() {
+        const select = document.getElementById('projet');
+        const label = document.getElementById('surfaceLabel');
+        const input = document.getElementById('surface');
+        if (!select || !label || !input) return;
+        const opt = select.options[select.selectedIndex];
+        const kind = projectKind(opt ? (opt.value || opt.textContent) : '');
+        const l = COUNT_LABELS[kind] || COUNT_LABELS[''];
+        label.textContent = l[0];
+        input.placeholder = l[1];
+      }
+
+      // Présélection depuis le lien (?service=cameras | reseau | les-deux)
+      function preselect() {
+        const select = document.getElementById('projet');
+        if (!select) return;
+        const want = { cameras: 'cam', reseau: 'net', 'les-deux': 'both' }[new URLSearchParams(location.search).get('service')];
+        if (want) {
+          for (const o of select.options) {
+            if (!o.disabled && projectKind(o.value || o.textContent) === want) { o.selected = true; break; }
+          }
+        }
+        updateCountField();
+      }
+      document.getElementById('projet')?.addEventListener('change', updateCountField);
 
       function applyFallback() {
         const select = document.getElementById('projet');
         if (select) select.innerHTML = buildOptions(FALLBACK_PROJECTS);
+        preselect();
       }
 
       (async function loadProjectTypes() {
@@ -1267,6 +1288,7 @@
               return;
             }
             select.innerHTML = buildOptions(titles);
+            preselect();
           } catch (err) {
             console.error('Erreur chargement projets :', err);
             applyFallback();
@@ -1323,15 +1345,14 @@
         try {
           const fd = new FormData(form);
           const data = {
-            prenom: (fd.get('prenom') || '').toString().trim(),
+            prenom: '',
             nom: (fd.get('nom') || '').toString().trim(),
-            email: (fd.get('email') || '').toString().trim(),
+            email: (fd.get('email') || '').toString().trim() || null,
             telephone: (fd.get('telephone') || '').toString().trim(),
             projet: (fd.get('projet') || '').toString().trim(),
             delai: (fd.get('delai') || '').toString().trim(),
             surface: parseInt(fd.get('surface')) || null,
             commune: (fd.get('commune') || '').toString().trim(),
-            code_postal: (fd.get('code_postal') || '').toString().trim(),
             type_terrain: (fd.get('type_terrain') || '').toString().trim(),
             budget: (fd.get('budget') || '').toString().trim(),
             message: (fd.get('message') || '').toString().trim(),

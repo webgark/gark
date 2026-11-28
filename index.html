@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GARK - Installation de caméras de surveillance, alarmes et interphones à Fès. Devis gratuit sous 48h.">
-  <title>GARK · Installation de Caméras de Surveillance à Fès</title>
+  <meta name="description" content="GARK - Installation de caméras de surveillance et installation de réseau local (câblage RJ45, prises, Wi-Fi) à Fès. Devis gratuit sous 48h.">
+  <title>GARK · Installation de Caméras et Réseau Local à Fès</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@
       --teal: #3b82f6;
       --teal-light: #60a5fa;
       --teal-bright: #93c5fd;
-      --gold: #ef4444;
+      --gold: #10b981;
       --gold-light: #fca5a5;
 
       --header-bg: rgba(13, 17, 23, 0.92);
@@ -82,7 +82,7 @@
       --teal-light: #2563eb;
       --teal-bright: #3b82f6;
       --gold: #dc2626;
-      --gold-light: #ef4444;
+      --gold-light: #10b981;
 
       --header-bg: rgba(255, 255, 255, 0.95);
       --topbar-bg: #111827;
@@ -125,7 +125,7 @@
     .hero-hud .c4 { bottom:0; right:0; border-width:0 2px 2px 0; }
     .hero-hud .rec, .hero-hud .cam, .hero-hud .ts { position:absolute; font:600 13px/1 'Chakra Petch', monospace; letter-spacing:.08em; color:rgba(255,255,255,0.75); }
     .hero-hud .rec { top:14px; left:18px; display:flex; align-items:center; gap:8px; }
-    .hero-hud .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:#ef4444; box-shadow:0 0 0 4px rgba(239,68,68,0.25); animation: hudBlink 1.4s steps(2,start) infinite; }
+    .hero-hud .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,0.25); animation: hudBlink 1.4s steps(2,start) infinite; }
     .hero-hud .cam { top:14px; right:18px; }
     .hero-hud .ts { bottom:14px; right:18px; }
     [data-theme="light"] .hero-hud .c { border-color: rgba(17,24,39,0.25); }
@@ -190,7 +190,7 @@
       overflow: hidden;
       background:
         radial-gradient(ellipse at 25% 25%, rgba(59,130,246,0.20) 0%, transparent 55%),
-        radial-gradient(ellipse at 75% 75%, rgba(239,68,68,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 75%, rgba(16,185,129,0.08) 0%, transparent 50%),
         var(--bg-section-alt);
       z-index: 2;
       transition: background 0.4s ease;
@@ -223,9 +223,9 @@
       background: conic-gradient(
         from 0deg,
         rgba(59,130,246,0.10) 0deg,
-        rgba(239,68,68,0.08) 90deg,
+        rgba(16,185,129,0.08) 90deg,
         rgba(59,130,246,0.10) 180deg,
-        rgba(239,68,68,0.08) 270deg,
+        rgba(16,185,129,0.08) 270deg,
         rgba(59,130,246,0.10) 360deg
       );
       border-radius: 50%;
@@ -718,9 +718,9 @@
       background: conic-gradient(
         from 0deg,
         rgba(59,130,246,0.10) 0deg,
-        rgba(239,68,68,0.06) 120deg,
+        rgba(16,185,129,0.06) 120deg,
         rgba(59,130,246,0.10) 240deg,
-        rgba(239,68,68,0.06) 360deg
+        rgba(16,185,129,0.06) 360deg
       );
       border-radius: 50%;
       filter: blur(90px);
@@ -938,7 +938,7 @@
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
       z-index: 5;
-      box-shadow: 0 6px 18px rgba(239,68,68,0.5);
+      box-shadow: 0 6px 18px rgba(16,185,129,0.5);
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
@@ -951,16 +951,16 @@
 
     .service-item.featured .service-card {
       border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(239,68,68,0.10), var(--bg-card));
+      background: linear-gradient(160deg, rgba(16,185,129,0.10), var(--bg-card));
     }
     .service-item.featured .service-icon {
       color: var(--gold);
-      background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(239,68,68,0.05));
+      background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(16,185,129,0.05));
     }
     .service-item.featured:hover .service-icon {
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
       color: #07090c;
-      box-shadow: 0 15px 35px rgba(239,68,68,0.5);
+      box-shadow: 0 15px 35px rgba(16,185,129,0.5);
     }
 
     .services-cta {
@@ -992,10 +992,10 @@
       grid-column: 1 / -1;
       text-align: center;
       padding: 3rem 1rem;
-      color: #ef4444;
+      color: #10b981;
       font-size: 0.9rem;
-      background: rgba(239,68,68,0.08);
-      border: 1px solid rgba(239,68,68,0.3);
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.3);
       border-radius: 16px;
     }
     .services-error i { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
@@ -1076,7 +1076,7 @@
       align-items: center;
       justify-content: center;
       border: 3px solid var(--bg-primary);
-      box-shadow: 0 4px 12px rgba(239,68,68,0.4);
+      box-shadow: 0 4px 12px rgba(16,185,129,0.4);
     }
     .roadmap-step:hover .roadmap-circle,
     .roadmap-step.active .roadmap-circle {
@@ -1303,9 +1303,9 @@
       background: conic-gradient(
         from 0deg,
         rgba(59,130,246,0.15) 0deg,
-        rgba(239,68,68,0.10) 90deg,
+        rgba(16,185,129,0.10) 90deg,
         rgba(59,130,246,0.15) 180deg,
-        rgba(239,68,68,0.10) 270deg,
+        rgba(16,185,129,0.10) 270deg,
         rgba(59,130,246,0.15) 360deg
       );
       filter: blur(70px);
@@ -1436,11 +1436,25 @@
       }
       #particlesCanvas { display: none; }
     }
+    /* ===== Choix rapide des 2 services (hero) ===== */
+    .hero-pick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:720px; margin:0 auto 2.2rem; }
+    .hero-pick-card { --c: var(--svc-cam); display:flex; align-items:center; gap:.9rem; padding:1rem 1.15rem; border-radius:18px; text-decoration:none; color:var(--text-primary); background:var(--bg-card); border:1px solid color-mix(in srgb, var(--c) 40%, transparent); text-align:start; transition:transform .3s ease, border-color .3s ease, background .3s ease; backdrop-filter:blur(8px); }
+    .hero-pick-card.net { --c: var(--svc-net); }
+    .hero-pick-card:hover { transform:translateY(-4px); border-color:var(--c); background:color-mix(in srgb, var(--c) 12%, var(--bg-card)); }
+    .hero-pick-icon { width:48px; height:48px; flex-shrink:0; border-radius:14px; display:grid; place-items:center; color:#fff; font-size:1.2rem; background:var(--c); box-shadow:0 10px 24px color-mix(in srgb, var(--c) 40%, transparent); }
+    .hero-pick-text { display:flex; flex-direction:column; gap:.15rem; flex:1; min-width:0; }
+    .hero-pick-text b { font-size:1rem; font-weight:800; }
+    .hero-pick-text small { font-size:.8rem; color:var(--text-muted); }
+    .hero-pick-card > .fa-arrow-right { color:var(--c); }
+    .services-section .duo-grid { margin-top:1rem; }
+    .cta-box .cta-icon { display:flex; gap:.4rem; justify-content:center; }
+    @media (max-width:640px){ .hero-pick { grid-template-columns:1fr; } }
   </style>
   <!-- Traduction FR / AR / EN -->
   <script src="i18n.js"></script>
   <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
   <script src="components.js"></script>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -1457,47 +1471,55 @@
        HERO
        ============================================================ -->
   <section class="hero">
-    <div class="hero-hud" aria-hidden="true">
-      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
-      <span class="rec">REC</span><span class="cam">CAM 01 · GARK</span><span class="ts" id="heroTs"></span>
-    </div>
     <div class="hero-inner">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
-        <span>GARK installe et entretient vos systèmes de vidéosurveillance à Fès et ses environs (Saïss, Agdal, Narjiss, Zouagha…)</span>
+        <span>Pose et câblage à Fès et ses environs (Saïss, Agdal, Narjiss, Zouagha…)</span>
       </div>
 
       <h1 class="hero-title">
-        <span class="line"><span class="line-inner">Caméras, Alarmes,</span></span>
-        <span class="line"><span class="line-inner"><span class="accent-teal">Vidéosurveillance</span> —</span></span>
-        <span class="line"><span class="line-inner"><span class="accent-gold">GARK</span></span></span>
+        <span class="line"><span class="line-inner"><span class="accent-teal">Caméras de surveillance</span></span></span>
+        <span class="line"><span class="line-inner">&amp; <span class="accent-gold">Réseau local</span></span></span>
       </h1>
 
       <p class="hero-subtitle">
-        Maison, commerce, bureau ou entrepôt : nous installons des caméras HD adaptées à vos lieux, et vous surveillez tout en direct depuis votre smartphone.
+        Deux métiers, un seul installateur : nous posons vos caméras et câblons votre réseau informatique, proprement, pour la maison, le commerce ou le bureau.
       </p>
+
+      <div class="hero-pick">
+        <a href="#service-cameras" class="hero-pick-card cam">
+          <span class="hero-pick-icon"><i class="fas fa-video"></i></span>
+          <span class="hero-pick-text"><b>Installation de caméras</b><small>Caméras, enregistreur, smartphone</small></span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#service-reseau" class="hero-pick-card net">
+          <span class="hero-pick-icon"><i class="fas fa-network-wired"></i></span>
+          <span class="hero-pick-text"><b>Installation réseau local</b><small>Câbles RJ45, prises, Wi-Fi</small></span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
 
       <div class="hero-ctas">
         <a href="devis.html" class="btn-primary">
           Obtenir mon devis gratuit <i class="fas fa-arrow-right"></i>
         </a>
         <a href="estimation.html" class="btn-secondary">
-          <i class="fas fa-calculator"></i> Estimez le prix en 1 minute
+          <i class="fas fa-calculator"></i> Estimer le prix des caméras
         </a>
       </div>
 
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="value">24/7</span>
-          <span class="label">Enregistrement continu</span>
+          <span class="value">2</span>
+          <span class="label">Métiers, un seul interlocuteur</span>
         </div>
         <div class="hero-stat">
           <span class="value">48h</span>
           <span class="label">Devis express</span>
         </div>
         <div class="hero-stat">
-          <span class="value">HD/4K</span>
-          <span class="label">Images nettes jour et nuit</span>
+          <span class="value">100%</span>
+          <span class="label">Testé avant notre départ</span>
         </div>
       </div>
     </div>
@@ -1505,6 +1527,76 @@
     <div class="scroll-hint">
       <span>Faites défiler</span>
       <div class="mouse"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NOS 2 MÉTIERS
+       ============================================================ -->
+  <section class="services-section" id="services">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-layer-group"></i> Nos 2 Métiers</div>
+      <h2 class="section-title">Caméras ou réseau : <span class="accent">on s'occupe de tout</span></h2>
+      <p class="section-subtitle">
+        Vous achetez le matériel selon notre liste, nous faisons la pose, le câblage et la configuration. Simple, propre et sans surprise.
+      </p>
+    </div>
+
+    <div class="duo-grid">
+      <article class="duo-card cam" id="service-cameras">
+        <div class="duo-head">
+          <span class="duo-icon"><i class="fas fa-video"></i></span>
+          <div>
+            <span class="duo-kicker">Service 01</span>
+            <h3>Installation de caméras</h3>
+          </div>
+        </div>
+        <p>Surveillez votre maison, votre commerce ou votre entrepôt en direct depuis votre téléphone, de jour comme de nuit.</p>
+        <ul class="duo-list">
+          <li><i class="fas fa-check"></i> Étude des emplacements et des angles morts</li>
+          <li><i class="fas fa-check"></i> Pose des caméras intérieures et extérieures</li>
+          <li><i class="fas fa-check"></i> Câblage propre, sous goulotte ou sous gaine</li>
+          <li><i class="fas fa-check"></i> Configuration de l'enregistreur (DVR / NVR)</li>
+          <li><i class="fas fa-check"></i> Application installée sur votre smartphone</li>
+        </ul>
+        <div class="duo-for"><span>Maison</span><span>Commerce</span><span>Bureau</span><span>Entrepôt</span></div>
+        <div class="duo-actions">
+          <a href="estimation.html" class="duo-btn"><i class="fas fa-calculator"></i> Estimer le prix</a>
+          <a href="service.html?slug=installation-cameras" class="duo-btn ghost">En savoir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="duo-card net" id="service-reseau">
+        <div class="duo-head">
+          <span class="duo-icon"><i class="fas fa-network-wired"></i></span>
+          <div>
+            <span class="duo-kicker">Service 02</span>
+            <h3>Installation réseau local</h3>
+          </div>
+        </div>
+        <p>Une connexion stable dans chaque pièce : câbles réseau bien rangés, prises murales et Wi-Fi qui couvre tout le lieu.</p>
+        <ul class="duo-list">
+          <li><i class="fas fa-check"></i> Passage des câbles réseau Cat6</li>
+          <li><i class="fas fa-check"></i> Pose des prises RJ45 murales</li>
+          <li><i class="fas fa-check"></i> Coffret ou baie de brassage et switch</li>
+          <li><i class="fas fa-check"></i> Points d'accès Wi-Fi bien répartis</li>
+          <li><i class="fas fa-check"></i> Test de chaque prise et étiquetage</li>
+        </ul>
+        <div class="duo-for"><span>Maison</span><span>Bureau</span><span>Commerce</span><span>Caméras IP</span></div>
+        <div class="duo-actions">
+          <a href="devis.html?service=reseau" class="duo-btn"><i class="fas fa-file-signature"></i> Demander un devis</a>
+          <a href="service.html?slug=installation-reseau-local" class="duo-btn ghost">En savoir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="combo-band">
+      <span class="combo-icons"><i class="fas fa-video"></i><i class="fas fa-network-wired"></i></span>
+      <div>
+        <h4>Les deux ensemble ?</h4>
+        <p>Des caméras IP sur un réseau bien câblé, c'est une image plus stable et un seul chantier. Nous faisons les deux en même temps.</p>
+      </div>
+      <a href="devis.html?service=les-deux" class="duo-btn">Devis caméras + réseau <i class="fas fa-arrow-right"></i></a>
     </div>
   </section>
 
@@ -1541,39 +1633,13 @@
   </section>
 
   <!-- ============================================================
-       2. SERVICES — DYNAMIQUE SUPABASE
-       ============================================================ -->
-  <section class="services-section" id="services">
-    <div class="section-header">
-      <div class="section-badge"><i class="fas fa-video"></i> Nos Savoir-Faire</div>
-      <h2 class="section-title">Une Solution <span class="accent">Pour Chaque Besoin</span></h2>
-      <p class="section-subtitle">
-        Chaque lieu est unique. Caméras, enregistreurs, accès à distance, alarmes et interphones : nous concevons le système qui vous protège vraiment.
-      </p>
-    </div>
-
-    <div class="services-fan" id="services-dynamic">
-      <div class="services-loading">
-        <i class="fas fa-spinner"></i>
-        <span>Chargement des services…</span>
-      </div>
-    </div>
-
-    <div class="services-cta">
-      <a href="services.html" class="btn-primary">
-        Explorer tous nos services <i class="fas fa-arrow-right"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============================================================
        3. ROADMAP EXPERTISE
        ============================================================ -->
   <section class="roadmap-section">
     <div class="section-header">
       <div class="section-badge"><i class="fas fa-route"></i> Notre Méthode</div>
       <h2 class="section-title">Un Processus <span class="accent">Maîtrisé</span> de A à Z</h2>
-      <p class="section-subtitle">De la visite sur place à la mise en service, votre sécurité est entre de bonnes mains.</p>
+      <p class="section-subtitle">Caméras ou réseau, la méthode est la même : de la visite sur place à la mise en service.</p>
     </div>
 
     <div class="roadmap" id="roadmap">
@@ -1582,25 +1648,25 @@
       <div class="roadmap-step" data-step="1">
         <div class="roadmap-circle" data-num="1"><i class="fas fa-clipboard-list"></i></div>
         <h3>Visite &amp; Devis Gratuit</h3>
-        <p>Nous repérons les zones à couvrir, les angles morts et les points d’accès, puis vous recevez un devis détaillé sous 48h.</p>
+        <p>Nous repérons les zones à couvrir, les pièces à câbler et le chemin des câbles, puis vous recevez un devis détaillé sous 48h.</p>
       </div>
 
       <div class="roadmap-step" data-step="2">
         <div class="roadmap-circle" data-num="2"><i class="fas fa-drafting-compass"></i></div>
         <h3>Conseil Matériel</h3>
-        <p>Nous vous indiquons quoi acheter : nombre et type de caméras, enregistreur, stockage et options.</p>
+        <p>Nous vous indiquons quoi acheter : caméras, enregistreur, câbles, prises, switch ou Wi-Fi, selon votre budget.</p>
       </div>
 
       <div class="roadmap-step" data-step="3">
         <div class="roadmap-circle" data-num="3"><i class="fas fa-tools"></i></div>
         <h3>Installation Soignée</h3>
-        <p>Pose des caméras, câblage discret et propre, configuration de l’enregistreur et du réseau.</p>
+        <p>Pose des caméras et des prises réseau, câblage discret et propre, configuration de l’enregistreur, du switch et du Wi-Fi.</p>
       </div>
 
       <div class="roadmap-step" data-step="4">
         <div class="roadmap-circle" data-num="4"><i class="fas fa-award"></i></div>
         <h3>Mise en Service &amp; Suivi</h3>
-        <p>Application installée sur votre smartphone, prise en main expliquée, et maintenance si besoin.</p>
+        <p>Chaque caméra et chaque prise est testée, l’application est installée sur votre smartphone et tout vous est expliqué.</p>
       </div>
     </div>
   </section>
@@ -1627,9 +1693,9 @@
         <div class="trust-counter-label">Devis gratuit, sans engagement</div>
       </div>
       <div class="trust-counter">
-        <div class="trust-counter-icon"><i class="fas fa-shield-alt"></i></div>
-        <div class="trust-counter-value" data-count="4" data-suffix="K">0</div>
-        <div class="trust-counter-label">Résolution jusqu'à</div>
+        <div class="trust-counter-icon"><i class="fas fa-network-wired"></i></div>
+        <div class="trust-counter-value" data-count="2" data-suffix="">0</div>
+        <div class="trust-counter-label">Métiers : caméras et réseau</div>
       </div>
       <div class="trust-counter">
         <div class="trust-counter-icon"><i class="fas fa-bolt"></i></div>
@@ -1646,15 +1712,15 @@
        ============================================================ -->
   <section class="cta-final">
     <div class="cta-box">
-      <div class="cta-icon"><i class="fas fa-video"></i></div>
+      <div class="cta-icon"><i class="fas fa-video"></i><i class="fas fa-network-wired"></i></div>
 
       <h2>
-        Besoin de sécuriser vos lieux ?<br>
+        Caméras, réseau ou les deux ?<br>
         <span class="accent">Parlons-en ensemble.</span>
       </h2>
 
       <p>
-        Visite sur place et devis gratuits sous 48h, installation soignée et accompagnement personnalisé. Contactez-nous dès aujourd'hui.
+        Visite sur place et devis gratuits sous 48h, pose et câblage soignés, tout testé avant notre départ. Contactez-nous dès aujourd'hui.
       </p>
 
       <div class="cta-buttons">
@@ -1734,7 +1800,7 @@
               speedY: Math.random() * 0.3 + 0.08,
               speedX: (Math.random() - 0.5) * 0.15,
               opacity: Math.random() * 0.5 + 0.2,
-              color: isGold ? '239, 68, 68' : '96, 165, 250',
+              color: isGold ? '16, 185, 129' : '96, 165, 250',
               pulse: Math.random() * Math.PI * 2,
               pulseSpeed: Math.random() * 0.02 + 0.01
             });
@@ -2169,11 +2235,9 @@
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
           initCompareSection();
-          loadServices();
         });
       } else {
         initCompareSection();
-        loadServices();
       }
 
     })();
@@ -2182,9 +2246,5 @@
   <!-- Config Supabase (doit être chargé après le SDK) -->
   <script src="config.js"></script>
 
-  <script>
-    (function(){var el=document.getElementById('heroTs');if(!el)return;function p(n){return String(n).padStart(2,'0')}
-    function t(){var d=new Date();el.textContent=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'  '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}t();setInterval(t,1000)})();
-  </script>
 </body>
 </html>

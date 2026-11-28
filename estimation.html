@@ -672,7 +672,7 @@
     .quality-grid .radio-chip { flex-direction: column; gap: 0.2rem; padding: 0.9rem 0.5rem; }
     .quality-grid .radio-chip b { font-size: 1rem; color: var(--mna-white); }
     .quality-grid .radio-chip small { font-size: 0.72rem; color: var(--mna-text-light); font-weight: 500; }
-    .reco { display: inline-block; margin-top: 0.2rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: rgba(239,68,68,0.18); color: #fca5a5; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; }
+    .reco { display: inline-block; margin-top: 0.2rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: rgba(16,185,129,0.18); color: #6ee7b7; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; }
 
     .days-group { grid-template-columns: repeat(3, 1fr); }
 
@@ -698,14 +698,14 @@
     }
     .estimate-card::before {
       content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
-      background: linear-gradient(90deg, #3b82f6, #ef4444);
+      background: linear-gradient(90deg, #3b82f6, #10b981);
     }
     .estimate-card .rec {
       display: inline-flex; align-items: center; gap: 0.4rem;
       font-family: var(--mna-font-display); font-size: 0.72rem; letter-spacing: 0.18em;
-      color: #fca5a5; margin-bottom: 0.8rem; text-transform: uppercase;
+      color: #6ee7b7; margin-bottom: 0.8rem; text-transform: uppercase;
     }
-    .estimate-card .rec::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: blink 1.2s infinite; }
+    .estimate-card .rec::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: blink 1.2s infinite; }
     @keyframes blink { 50% { opacity: 0.2; } }
     .estimate-card h3 { font-size: 1rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.4rem; }
     .estimate-range { font-family: var(--mna-font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.3rem; }
@@ -772,11 +772,23 @@
     .tech-grid .radio-chip b { font-size: 0.95rem; }
     .tech-grid .radio-chip small { font-size: 0.72rem; color: var(--mna-text-light); font-weight: 400; }
     .radio-group.days-group { grid-template-columns: repeat(3, 1fr) !important; }
+    .est-net-link { display:inline-flex; align-items:center; gap:.6rem; margin-top:1.2rem; padding:.7rem 1.15rem; border-radius:999px; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.45); color:var(--mna-white); font-weight:700; font-size:.88rem; text-decoration:none; }
+    .est-net-link > i:first-child { color:#34d399; }
+    .est-net-link:hover { background:rgba(16,185,129,.22); }
+
+    .field label .opt { font-weight: 500; color: var(--mna-text-light); font-size: .85em; }
+    .more-details { margin: 1.2rem 0 0; border: 1px dashed var(--mna-border-teal); border-radius: 14px; }
+    .more-details summary { cursor: pointer; list-style: none; padding: .9rem 1.1rem; font-weight: 700; color: var(--mna-teal-hover); }
+    .more-details summary::-webkit-details-marker { display: none; }
+    .more-details summary i { margin-inline-end: .4rem; }
+    .more-body { padding: 0 1.1rem 1rem; }
+    .more-body > .sub-label:first-of-type { margin-top: .4rem; }
   </style>
   <!-- Traduction FR / AR / EN -->
   <script src="i18n.js"></script>
   <!-- Header & footer intégrés (permet d'ouvrir le site sans serveur) -->
   <script src="components.js"></script>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -803,7 +815,7 @@
 
       <h1>
         <span class="line-1">Estimez le prix</span>
-        <span class="line-2">de l'installation<span class="dot">.</span></span>
+        <span class="line-2">de vos caméras<span class="dot">.</span></span>
       </h1>
 
       <p class="lead">
@@ -811,6 +823,7 @@
         Répondez à quelques questions pour voir tout de suite le prix approximatif de l'installation
         et la liste du matériel à acheter. Le prix final vous est donné après une visite gratuite.
       </p>
+      <a href="devis.html?service=reseau" class="est-net-link"><i class="fas fa-network-wired"></i> <span>Pour un réseau local, demandez un devis gratuit</span> <i class="fas fa-arrow-right"></i></a>
     </div>
   </section>
 
@@ -859,11 +872,27 @@
           </div>
         </div>
 
-        <!-- 3 : CÂBLES -->
+        <!-- 3 : TYPE DE CAMÉRAS -->
         <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">3</span> Passage des câbles</h2>
-          <p class="form-step-sub">Ces choix changent le prix. Si vous ne savez pas, laissez les choix par défaut.</p>
+          <h2 class="form-step-title"><span class="step-num">3</span> Quelle qualité d'image ?</h2>
+          <p class="form-step-sub">Plus la qualité est haute, plus on voit les détails (visages, plaques).</p>
+          <div class="quality-grid">
+            <label class="radio-chip"><input type="radio" name="qualite" value="2"><b>2 MP</b><small>Full HD · économique</small></label>
+            <label class="radio-chip"><input type="radio" name="qualite" value="4" checked><b>4 MP</b><small>Très net</small><span class="reco">Conseillé</span></label>
+            <label class="radio-chip"><input type="radio" name="qualite" value="8"><b>4K</b><small>Ultra net · 8 MP</small></label>
+          </div>
+          <div class="options-grid" style="margin-top:0.8rem;">
+            <label class="opt-card"><input type="checkbox" name="opt_couleur"><span><b>Bonne vision de nuit</b><small>Couleur ou infrarouge longue portée</small></span></label>
+            <label class="opt-card"><input type="checkbox" name="opt_audio"><span><b>Avec micro (son)</b><small>Pour entendre ce qui se passe</small></span></label>
+          </div>
+          <p class="form-step-sub" style="margin:1rem 0 0;"><i class="fas fa-mobile-alt"></i> La configuration de l'application sur votre smartphone est toujours incluse.</p>
 
+          <details class="more-details">
+            <summary><i class="fas fa-sliders-h"></i> Options avancées (facultatif)</summary>
+            <div class="more-body">
+              <p class="form-step-sub">Si vous ne savez pas, laissez les choix par défaut : nous vérifierons pendant la visite.</p>
+
+              <div class="sub-label">Passage des câbles</div>
           <div class="field">
             <label for="metres">Longueur moyenne de câble par caméra (mètres)</label>
             <div class="metres-row">
@@ -903,12 +932,6 @@
             <label class="radio-chip"><input type="radio" name="hauteur" value="echelle"><span>Grande échelle</span></label>
             <label class="radio-chip"><input type="radio" name="hauteur" value="echafaudage"><span>Échafaudage</span></label>
           </div>
-        </div>
-
-        <!-- 3 : QUALITÉ -->
-        <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">4</span> Type de caméras</h2>
-          <p class="form-step-sub">Chaque type demande un travail différent, le prix change selon votre choix.</p>
 
           <div class="sub-label">Technologie</div>
           <div class="tech-grid">
@@ -927,24 +950,8 @@
             </div>
           </div>
 
-          <div class="options-grid" style="margin-top:0.8rem;">
-            <label class="opt-card"><input type="checkbox" name="opt_couleur"><span><b>Bonne vision de nuit</b><small>Couleur ou infrarouge longue portée</small></span></label>
-            <label class="opt-card"><input type="checkbox" name="opt_audio"><span><b>Avec micro (son)</b><small>Pour entendre ce qui se passe</small></span></label>
-          </div>
 
-          <div class="sub-label">Qualité d'image</div>
-          <p class="form-step-sub">Plus la qualité est haute, plus on voit les détails (visages, plaques).</p>
-          <div class="quality-grid">
-            <label class="radio-chip"><input type="radio" name="qualite" value="2"><b>2 MP</b><small>Full HD · économique</small></label>
-            <label class="radio-chip"><input type="radio" name="qualite" value="4" checked><b>4 MP</b><small>Très net</small><span class="reco">Conseillé</span></label>
-            <label class="radio-chip"><input type="radio" name="qualite" value="8"><b>4K</b><small>Ultra net · 8 MP</small></label>
-          </div>
-        </div>
-
-        <!-- 4 : ENREGISTREMENT + OPTIONS -->
-        <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">5</span> Enregistrement et autres installations</h2>
-          <p class="form-step-sub">Combien de jours de vidéo voulez-vous garder ? (pour choisir la taille du disque dur)</p>
+              <div class="sub-label">Jours d'enregistrement à garder</div>
           <div class="field">
             <div class="radio-group days-group">
               <label class="radio-chip"><input type="radio" name="jours" value="7"><span>7 jours</span></label>
@@ -952,11 +959,8 @@
               <label class="radio-chip"><input type="radio" name="jours" value="30"><span>30 jours</span></label>
             </div>
           </div>
-          <div class="options-grid">
-            <label class="opt-card"><input type="checkbox" name="alarme"><span><b>Installer aussi une alarme</b><small>Centrale, détecteurs et sirène (fournis par vous)</small></span></label>
-            <label class="opt-card"><input type="checkbox" name="interphone"><span><b>Installer aussi un interphone vidéo</b><small>Platine et écran (fournis par vous)</small></span></label>
-          </div>
-          <p class="form-step-sub" style="margin:1rem 0 0;"><i class="fas fa-mobile-alt"></i> La configuration de l'application sur votre smartphone est toujours incluse.</p>
+            </div>
+          </details>
         </div>
 
         <!-- Estimation (mobile) -->
@@ -971,28 +975,24 @@
 
         <!-- 5 : COORDONNÉES -->
         <div class="form-step">
-          <h2 class="form-step-title"><span class="step-num">6</span> Recevoir l'estimation et planifier la visite</h2>
+          <h2 class="form-step-title"><span class="step-num">4</span> Recevoir l'estimation et planifier la visite</h2>
           <p class="form-step-sub">On vous appelle pour fixer la visite gratuite et vous donner le prix final.</p>
           <div class="grid-2">
             <div class="field">
-              <label for="prenom">Prénom <span class="req">*</span></label>
-              <input type="text" id="prenom" name="prenom" required>
-            </div>
-            <div class="field">
-              <label for="nom">Nom</label>
-              <input type="text" id="nom" name="nom">
+              <label for="nom">Nom complet <span class="req">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="name" required>
             </div>
             <div class="field">
               <label for="telephone">Téléphone <span class="req">*</span></label>
               <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" required>
             </div>
             <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email">
-            </div>
-            <div class="field" style="grid-column: 1 / -1;">
               <label for="commune">Quartier ou commune</label>
               <input type="text" id="commune" name="commune" placeholder="Ex : Fès, Saïss">
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="opt">(facultatif)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email">
             </div>
             <div class="field" style="grid-column: 1 / -1;">
               <label for="message">Autre chose à savoir ? (facultatif)</label>
@@ -1288,9 +1288,7 @@
           ptz: Math.min(clampInt(fd.get('ptz')), clampInt(fd.get('camInt')) + clampInt(fd.get('camExt'))),
           opt_couleur: !!fd.get('opt_couleur'),
           opt_audio: !!fd.get('opt_audio'),
-          jours: parseInt(fd.get('jours'), 10) || 15,
-          alarme: !!fd.get('alarme'),
-          interphone: !!fd.get('interphone')
+          jours: parseInt(fd.get('jours'), 10) || 15
         };
       }
 
@@ -1321,8 +1319,6 @@
         total += add('Perçage des murs', inp.camExt * P('mur_' + inp.mur));   // 1 perçage par caméra extérieure
         total += add('Enregistreur et application', P('inst_enregistreur') + P('config_app'));
         total += add('Déplacement', P('deplacement'));
-        if (inp.alarme) total += add('Installation alarme', P('pose_alarme'));
-        if (inp.interphone) total += add('Installation interphone', P('pose_interphone'));
 
         // Matériel conseillé (acheté par le client), +15 % de marge
         const stockage = T.storageNeededTo([{ mp: inp.qualite, qte: n }], inp.jours);
@@ -1423,11 +1419,11 @@
         e.preventDefault();
         errBox.style.display = 'none';
         const fd = new FormData(form);
-        const prenom = (fd.get('prenom') || '').toString().trim();
+        const nomComplet = (fd.get('nom') || '').toString().trim();
         const tel = (fd.get('telephone') || '').toString().trim();
         const email = (fd.get('email') || '').toString().trim();
         if (last.res.n === 0) return showError('Ajoutez au moins une caméra.');
-        if (!prenom) return showError('Indiquez votre prénom.');
+        if (!nomComplet) return showError('Indiquez votre nom.');
         if (tel.replace(/\D/g, '').length < 9) return showError('Indiquez un numéro de téléphone valide.');
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Adresse email non valide.');
         if (!document.getElementById('consent').checked) return showError('Merci d\'accepter la politique de confidentialité.');
@@ -1435,8 +1431,6 @@
         const { inp, res } = last;
         const qLabel = { 2: '2 MP', 4: '4 MP', 8: '4K' }[inp.qualite];
         const opts = [];
-        if (inp.alarme) opts.push('installation alarme');
-        if (inp.interphone) opts.push('installation interphone vidéo');
         const m = res.materiel;
         const resume =
           `Estimation en ligne (installation seulement, matériel fourni par le client) : ` +
@@ -1452,7 +1446,7 @@
         const userMsg = (fd.get('message') || '').toString().trim();
 
         const base = {
-          prenom, nom: (fd.get('nom') || '').toString().trim(),
+          prenom: '', nom: nomComplet,
           email, telephone: tel,
           commune: (fd.get('commune') || '').toString().trim(),
           projet: 'Estimation en ligne',

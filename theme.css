@@ -1,0 +1,206 @@
+/* ============================================================
+   GARK — Thème commun (nouvelle identité : Caméras + Réseau)
+   Chargé APRÈS le <style> de chaque page publique : il remplace
+   les couleurs et la police des titres partout d'un coup.
+   Bleu  = Installation de caméras
+   Vert  = Installation réseau local
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap');
+
+html:not([data-theme="light"]) {
+  /* Couleurs des deux métiers */
+  --svc-cam: #3b82f6;
+  --svc-cam-light: #60a5fa;
+  --svc-net: #10b981;
+  --svc-net-light: #34d399;
+
+  /* Fonds plus profonds (bleu nuit) */
+  --bg-primary: #0a0f1c;
+  --bg-secondary: #060912;
+  --bg-section-alt: linear-gradient(180deg, #0a0f1c 0%, #060912 100%);
+  --bg-section-dark: linear-gradient(180deg, #060912 0%, #0a0f1c 100%);
+  --mna-section-alt: linear-gradient(180deg, #0a0f1c 0%, #060912 100%);
+  --mna-section-dark: linear-gradient(180deg, #060912 0%, #0a0f1c 100%);
+  --mna-section-black: #060912;
+  --bg-card: rgba(23, 32, 54, 0.6);
+  --bg-card-hover: rgba(30, 41, 68, 0.8);
+  --mna-card-bg: rgba(23, 32, 54, 0.6);
+  --mna-card-bg-hover: rgba(30, 41, 68, 0.8);
+  --header-bg: rgba(10, 15, 28, 0.92);
+  --topbar-bg: #060912;
+
+  /* 2e couleur : le rouge « REC » devient le vert « réseau » */
+  --gold: #10b981;
+  --gold-light: #34d399;
+  --mna-gold: #10b981;
+  --mna-gold-light: #34d399;
+
+  --font-display: 'Sora', 'Manrope', system-ui, sans-serif;
+  --mna-font-display: 'Sora', 'Manrope', system-ui, sans-serif;
+}
+
+html[data-theme="light"] {
+  --svc-cam: #2563eb;
+  --svc-cam-light: #3b82f6;
+  --svc-net: #059669;
+  --svc-net-light: #10b981;
+
+  --gold: #059669;
+  --gold-light: #10b981;
+  --mna-gold: #059669;
+  --mna-gold-light: #10b981;
+}
+
+/* Le rouge reste réservé aux erreurs : on calme les petits rappels « REC » */
+.pulse-dot { background: var(--svc-net) !important; box-shadow: 0 0 0 0 rgba(16, 185, 129, .5); }
+
+/* ============================================================
+   COMPOSANTS COMMUNS : les deux services côte à côte
+   ============================================================ */
+.duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.duo-card {
+  --c: var(--svc-cam);
+  --c2: var(--svc-cam-light);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: 24px;
+  background: var(--bg-card, var(--mna-card-bg));
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  box-shadow: var(--shadow-card, var(--mna-shadow-card));
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.duo-card.net { --c: var(--svc-net); --c2: var(--svc-net-light); }
+.duo-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -40% auto auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%);
+  z-index: -1;
+}
+.duo-card:hover { transform: translateY(-6px); border-color: var(--c); box-shadow: 0 30px 70px color-mix(in srgb, var(--c) 22%, transparent); }
+.duo-head { display: flex; align-items: center; gap: 1rem; }
+.duo-icon {
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c), var(--c2));
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.duo-kicker {
+  display: block;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c2);
+}
+.duo-card h3 {
+  margin: .15rem 0 0;
+  font-family: var(--font-display, var(--mna-font-display));
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  line-height: 1.2;
+  color: var(--text-primary, var(--mna-white, #fff));
+}
+.duo-card > p { margin: 0; color: var(--text-light, var(--mna-text-light)); line-height: 1.65; }
+.duo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.duo-list li { display: flex; gap: .65rem; align-items: flex-start; color: var(--text-light, var(--mna-text-lighter, var(--mna-text-light))); line-height: 1.5; font-size: .95rem; }
+.duo-list li i { color: var(--c); margin-top: .25rem; font-size: .85rem; }
+.duo-for { display: flex; flex-wrap: wrap; gap: .45rem; }
+.duo-for span {
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  color: var(--c2);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+}
+.duo-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: auto; padding-top: .5rem; }
+.duo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .85rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .92rem;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c), var(--c2));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--c) 35%, transparent);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.duo-btn:hover { transform: translateY(-2px); }
+.duo-btn.ghost {
+  background: transparent;
+  color: var(--text-primary, var(--mna-white, #fff));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: none;
+}
+[data-theme="light"] .duo-btn.ghost { color: #0f172a; }
+
+/* Bande « les deux ensemble » */
+.combo-band {
+  max-width: 1180px;
+  margin: 2rem auto 0;
+  padding: 1.6rem 2rem;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--svc-cam) 16%, transparent), color-mix(in srgb, var(--svc-net) 16%, transparent));
+  border: 1px solid color-mix(in srgb, var(--svc-net) 30%, transparent);
+}
+.combo-band .combo-icons { display: flex; flex-shrink: 0; }
+.combo-band .combo-icons i {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-size: 1.1rem;
+  border: 3px solid var(--bg-primary, #0a0f1c);
+}
+.combo-band .combo-icons i:first-child { background: var(--svc-cam); }
+.combo-band .combo-icons i:last-child { background: var(--svc-net); margin-inline-start: -12px; }
+.combo-band h4 { margin: 0 0 .25rem; font-size: 1.1rem; color: var(--text-primary, var(--mna-white, #fff)); }
+.combo-band p { margin: 0; color: var(--text-light, var(--mna-text-light)); line-height: 1.55; font-size: .95rem; }
+.combo-band .duo-btn { --c: var(--svc-cam); --c2: var(--svc-net); margin-inline-start: auto; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .duo-grid { grid-template-columns: 1fr; }
+  .combo-band { flex-direction: column; text-align: center; margin-left: 1.25rem; margin-right: 1.25rem; }
+  .combo-band .duo-btn { margin-inline-start: 0; }
+}
+@media (max-width: 480px) {
+  .duo-card { padding: 1.5rem; }
+  .duo-actions .duo-btn { flex: 1 1 100%; justify-content: center; }
+}
+
+.duo-note {
+  max-width: 1180px;
+  margin: 1.4rem auto 0;
+  padding: 0 1.25rem;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--text-muted, var(--mna-text-light));
+}
+.duo-note i { color: var(--svc-net); margin-inline-end: .35rem; }
