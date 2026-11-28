@@ -11,26 +11,42 @@
 (function () {
   'use strict';
 
+  // [code, catégorie, texte du devis (FR), nom arabe, unité, prix TTC, ordre]
   var DEFAULTS = [
-    ['pose_cam_int','pose',"Pose et fixation d'une caméra intérieure",'u',150,null,null,10],
-    ['pose_cam_ext','pose',"Pose et fixation d'une caméra extérieure",'u',200,null,null,11],
-    ['racc_camera','pose',"Raccordement d'une caméra (connecteurs, test)",'u',30,null,null,12],
-    ['route_direct','cheminement','Passage du câble fixé directement (colliers)','m',5,null,null,20],
-    ['route_goulotte','cheminement','Passage du câble en goulotte (pose de la goulotte)','m',12,null,null,21],
-    ['route_gaine','cheminement','Passage du câble en gaine','m',10,null,null,22],
-    ['route_enterre','cheminement','Passage enterré (creusage de la tranchée)','m',40,null,null,23],
-    ['mur_placo','mur','Perçage cloison plâtre / placo','traversée',30,null,null,30],
-    ['mur_brique','mur','Perçage mur en brique','traversée',50,null,null,31],
-    ['mur_beton','mur','Perçage mur en béton','traversée',100,null,null,32],
-    ['mur_pierre','mur','Perçage mur en pierre','traversée',120,null,null,33],
-    ['inst_enregistreur','forfait',"Installation de l'enregistreur et du disque dur",'forfait',200,null,null,40],
-    ['config_app','forfait','Configuration (enregistrement, détection, application smartphone)','forfait',200,null,null,41],
-    ['pose_alarme','forfait',"Installation d'une alarme (centrale, détecteurs, sirène)",'forfait',500,null,null,42],
-    ['pose_interphone','forfait',"Installation d'un interphone vidéo",'forfait',400,null,null,43],
-    ['pose_ecran','forfait',"Installation d'un écran de visualisation",'forfait',100,null,null,44],
-    ['deplacement','forfait','Déplacement','forfait',0,null,null,50]
+    ["pose_cam_int", "pose", "Pose et fixation d'une caméra intérieure", "تركيب كاميرا داخلية", "u", 150, 10],
+    ["pose_cam_ext", "pose", "Pose et fixation d'une caméra extérieure", "تركيب كاميرا خارجية", "u", 200, 11],
+    ["diff_echelle", "pose", "Supplément pose en hauteur (grande échelle)", "زيادة: تركيب فالعلو (سلوم طويل)", "u", 50, 12],
+    ["diff_echafaudage", "pose", "Supplément pose avec échafaudage", "زيادة: تركيب بالسقالة (إيشافوداج)", "u", 150, 13],
+    ["racc_camera", "pose", "Branchement d'une caméra (connecteurs, boîte étanche, test)", "ربط كاميرا (كونيكتور، بواط، تجريب)", "u", 30, 14],
+    ["pass_direct_placo", "passage", "Câble fixé directement (colliers) — mur en plâtre / placo", "كابل مكشوف (كوليي) — الجبص / البلاكو", "m", 4, 20],
+    ["pass_direct_brique", "passage", "Câble fixé directement (colliers) — mur en brique", "كابل مكشوف (كوليي) — الياجور", "m", 5, 21],
+    ["pass_direct_beton", "passage", "Câble fixé directement (colliers) — mur en béton", "كابل مكشوف (كوليي) — الباطون", "m", 7, 22],
+    ["pass_direct_pierre", "passage", "Câble fixé directement (colliers) — mur en pierre", "كابل مكشوف (كوليي) — الحجر", "m", 8, 23],
+    ["pass_goulotte_placo", "passage", "Câble en goulotte — mur en plâtre / placo", "كابل فالكولوط — الجبص / البلاكو", "m", 10, 24],
+    ["pass_goulotte_brique", "passage", "Câble en goulotte — mur en brique", "كابل فالكولوط — الياجور", "m", 12, 25],
+    ["pass_goulotte_beton", "passage", "Câble en goulotte — mur en béton", "كابل فالكولوط — الباطون", "m", 15, 26],
+    ["pass_goulotte_pierre", "passage", "Câble en goulotte — mur en pierre", "كابل فالكولوط — الحجر", "m", 16, 27],
+    ["pass_gaine_placo", "passage", "Câble en gaine (tube) — mur en plâtre / placo", "كابل فالكين (تيو) — الجبص / البلاكو", "m", 8, 28],
+    ["pass_gaine_brique", "passage", "Câble en gaine (tube) — mur en brique", "كابل فالكين (تيو) — الياجور", "m", 10, 29],
+    ["pass_gaine_beton", "passage", "Câble en gaine (tube) — mur en béton", "كابل فالكين (تيو) — الباطون", "m", 13, 30],
+    ["pass_gaine_pierre", "passage", "Câble en gaine (tube) — mur en pierre", "كابل فالكين (تيو) — الحجر", "m", 14, 31],
+    ["pass_saignee_placo", "passage", "Câble encastré (saignée + rebouchage) — mur en plâtre / placo", "كابل داخل الحيط (حفر + تسداد) — الجبص / البلاكو", "m", 15, 32],
+    ["pass_saignee_brique", "passage", "Câble encastré (saignée + rebouchage) — mur en brique", "كابل داخل الحيط (حفر + تسداد) — الياجور", "m", 25, 33],
+    ["pass_saignee_beton", "passage", "Câble encastré (saignée + rebouchage) — mur en béton", "كابل داخل الحيط (حفر + تسداد) — الباطون", "m", 40, 34],
+    ["pass_saignee_pierre", "passage", "Câble encastré (saignée + rebouchage) — mur en pierre", "كابل داخل الحيط (حفر + تسداد) — الحجر", "m", 45, 35],
+    ["route_enterre", "passage", "Passage enterré (tranchée + gaine)", "تحت الأرض (حفر + كين)", "m", 40, 40],
+    ["mur_placo", "mur", "Perçage cloison plâtre / placo", "تثقاب حيط الجبص / البلاكو", "trou", 30, 50],
+    ["mur_brique", "mur", "Perçage mur en brique", "تثقاب حيط الياجور", "trou", 50, 51],
+    ["mur_beton", "mur", "Perçage mur en béton", "تثقاب حيط الباطون", "trou", 100, 52],
+    ["mur_pierre", "mur", "Perçage mur en pierre", "تثقاب حيط الحجر", "trou", 120, 53],
+    ["inst_enregistreur", "forfait", "Installation de l'enregistreur (DVR/NVR) et du disque dur", "تركيب جهاز التسجيل والديسك دور", "forfait", 200, 60],
+    ["config_app", "forfait", "Configuration : date et heure, mode d'enregistrement (continu ou détection), application sur le téléphone du client et explication", "الإعدادات: الوقت والتاريخ، طريقة التسجيل، التطبيق فالتيليفون والشرح", "forfait", 200, 61],
+    ["pose_alarme", "forfait", "Installation d'une alarme (centrale, détecteurs, sirène)", "تركيب إنذار (سنطرال، كاشفات، سيرينة)", "forfait", 500, 62],
+    ["pose_interphone", "forfait", "Installation d'un interphone vidéo", "تركيب أنترفون بالفيديو", "forfait", 400, 63],
+    ["pose_ecran", "forfait", "Installation d'un écran de visualisation", "تركيب شاشة", "forfait", 100, 64],
+    ["deplacement", "forfait", "Déplacement", "التنقل", "forfait", 0, 70]
   ].map(function (r) {
-    return { code: r[0], categorie: r[1], label: r[2], unite: r[3], prix: r[4], valeur: r[5], tech: r[6], sort_order: r[7], active: true };
+    return { code: r[0], categorie: r[1], label: r[2], label_ar: r[3], unite: r[4], prix: r[5], valeur: null, tech: null, sort_order: r[6], active: true };
   });
 
   // Stockage conseillé : Go par caméra et par jour (enregistrement H.265)

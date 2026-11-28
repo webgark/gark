@@ -1197,8 +1197,8 @@
         let total = 0;
         total += inp.camInt * P('pose_cam_int') + inp.camExt * P('pose_cam_ext');
         total += n * P('racc_camera');
-        total += inp.camInt * mpc * P('route_goulotte');    // intérieur : câble en goulotte
-        total += inp.camExt * mpc * P('route_direct');      // extérieur : câble fixé directement
+        total += inp.camInt * mpc * P('pass_goulotte_brique');   // intérieur : câble en goulotte (mur en brique)
+        total += inp.camExt * mpc * P('pass_direct_brique');     // extérieur : câble fixé directement (mur en brique)
         total += inp.camExt * P('mur_brique');              // 1 perçage de mur par caméra extérieure
         total += P('inst_enregistreur') + P('config_app') + P('deplacement');
         if (inp.alarme) total += P('pose_alarme');
@@ -1214,9 +1214,9 @@
             qualite: { 2: '2 MP', 4: '4 MP', 8: '4K' }[inp.qualite],
             enregistreur_voies: T.recVoies(n),
             disque_to: T.diskTo(stockage),
-            cable_m: Math.ceil(n * mpc * 1.1 / 5) * 5,     // +10 % de marge
+            cable_m: Math.ceil(n * mpc * 1.15 / 10) * 10,  // +15 % de marge, arrondi à 10 m
             cable: ip ? 'RJ45 Cat6' : 'coaxial',
-            goulotte_m: Math.ceil(inp.camInt * mpc * 1.1 / 2) * 2
+            goulotte_m: Math.ceil(inp.camInt * mpc * 1.15 / 2) * 2
           }
         };
       }

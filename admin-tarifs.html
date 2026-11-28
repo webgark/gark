@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 1️⃣ Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -597,6 +597,21 @@
       .add-grid { grid-template-columns: 1fr 1fr; }
       table.tarifs .hide-sm { display: none; }
     }
+    .container.ar { font-family: 'Cairo', system-ui, sans-serif; }
+    .container.ar *:not(i):not([class*="fa-"]) { font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0 !important; }
+    .container.ar .brand { flex-direction: row; }
+    .container.ar table.tarifs th { text-align: right; }
+    .container.ar .toast { direction: rtl; }
+    .fr-in { margin-top: 0.3rem; font-size: 0.75rem !important; padding: 0.35rem 0.55rem !important; color: var(--text-muted) !important; direction: ltr; text-align: left; }
+    .matrix { width: 100%; border-collapse: collapse; }
+    .matrix th, .matrix td { padding: 0.45rem; border-bottom: 1px solid rgba(59,130,246,0.1); text-align: center; }
+    .matrix th { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+    .matrix td:first-child, .matrix th:first-child { text-align: right; font-weight: 700; color: var(--white); white-space: nowrap; }
+    .matrix input { width: 100%; max-width: 110px; padding: 0.5rem; border-radius: 8px; background: rgba(7,9,12,0.6); border: 1px solid var(--border); color: var(--white); text-align: center; font-size: 0.95rem; font-weight: 700; outline: none; }
+    .matrix input:focus { border-color: var(--teal); }
+    .matrix input.changed { border-color: var(--gold); }
+    .matrix small { display: block; font-size: 0.68rem; color: var(--text-muted); font-weight: 500; }
+    .num-ltr { direction: ltr; }
   </style>
 </head>
 <body>
@@ -606,7 +621,7 @@
   <p>Chargement…</p>
 </div>
 
-<div class="container">
+<div class="container ar" dir="rtl" lang="ar">
 
   <div class="top-header">
     <div class="brand">
@@ -616,7 +631,7 @@
       </div>
       <div>
         <h1 data-brand-name>GARK</h1>
-        <span>Admin · Tarifs</span>
+        <span>الأثمنة ديال التركيب</span>
       </div>
     </div>
     <div class="header-actions">
@@ -624,24 +639,34 @@
         <i class="fas fa-circle"></i>
         <span>Supabase</span>
       </div>
-      <a href="estimation.html" target="_blank" class="btn btn-secondary btn-sm"><i class="fas fa-external-link-alt"></i> Voir l'estimation</a>
+      <a href="estimation.html" target="_blank" class="btn btn-secondary btn-sm"><i class="fas fa-external-link-alt"></i> صفحة احسب الثمن</a>
       <a href="admin-terrain.html" class="btn btn-secondary btn-sm"><i class="fas fa-ruler-combined"></i> Devis sur place</a>
     </div>
   </div>
 
   <p class="page-intro">
-    Prix de l'installation uniquement (main d'œuvre), en DH TTC : le matériel est acheté par le client.
-    Ces prix servent à la fois pour l'estimation en ligne (ce que voit le client) et pour le devis sur place.
-    Modifiez un prix puis cliquez sur « Enregistrer ».
+    هادو غير أثمنة اليد العاملة (التركيب والربط) بالدرهم، TTC. الماتريال كيشريه الكليان.
+    نفس الأثمنة كتخدم فصفحة "احسب الثمن" لي كيشوفها الكليان، وفـ Devis sur place.
+    بدل الثمن ومن بعد ضغط على "سجل".
   </p>
 
   <div class="card">
-    <div class="card-header"><h2><i class="fas fa-tags"></i> Grille de prix</h2></div>
+    <div class="card-header"><h2><i class="fas fa-network-wired"></i> ثمن الكابل بالمتر (درهم / متر)</h2></div>
+    <p class="page-intro" style="margin:0 0 1rem;">الثمن كيتبدل على حساب نوع الحيط وكيفاش غادي يدوز الكابل.</p>
+    <div class="table-wrap">
+      <table class="matrix" id="matrix"></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2><i class="fas fa-tags"></i> الأثمنة الأخرى</h2></div>
     <div class="table-wrap">
       <table class="tarifs">
         <thead><tr>
-          <th>Désignation</th><th class="hide-sm" style="width:120px;">Unité</th>
-<th style="width:130px;">Prix TTC (DH)</th><th style="width:70px;">Actif</th>
+          <th>الخدمة <small style="font-weight:500; text-transform:none;">(والنص بالفرنسية لي كيبان فالديفي)</small></th>
+          <th class="hide-sm" style="width:110px;">الوحدة</th>
+          <th style="width:130px;">الثمن (درهم)</th>
+          <th style="width:70px;">مفعّل</th>
         </tr></thead>
         <tbody id="tarifsBody"></tbody>
       </table>
@@ -649,26 +674,28 @@
   </div>
 
   <div class="card">
-    <div class="card-header"><h2><i class="fas fa-plus"></i> Ajouter un article</h2></div>
+    <div class="card-header"><h2><i class="fas fa-plus"></i> زيد خدمة جديدة</h2></div>
     <div class="add-grid">
-      <div class="fld"><label for="nCode">Code</label><input id="nCode" placeholder="ex : pose_projecteur"></div>
-      <div class="fld"><label for="nCat">Catégorie</label>
+      <div class="fld"><label for="nLabelAr">الاسم بالعربية</label><input id="nLabelAr" placeholder="مثلاً: تركيب بروجيكتور"></div>
+      <div class="fld"><label for="nLabel">النص فالديفي (بالفرنسية)</label><input id="nLabel" dir="ltr" placeholder="Ex : Installation d'un projecteur"></div>
+      <div class="fld"><label for="nCat">النوع</label>
         <select id="nCat">
-          <option value="forfait">Forfait</option><option value="pose">Pose</option><option value="cheminement">Passage du câble</option>
-          <option value="mur">Perçage de mur</option><option value="autre">Autre</option>
+          <option value="forfait">جزافي</option><option value="pose">تركيب</option>
+          <option value="passage">تمرير الكابل</option><option value="mur">تثقاب الحيوط</option><option value="autre">أخرى</option>
         </select>
       </div>
-      <div class="fld"><label for="nLabel">Désignation</label><input id="nLabel" placeholder="ex : Installation d'un projecteur"></div>
-      <div class="fld"><label for="nUnite">Unité</label><input id="nUnite" value="u"></div>
-      <div class="fld"><label for="nPrix">Prix TTC</label><input id="nPrix" type="number" min="0" step="10"></div>
-      <button class="btn btn-primary" onclick="Tarifs.add()"><i class="fas fa-plus"></i> Ajouter</button>
+      <div class="fld"><label for="nUnite">الوحدة</label>
+        <select id="nUnite"><option value="u">الوحدة</option><option value="forfait">جزافي</option><option value="m">المتر</option><option value="trou">التقبة</option></select>
+      </div>
+      <div class="fld"><label for="nPrix">الثمن (درهم)</label><input id="nPrix" type="number" min="0" step="10" dir="ltr"></div>
+      <button class="btn btn-primary" onclick="Tarifs.add()"><i class="fas fa-plus"></i> زيد</button>
     </div>
-    <p class="page-intro" style="margin:0.8rem 0 0;">Les nouveaux articles apparaissent dans « Devis sur place » &gt; « Autres articles ».</p>
+    <p class="page-intro" style="margin:0.8rem 0 0;">الخدمات الجديدة كتبان فـ Devis sur place &gt; "Autres articles".</p>
   </div>
 
   <div class="save-bar">
-    <span id="changeInfo">Aucune modification.</span>
-    <button class="btn btn-primary" id="saveBtn" onclick="Tarifs.save()"><i class="fas fa-save"></i> Enregistrer</button>
+    <span id="changeInfo">ما كاين حتى تبديل.</span>
+    <button class="btn btn-primary" id="saveBtn" onclick="Tarifs.save()"><i class="fas fa-save"></i> سجل</button>
   </div>
 
 </div>
@@ -823,18 +850,22 @@
 })();
 
 /* ============================================================
-   TARIFS — logique
+   TARIFS (page en arabe) — logique
    ============================================================ */
 const Tarifs = (function () {
   'use strict';
   const T = window.GARK_TARIFS;
   const supabase = window.MNA && window.MNA.getClient ? window.MNA.getClient() : null;
-  const CATS = { pose: 'Pose des caméras', cheminement: 'Passage du câble (au mètre)', mur: 'Perçage des murs (par trou)', forfait: 'Forfaits', autre: 'Autres' };
-  const ORDER = Object.keys(CATS);
+  const CATS = { pose: 'تركيب الكاميرات', mur: 'تثقاب الحيوط (للتقبة)', forfait: 'خدمات جزافية', passage: 'تمرير الكابل', autre: 'أخرى' };
+  const ORDER = ['pose', 'mur', 'forfait', 'passage', 'autre'];
+  const UNITS = { u: 'الوحدة', m: 'المتر', trou: 'التقبة', 'traversée': 'التقبة', forfait: 'جزافي' };
+  const METHS = [['direct', 'كابل مكشوف (كوليي)'], ['goulotte', 'فالكولوط'], ['gaine', 'فالكين (تيو)'], ['saignee', 'داخل الحيط (حفر + تسداد)']];
+  const WALLS = [['placo', 'الجبص / البلاكو'], ['brique', 'الياجور'], ['beton', 'الباطون'], ['pierre', 'الحجر']];
   let rows = [];
   const changed = new Set();
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const find = (code) => rows.find(r => r.code === code);
 
   function toast(message, type = 'success') {
     const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
@@ -846,23 +877,38 @@ const Tarifs = (function () {
   }
   const loader = (on) => $('globalLoader').classList.toggle('active', !!on);
 
+  function renderMatrix() {
+    const cell = (code) => {
+      const r = find(code);
+      return r ? `<input data-code="${esc(code)}" data-f="prix" type="number" min="0" step="any" dir="ltr" value="${r.prix}" class="${changed.has(code) ? 'changed' : ''}">` : '—';
+    };
+    $('matrix').innerHTML =
+      `<thead><tr><th>كيفاش كيدوز الكابل</th>${WALLS.map(w => `<th>${w[1]}</th>`).join('')}</tr></thead><tbody>` +
+      METHS.map(m => `<tr><td>${m[1]}</td>${WALLS.map(w => `<td>${cell(`pass_${m[0]}_${w[0]}`)}</td>`).join('')}</tr>`).join('') +
+      `<tr><td>تحت الأرض (حفر + كين)<small>بلا حيط</small></td><td colspan="4" style="text-align:right;">${cell('route_enterre')}</td></tr></tbody>`;
+  }
+
+  const inMatrix = (r) => /^pass_/.test(r.code) || r.code === 'route_enterre';
+
   function render() {
+    renderMatrix();
     const groups = {};
-    rows.forEach(r => { (groups[r.categorie] = groups[r.categorie] || []).push(r); });
-    const cats = Object.keys(groups).sort((a, b) => (ORDER.indexOf(a) + 99 * (ORDER.indexOf(a) < 0)) - (ORDER.indexOf(b) + 99 * (ORDER.indexOf(b) < 0)));
+    rows.filter(r => !inMatrix(r)).forEach(r => { (groups[r.categorie] = groups[r.categorie] || []).push(r); });
+    const cats = Object.keys(groups).sort((a, b) => (ORDER.indexOf(a) < 0 ? 99 : ORDER.indexOf(a)) - (ORDER.indexOf(b) < 0 ? 99 : ORDER.indexOf(b)));
     $('tarifsBody').innerHTML = cats.map(c => `<tr class="cat-row"><td colspan="4">${esc(CATS[c] || c)}</td></tr>` + groups[c].map(r => {
       const base = T.BASE_CODES.indexOf(r.code) >= 0;
       return `<tr data-code="${esc(r.code)}" class="${changed.has(r.code) ? 'changed' : ''}">
-        <td><input data-f="label" value="${esc(r.label)}"><code>${esc(r.code)}</code></td>
-        <td class="hide-sm"><input data-f="unite" value="${esc(r.unite || '')}"></td>
-        <td><input data-f="prix" class="num" type="number" min="0" step="any" value="${r.prix}"></td>
-        <td>${base ? '<span class="base" title="Article utilisé par le calcul">BASE</span>' : `<input data-f="active" class="switch" type="checkbox" ${r.active !== false ? 'checked' : ''}>`}</td>
+        <td><input data-f="label_ar" value="${esc(r.label_ar || '')}" placeholder="الاسم بالعربية">
+            <input data-f="label" class="fr-in" value="${esc(r.label)}" title="النص لي كيبان فالديفي"></td>
+        <td class="hide-sm">${esc(UNITS[r.unite] || r.unite || '')}</td>
+        <td><input data-f="prix" class="num num-ltr" type="number" min="0" step="any" dir="ltr" value="${r.prix}"></td>
+        <td>${base ? '<span class="base" title="ضروري للحساب">أساسي</span>' : `<input data-f="active" class="switch" type="checkbox" ${r.active !== false ? 'checked' : ''}>`}</td>
       </tr>`;
     }).join('')).join('');
     info();
   }
   function info() {
-    $('changeInfo').textContent = changed.size ? `${changed.size} article(s) modifié(s), pas encore enregistré(s).` : 'Aucune modification.';
+    $('changeInfo').textContent = changed.size ? `${changed.size} تبديل ما تسجلش باقي.` : 'ما كاين حتى تبديل.';
   }
 
   async function load() {
@@ -870,52 +916,66 @@ const Tarifs = (function () {
     const r = await T.load(supabase, true);
     rows = r.list.map(x => Object.assign({}, x));
     $('connectionBadge').classList.toggle('offline', !r.fromDb);
-    if (!r.fromDb) toast('Table "tarifs" introuvable. Lancez d\'abord supabase-estimation.sql dans Supabase.', 'warning');
+    if (!r.fromDb) toast('جدول الأثمنة ما كاينش. دير Run لـ supabase-estimation.sql ف Supabase.', 'warning');
     rows.filter(x => x.missing).forEach(x => changed.add(x.code));
     render();
     loader(false);
   }
 
   async function save() {
-    if (!changed.size) return toast('Rien à enregistrer', 'info');
+    if (!changed.size) return toast('ما كاين ما يتسجل', 'info');
     const payload = rows.filter(r => changed.has(r.code)).map(r => ({
-      code: r.code, categorie: r.categorie, label: r.label, unite: r.unite, prix: Number(r.prix) || 0,
-      valeur: r.valeur === '' || r.valeur == null ? null : Number(r.valeur), tech: r.tech || null,
+      code: r.code, categorie: r.categorie, label: r.label, label_ar: r.label_ar || null, unite: r.unite,
+      prix: Number(r.prix) || 0, valeur: null, tech: null,
       sort_order: r.sort_order || 100, active: r.active !== false, updated_at: new Date().toISOString()
     }));
     loader(true);
-    const { error } = await supabase.from('tarifs').upsert(payload, { onConflict: 'code' });
+    let { error } = await supabase.from('tarifs').upsert(payload, { onConflict: 'code' });
+    // colonne label_ar pas encore créée : on enregistre quand même les prix
+    if (error && /label_ar/.test(error.message || '')) {
+      payload.forEach(p => delete p.label_ar);
+      ({ error } = await supabase.from('tarifs').upsert(payload, { onConflict: 'code' }));
+      if (!error) toast('الأثمنة تسجلو، ولكن الأسماء بالعربية لا: دير Run لـ supabase-estimation.sql الجديد', 'warning');
+    }
     loader(false);
-    if (error) return toast('Erreur : ' + error.message, 'error');
+    if (error) return toast('وقع مشكل: ' + error.message, 'error');
     changed.clear();
-    toast('Tarifs enregistrés ✓', 'success');
+    toast('الأثمنة تسجلو ✓', 'success');
     await load();
   }
 
   function add() {
-    const code = $('nCode').value.trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_|_$/g, '');
+    const labelAr = $('nLabelAr').value.trim();
     const label = $('nLabel').value.trim();
-    if (!code || !label) return toast('Code et désignation obligatoires', 'warning');
-    if (rows.some(r => r.code === code)) return toast('Ce code existe déjà', 'warning');
+    if (!labelAr || !label) return toast('كتب الاسم بالعربية والنص بالفرنسية', 'warning');
+    const code = 'x_' + Date.now().toString(36);
     const maxOrder = rows.reduce((m, r) => Math.max(m, r.sort_order || 0), 0);
-    rows.push({ code, categorie: $('nCat').value, label, unite: $('nUnite').value.trim() || 'u', prix: Number($('nPrix').value) || 0, valeur: null, tech: null, sort_order: maxOrder + 1, active: true });
+    rows.push({ code, categorie: $('nCat').value, label, label_ar: labelAr, unite: $('nUnite').value, prix: Number($('nPrix').value) || 0, sort_order: maxOrder + 1, active: true });
     changed.add(code);
-    ['nCode', 'nLabel', 'nPrix'].forEach(id => $(id).value = '');
+    ['nLabelAr', 'nLabel', 'nPrix'].forEach(id => $(id).value = '');
     render();
+    toast('تزادت. ما تنساش تضغط على "سجل"', 'info');
+  }
+
+  function onInput(e) {
+    const el = e.target;
+    const tr = el.closest('tr[data-code]');
+    const code = el.dataset.code || (tr ? tr.dataset.code : null);
+    const f = el.dataset.f;
+    if (!code || !f) return;
+    const r = find(code);
+    r[f] = el.type === 'checkbox' ? el.checked : el.value;
+    changed.add(code);
+    el.classList.add('changed');
+    if (tr) tr.classList.add('changed');
+    info();
   }
 
   function boot() {
-    $('tarifsBody').addEventListener('input', (e) => {
-      const tr = e.target.closest('tr[data-code]');
-      if (!tr) return;
-      const r = rows.find(x => x.code === tr.dataset.code);
-      const f = e.target.dataset.f;
-      r[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-      changed.add(r.code);
-      tr.classList.add('changed');
-      info();
+    ['tarifsBody', 'matrix'].forEach(id => {
+      $(id).addEventListener('input', onInput);
+      $(id).addEventListener('change', (e) => { if (e.target.type === 'checkbox') onInput(e); });
     });
-    $('tarifsBody').addEventListener('change', (e) => { if (e.target.type === 'checkbox') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
     window.addEventListener('beforeunload', (e) => { if (changed.size) { e.preventDefault(); e.returnValue = ''; } });
     load();
   }
