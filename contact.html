@@ -670,6 +670,19 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* ===== Réseaux sociaux ===== */
+    [data-social-block][hidden], [data-social-list][hidden] { display: none !important; }
+    .side-card .social-text { font-size: 0.85rem; color: var(--mna-text-light); margin-bottom: 0.9rem; line-height: 1.5; }
+    .contact-social-icons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .contact-social-icons .gark-social-link {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--mna-border-teal); color: var(--mna-white);
+      font-size: 1.05rem; transition: var(--mna-transition);
+    }
+    .contact-social-icons .gark-social-link:hover,
+    .contact-social-icons .gark-social-link:focus-visible { background: var(--mna-teal); border-color: var(--mna-teal); color: #ffffff; transform: translateY(-2px); }
   </style>
   <!-- Traduction FR / AR / EN -->
   <script src="i18n.js"></script>
@@ -855,6 +868,12 @@
 
         </div>
 
+        <div class="side-card neutral" data-social-block hidden>
+          <h3><i class="fas fa-share-alt"></i> Suivez-nous</h3>
+          <p class="social-text">Nos dernières installations en photos et vidéos.</p>
+          <div class="contact-social-icons" data-social-list></div>
+        </div>
+
         <div class="side-card success">
           <h3><i class="fas fa-shield-alt"></i> Vos données sont protégées</h3>
           <p>Aucune transmission à des tiers. Vos coordonnées servent uniquement à vous recontacter pour votre projet.</p>
@@ -979,6 +998,9 @@
           }
         });
 
+        // ✅ Réseaux sociaux : seuls ceux qui ont un lien s'affichent
+        if (window.GARK_SOCIAL) window.GARK_SOCIAL.render(settings);
+
         // ✅ Nettoyage du téléphone (pour href tel:)
         const cleanPhone = settings.phone
           ? String(settings.phone).replace(/[\s.\-()]/g, '')
@@ -1043,7 +1065,7 @@
             try {
               const { data, error } = await supabase
                 .from('settings')
-                .select('name, siret, phone, email, email, zone')
+                .select('*') // inclut les réseaux sociaux
                 .eq('id', ROW_ID)
                 .maybeSingle();
 

@@ -226,3 +226,59 @@ window.GARK_SPAM = {
     return 'Erreur d\'envoi. Réessayez ou appelez-nous.';
   }
 };
+
+/* ============================================================
+   📱 Réseaux sociaux (liens réglés dans Admin > Paramètres)
+   - Seuls les réseaux qui ont un lien s'affichent.
+   - Un conteneur [data-social-list] vide reste caché
+     (ainsi que son bloc parent [data-social-block]).
+   ============================================================ */
+window.GARK_SOCIAL = (function () {
+  var X_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  var NETWORKS = [
+    { key: 'facebook_url',  name: 'Facebook',  icon: '<i class="fab fa-facebook-f" aria-hidden="true"></i>' },
+    { key: 'instagram_url', name: 'Instagram', icon: '<i class="fab fa-instagram" aria-hidden="true"></i>' },
+    { key: 'youtube_url',   name: 'YouTube',   icon: '<i class="fab fa-youtube" aria-hidden="true"></i>' },
+    { key: 'tiktok_url',    name: 'TikTok',    icon: '<i class="fab fa-tiktok" aria-hidden="true"></i>' },
+    { key: 'whatsapp',      name: 'WhatsApp',  icon: '<i class="fab fa-whatsapp" aria-hidden="true"></i>' },
+    { key: 'linkedin_url',  name: 'LinkedIn',  icon: '<i class="fab fa-linkedin-in" aria-hidden="true"></i>' },
+    { key: 'x_url',         name: 'X',         icon: X_SVG }
+  ];
+
+  // Lien sûr : https seulement. WhatsApp accepte aussi un numéro.
+  function href(key, value) {
+    var v = String(value || '').trim();
+    if (!v) return '';
+    if (key === 'whatsapp' && !/^https?:\/\//i.test(v)) {
+      var digits = v.replace(/[^\d]/g, '');
+      if (digits.indexOf('00') === 0) digits = digits.slice(2);
+      if (digits.indexOf('0') === 0) digits = '212' + digits.slice(1);
+      return digits.length >= 8 ? 'https://wa.me/' + digits : '';
+    }
+    if (/^http:\/\//i.test(v)) v = 'https://' + v.slice(7);
+    if (!/^https:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, '');
+    try {
+      var u = new URL(v);
+      if (u.protocol !== 'https:' || !u.hostname || u.hostname.indexOf('.') < 0) return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
+
+  function render(settings) {
+    var esc = window.GARK_SAFE.esc;
+    var items = NETWORKS.map(function (n) {
+      var h = href(n.key, settings && settings[n.key]);
+      if (!h) return '';
+      return '<a class="gark-social-link gark-social-' + n.key.replace('_url', '') + '" href="' + esc(h) +
+        '" target="_blank" rel="noopener noreferrer" title="' + esc(n.name) + '" aria-label="' + esc(n.name) + '">' + n.icon + '</a>';
+    }).join('');
+    document.querySelectorAll('[data-social-list]').forEach(function (box) {
+      box.innerHTML = items;
+      box.hidden = !items;
+      var block = box.closest('[data-social-block]');
+      if (block) block.hidden = !items;
+    });
+  }
+
+  return { NETWORKS: NETWORKS, href: href, render: render };
+})();

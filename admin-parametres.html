@@ -221,6 +221,8 @@
     }
     .form-field { margin-bottom: 0; min-width: 0; }
     .form-field.full { grid-column: 1 / -1; }
+    .social-warning { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #f59e0b; font-size: 0.85rem; }
+    .social-warning[hidden] { display: none; }
     .form-field label {
       display: block;
       font-size: 0.8rem; font-weight: 600;
@@ -535,6 +537,69 @@
     </div>
   </div>
 
+  <!-- RÉSEAUX SOCIAUX -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-share-alt"></i> Réseaux sociaux</h2>
+      <p>Collez le lien de chaque page. Un champ vide = l'icône n'apparaît pas sur le site.</p>
+    </div>
+    <div class="social-warning" id="socialWarning" hidden>
+      <i class="fas fa-exclamation-triangle"></i>
+      Exécutez d'abord le fichier <b>supabase-reseaux-sociaux.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+    </div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>Facebook</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-facebook-f"></i>
+          <input type="url" data-field="facebook_url" data-social placeholder="https://www.facebook.com/votre-page" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field full">
+        <label>Instagram</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-instagram"></i>
+          <input type="url" data-field="instagram_url" data-social placeholder="https://www.instagram.com/votre-compte" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field full">
+        <label>YouTube</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-youtube"></i>
+          <input type="url" data-field="youtube_url" data-social placeholder="https://www.youtube.com/@votre-chaine" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field full">
+        <label>TikTok</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-tiktok"></i>
+          <input type="url" data-field="tiktok_url" data-social placeholder="https://www.tiktok.com/@votre-compte" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field full">
+        <label>WhatsApp</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-whatsapp"></i>
+          <input type="text" data-field="whatsapp" data-social placeholder="+212 6 00 00 00 00  ou  https://wa.me/2126…" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field full">
+        <label>LinkedIn</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-linkedin-in"></i>
+          <input type="url" data-field="linkedin_url" data-social placeholder="https://www.linkedin.com/company/votre-entreprise" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field full">
+        <label>X (Twitter)</label>
+        <div class="input-icon-wrap">
+          <i class="fab fa-twitter"></i>
+          <input type="url" data-field="x_url" data-social placeholder="https://x.com/votre-compte" maxlength="300" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ZONE -->
   <div class="card">
     <div class="card-header">
@@ -590,6 +655,9 @@ const SettingsAdmin = (function () {
 
   // ✅ Champs texte
   const FIELDS = ['name', 'siret', 'phone', 'email', 'zone'];
+  // ✅ Réseaux sociaux (colonnes ajoutées par supabase-reseaux-sociaux.sql)
+  const SOCIAL_FIELDS = ['facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'whatsapp', 'linkedin_url', 'x_url'];
+  let hasSocialColumns = true;
 
   const DEFAULTS = {
     id: ROW_ID,
@@ -600,7 +668,9 @@ const SettingsAdmin = (function () {
     zone: 'Fès et ses environs',
     logo_url: '',
     logo_dark_url: '',
-    favicon_url: ''
+    favicon_url: '',
+    facebook_url: '', instagram_url: '', youtube_url: '', tiktok_url: '',
+    whatsapp: '', linkedin_url: '', x_url: ''
   };
 
   const state = {
@@ -671,7 +741,11 @@ const SettingsAdmin = (function () {
         throw error;
       }
 
+      hasSocialColumns = !data || ('facebook_url' in data);
+      const warn = document.getElementById('socialWarning');
+      if (warn) warn.hidden = hasSocialColumns;
       const row = data ? { ...DEFAULTS, ...data } : { ...DEFAULTS };
+      for (const k of SOCIAL_FIELDS) row[k] = row[k] || '';
       state.original = JSON.parse(JSON.stringify(row));
       state.current  = JSON.parse(JSON.stringify(row));
       state.loaded = true;
@@ -890,7 +964,7 @@ const SettingsAdmin = (function () {
     if (state.pendingLogoFile) return true;
     if (state.pendingRemove && state.original.logo_url) return true;
 
-    for (const k of FIELDS) {
+    for (const k of FIELDS.concat(SOCIAL_FIELDS)) {
       const a = String(state.original[k] ?? '');
       const b = String(state.current[k] ?? '');
       if (a !== b) return true;
@@ -951,6 +1025,27 @@ const SettingsAdmin = (function () {
         updateData[k] = String(state.current[k] ?? '');
       }
 
+      // Réseaux sociaux : lien nettoyé (https) ou vide
+      const socialChanged = SOCIAL_FIELDS.some(k => String(state.original[k] ?? '') !== String(state.current[k] ?? ''));
+      if (socialChanged && !hasSocialColumns) {
+        throw new Error('Colonnes réseaux sociaux absentes : exécutez supabase-reseaux-sociaux.sql dans SQL Editor.');
+      }
+      if (hasSocialColumns) {
+        for (const k of SOCIAL_FIELDS) {
+          const raw = String(state.current[k] ?? '').trim();
+          if (!raw) { updateData[k] = ''; continue; }
+          if (k === 'whatsapp' && !/^https?:\/\//i.test(raw)) {
+            if (!window.GARK_SOCIAL.href(k, raw)) throw new Error('Numéro WhatsApp invalide.');
+            updateData[k] = raw;
+            continue;
+          }
+          const clean = window.GARK_SOCIAL.href(k, raw);
+          if (!clean) throw new Error('Lien invalide pour ' + k.replace('_url', '') + ' : ' + raw);
+          updateData[k] = clean;
+        }
+        for (const k of SOCIAL_FIELDS) state.current[k] = updateData[k];
+      }
+
       // 3️⃣ UPDATE ou INSERT
       const { data: updated, error: updateError } = await supabase
         .from('settings').update(updateData).eq('id', ROW_ID).select().maybeSingle();
@@ -968,6 +1063,7 @@ const SettingsAdmin = (function () {
       state.pendingLogoFile = null;
       state.pendingRemove = false;
 
+      renderForm();
       renderLogoPreview();
       markDirty();
       updateConnection(true);

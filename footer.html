@@ -571,6 +571,21 @@
       font-size: 1rem;
     }
   }
+
+  /* ===== Réseaux sociaux (seuls ceux qui ont un lien s'affichent) ===== */
+  [data-social-block][hidden], [data-social-list][hidden] { display: none !important; }
+  .mna-footer-social { margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mna-footer-social .social-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--mna-text-light); }
+  .mna-footer-social .social-icons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mna-footer-social .gark-social-link {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--mna-white); font-size: 1rem;
+    border: 1px solid var(--mna-border); text-decoration: none;
+    transition: background 0.2s, transform 0.2s, color 0.2s;
+  }
+  .mna-footer-social .gark-social-link:hover,
+  .mna-footer-social .gark-social-link:focus-visible { background: var(--mna-teal); border-color: var(--mna-teal); color: #fff; transform: translateY(-2px); }
 </style>
 
 <!-- ============================================================
@@ -591,6 +606,10 @@
         <p>
           Installation de caméras de surveillance et de réseau local pour particuliers et professionnels. De l'étude sur place à la mise en service, un seul interlocuteur pour vos caméras et votre câblage.
         </p>
+        <div class="mna-footer-social" data-social-block hidden>
+          <span class="social-label">Suivez-nous</span>
+          <div class="social-icons" data-social-list></div>
+        </div>
       </div>
 
       <div class="mna-footer-cta">
@@ -824,6 +843,9 @@
       if (footerContactEmail && settings.email) {
         footerContactEmail.setAttribute('href', 'mailto:' + settings.email);
       }
+
+      // Réseaux sociaux : seuls ceux qui ont un lien s'affichent
+      if (window.GARK_SOCIAL) window.GARK_SOCIAL.render(settings);
     }
 
     async function loadSettings() {
@@ -842,7 +864,7 @@
           try {
             const { data, error } = await supabase
               .from('settings')
-              .select('name, siret, phone, email, zone')
+              .select('*') // inclut les réseaux sociaux
               .eq('id', ROW_ID)
               .maybeSingle();
 

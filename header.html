@@ -686,6 +686,13 @@
   @media (max-width: 768px) {
     .top-bar { display: none; }
   }
+
+  /* ===== Réseaux sociaux (top-bar) ===== */
+  [data-social-block][hidden], [data-social-list][hidden] { display: none !important; }
+  .top-social-icons { display: inline-flex; align-items: center; gap: 12px; }
+  .top-bar-right a.gark-social-link { color: #ffffff; font-size: 13px; line-height: 1; display: inline-flex; opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
+  .top-bar-right a.gark-social-link:hover,
+  .top-bar-right a.gark-social-link:focus-visible { opacity: 1; color: #60a5fa; text-decoration: none; }
 </style>
 
 <header class="site-header">
@@ -697,6 +704,9 @@
       <div class="top-item"><i class="fa-solid fa-network-wired"></i> Réseau local</div>
     </div>
     <div class="top-bar-right">
+      <div class="top-item top-social" data-social-block hidden>
+        <div class="top-social-icons" data-social-list></div>
+      </div>
       <a href="mailto:webgark@gmail.com"
          class="top-item"
          id="headerTopEmail"
@@ -920,6 +930,9 @@
       phoneLink.setAttribute('href', 'tel:' + cleanPhone);
     }
 
+    // ✅ Réseaux sociaux : seuls ceux qui ont un lien s'affichent
+    if (window.GARK_SOCIAL) window.GARK_SOCIAL.render(settings);
+
     // ✅ Logo dynamique
     applyLogo(settings);
   }
@@ -946,7 +959,7 @@
         try {
           const { data, error } = await supabase
             .from('settings')
-            .select('name, siret, phone, email, zone, logo_url, logo_dark_url, favicon_url')
+            .select('*') // inclut les réseaux sociaux
             .eq('id', ROW_ID)
             .maybeSingle();
 
