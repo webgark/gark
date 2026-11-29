@@ -778,6 +778,8 @@
         .mna-admin-mobile-bar { display: flex; }
 
         .mna-admin-sidebar {
+          top: var(--mna-mobile-bar-h);
+          max-width: 85vw;
           transform: translateX(-100%);
           width: var(--mna-sidebar-w) !important;
           box-shadow: 20px 0 60px rgba(0,0,0,0.6);

@@ -206,7 +206,7 @@ window.GARK_SPAM = {
     form.dataset.garkT0 = String(Date.now());
     var wrap = document.createElement('div');
     wrap.setAttribute('aria-hidden', 'true');
-    wrap.style.cssText = 'position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden;';
+    wrap.style.cssText = 'position:absolute!important;left:0!important;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none;';
     wrap.innerHTML = '<label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>';
     form.appendChild(wrap);
   },

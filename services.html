@@ -412,8 +412,15 @@
     .stats-inner {
       max-width: 1100px; margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+    @media (max-width: 600px) {
+      .stats-inner { gap: .75rem; }
+      .stats-inner .stat-card { padding: 1.1rem .7rem; }
+      .stats-inner .stat-number { font-size: 1.6rem; }
+      .stats-inner .stat-label { font-size: .78rem; }
     }
     .stat-card {
       text-align: center;

@@ -751,6 +751,15 @@
       .place-grid { grid-template-columns: repeat(2, 1fr); }
       .quality-grid { grid-template-columns: 1fr; }
     }
+    /* Petits téléphones (320–380 px) : rien ne dépasse de l'écran */
+    .form-layout > *, .counter-row > *, .place-grid > *, .quality-grid > *, .options-grid > * { min-width: 0; }
+    @media (max-width: 380px) {
+      .counter { padding: 0.75rem 0.7rem; gap: 0.5rem; }
+      .counter .c-label { font-size: 0.85rem; gap: 0.45rem; min-width: 0; }
+      .counter .c-ctrl { gap: 0.25rem; flex-shrink: 0; }
+      .counter button { width: 32px; height: 32px; }
+      .counter input { width: 38px; }
+    }
     .est-mobile { display: none; }
     @media (max-width: 1024px) {
       .est-mobile { display: block; }

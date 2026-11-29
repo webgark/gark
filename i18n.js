@@ -40,7 +40,9 @@
     '.gark-lang{position:fixed;left:16px;bottom:16px;z-index:100000;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(13,17,23,.92);box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(59,130,246,.45);direction:ltr}' +
     '.gark-lang button{min-width:44px;height:36px;border:0;border-radius:999px;background:transparent;color:#cbd5e1;font:700 14px/1 system-ui,sans-serif;cursor:pointer;padding:0 10px}' +
     '.gark-lang button[aria-pressed="true"]{background:#3b82f6;color:#fff}' +
-    '.gark-lang button:focus-visible{outline:2px solid #10b981;outline-offset:2px}';
+    '.gark-lang button:focus-visible{outline:2px solid #10b981;outline-offset:2px}' +
+    'body:has(.nav-actions.active) .gark-lang{bottom:auto;top:16px}' +
+    '@media (max-width:600px){.gark-lang{left:12px;bottom:12px;padding:3px;opacity:.95}.gark-lang button{min-width:34px;height:30px;font-size:12px;padding:0 7px}}';
   document.head.appendChild(css);
 
   var orig = new WeakMap();   // node -> texte français d'origine
