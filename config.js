@@ -18,7 +18,7 @@ const SITE_CONFIG = {
   siret: '',
   // ID Google Analytics (ex : 'G-ABC123XYZ9'). Laisser vide : on le règle
   // plutôt dans Admin > Paramètres. Ce n'est pas une clé secrète.
-  gaId: ''
+  gaId: 'G-CXT603L89B'
 };
 
 // 🚀 CLIENT SUPABASE
