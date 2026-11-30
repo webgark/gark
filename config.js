@@ -15,7 +15,10 @@ const SITE_CONFIG = {
   phone: '+212 7 83 28 13 79',
   email: 'webgark@gmail.com',
   zone: 'Fès et ses environs',
-  siret: ''
+  siret: '',
+  // ID Google Analytics (ex : 'G-ABC123XYZ9'). Laisser vide : on le règle
+  // plutôt dans Admin > Paramètres. Ce n'est pas une clé secrète.
+  gaId: ''
 };
 
 // 🚀 CLIENT SUPABASE
@@ -281,4 +284,81 @@ window.GARK_SOCIAL = (function () {
   }
 
   return { NETWORKS: NETWORKS, href: href, render: render };
+})();
+
+/* ============================================================
+   📊 Google Analytics (GA4) — avec accord du visiteur
+   - L'ID se règle dans Admin > Paramètres (colonne settings.ga_id,
+     voir supabase-avis-analytics.sql) ou dans SITE_CONFIG.gaId.
+   - Pas d'ID = rien ne se charge, aucun bandeau.
+   - Jamais sur les pages admin / login.
+   - Le script Google se charge seulement si le visiteur accepte.
+   ============================================================ */
+(function garkAnalytics() {
+  var KEY = 'gark-analytics-consent';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (/^admin|^login/.test(page)) return;
+
+  function valid(id) { return /^G-[A-Z0-9]{4,20}$/.test(String(id || '').trim()); }
+  function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function load(id) {
+    if (window.__garkGA) return;
+    window.__garkGA = id;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  }
+
+  function banner(id) {
+    if (document.getElementById('garkConsent')) return;
+    var css = document.createElement('style');
+    css.textContent =
+      '#garkConsent{position:fixed;right:16px;bottom:16px;z-index:100001;max-width:380px;padding:16px 18px;border-radius:14px;' +
+      'background:rgba(13,17,23,.96);color:#e2e8f0;border:1px solid rgba(59,130,246,.45);box-shadow:0 12px 32px rgba(0,0,0,.4);' +
+      'font:14px/1.5 system-ui,sans-serif}' +
+      '#garkConsent p{margin:0 0 12px}#garkConsent a{color:#93c5fd;text-decoration:underline}' +
+      '#garkConsent .gc-btns{display:flex;gap:8px;flex-wrap:wrap}' +
+      '#garkConsent button{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(59,130,246,.6);cursor:pointer;font:700 14px system-ui,sans-serif;padding:0 14px}' +
+      '#garkConsent .gc-yes{background:#3b82f6;color:#fff;border-color:#3b82f6}#garkConsent .gc-no{background:transparent;color:#cbd5e1}' +
+      'html[dir="rtl"] #garkConsent{right:auto;left:16px}' +
+      '@media (max-width:600px){#garkConsent,html[dir="rtl"] #garkConsent{left:12px;right:12px;bottom:60px;max-width:none}}';
+    document.head.appendChild(css);
+    var box = document.createElement('div');
+    box.id = 'garkConsent';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Statistiques de visite');
+    box.innerHTML =
+      '<p><span>Nous aimerions compter les visites du site avec Google Analytics (pages vues, appareil, pays). Acceptez-vous ?</span> ' +
+      '<a href="politique-confidentialite.html#cookies">En savoir plus</a></p>' +
+      '<div class="gc-btns"><button type="button" class="gc-no">Refuser</button>' +
+      '<button type="button" class="gc-yes">Accepter</button></div>';
+    box.querySelector('.gc-yes').onclick = function () { setChoice('yes'); box.remove(); load(id); };
+    box.querySelector('.gc-no').onclick = function () { setChoice('no'); box.remove(); };
+    document.body.appendChild(box);
+  }
+
+  function start(id) {
+    if (!valid(id)) return;
+    id = String(id).trim();
+    var c = getChoice();
+    if (c === 'yes') load(id);
+    else if (c !== 'no') {
+      if (document.body) banner(id);
+      else document.addEventListener('DOMContentLoaded', function () { banner(id); });
+    }
+  }
+
+  if (valid(SITE_CONFIG.gaId)) { start(SITE_CONFIG.gaId); return; }
+  var client = getSupabase();
+  if (!client) return;
+  client.from('settings').select('ga_id').eq('id', 1).maybeSingle()
+    .then(function (r) { if (!r.error && r.data) start(r.data.ga_id); })
+    .catch(function () {});
 })();

@@ -3,8 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GARK - Installation de caméras de surveillance et installation de réseau local (câblage RJ45, prises, Wi-Fi) à Fès. Devis gratuit sous 48h.">
+  <meta name="description" content="GARK installe vos caméras de surveillance et votre réseau local (RJ45, prises, Wi-Fi) à Fès. Main-d'œuvre uniquement, sans avance, devis gratuit sous 48h.">
   <title>GARK · Installation de Caméras et Réseau Local à Fès</title>
+  <!-- SEO : partage (Facebook, WhatsApp, X) + adresse officielle de la page -->
+  <link rel="canonical" href="https://VOTRE-DOMAINE.ma/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GARK">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="ar_MA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="GARK · Installation de Caméras et Réseau Local à Fès">
+  <meta property="og:description" content="GARK installe vos caméras de surveillance et votre réseau local (RJ45, prises, Wi-Fi) à Fès. Main-d'œuvre uniquement, sans avance, devis gratuit sous 48h.">
+  <meta property="og:url" content="https://VOTRE-DOMAINE.ma/">
+  <meta property="og:image" content="https://VOTRE-DOMAINE.ma/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GARK — Installation de caméras et de réseau local à Fès">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GARK · Installation de Caméras et Réseau Local à Fès">
+  <meta name="twitter:description" content="GARK installe vos caméras de surveillance et votre réseau local (RJ45, prises, Wi-Fi) à Fès. Main-d'œuvre uniquement, sans avance, devis gratuit sous 48h.">
+  <meta name="twitter:image" content="https://VOTRE-DOMAINE.ma/og-image.jpg">
+  <!-- SEO local : fiche entreprise pour Google (zone desservie, sans adresse publique) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://VOTRE-DOMAINE.ma/#gark",
+  "name": "GARK",
+  "description": "Installation de caméras de surveillance et installation de réseau local à Fès et ses environs. Main-d'œuvre uniquement : le client achète le matériel, GARK l'installe. Devis gratuit, sans avance.",
+  "url": "https://VOTRE-DOMAINE.ma/",
+  "image": "https://VOTRE-DOMAINE.ma/og-image.jpg",
+  "logo": "https://VOTRE-DOMAINE.ma/og-image.jpg",
+  "telephone": "+212783281379",
+  "email": "webgark@gmail.com",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Fès"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Fès-Meknès"
+    }
+  ],
+  "knowsLanguage": [
+    "fr",
+    "ar",
+    "en"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services GARK",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Installation de caméras de surveillance",
+          "serviceType": "Installation de caméras de surveillance (main-d'œuvre)",
+          "url": "https://VOTRE-DOMAINE.ma/service.html?slug=installation-cameras",
+          "areaServed": {
+            "@type": "City",
+            "name": "Fès"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Installation de réseau local",
+          "serviceType": "Installation de réseau local : câblage RJ45, prises, switch, Wi-Fi (main-d'œuvre)",
+          "url": "https://VOTRE-DOMAINE.ma/service.html?slug=installation-reseau-local",
+          "areaServed": {
+            "@type": "City",
+            "name": "Fès"
+          }
+        }
+      }
+    ]
+  }
+}
+  </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1189,6 +1269,19 @@
       font-weight: 500;
     }
 
+    .avis-block[hidden] { display: none; }
+    .avis-heading {
+      max-width: 1200px;
+      margin: 0 auto 1.8rem;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .avis-heading i { color: #fbbf24; margin-inline-end: 0.4rem; }
+    .testimonial-stars .off { opacity: 0.3; }
+    .testimonial-text { white-space: pre-line; overflow-wrap: anywhere; }
     .testimonials {
       max-width: 1200px;
       margin: 0 auto;
@@ -1704,7 +1797,12 @@
       </div>
     </div>
 
-    <!-- Témoignages : à ajouter avec de vrais avis clients -->
+    <!-- Avis clients (table "avis", gérés dans Admin > Avis clients).
+         Section cachée tant qu'aucun avis n'est affiché. -->
+    <div class="avis-block" id="avisBlock" hidden>
+      <h3 class="avis-heading"><i class="fas fa-star"></i> Ce que disent nos clients</h3>
+      <div class="testimonials" id="testimonials"></div>
+    </div>
   </section>
 
   <!-- ============================================================
@@ -2230,14 +2328,58 @@
       }
 
       /* ============================================================
+         8b. AVIS CLIENTS (seulement les avis approuvés)
+         ============================================================ */
+      function loadAvis(attempt = 0) {
+        const block = document.getElementById('avisBlock');
+        const box = document.getElementById('testimonials');
+        if (!block || !box) return;
+        const client = window.MNA?.getClient?.();
+        if (!client) {
+          if (attempt < 30) setTimeout(() => loadAvis(attempt + 1), 200);
+          return;
+        }
+        client.from('avis')
+          .select('nom, ville, service, note, texte')
+          .eq('approuve', true)
+          .order('ordre', { ascending: true })
+          .order('created_at', { ascending: false })
+          .limit(6)
+          .then(({ data, error }) => {
+            if (error || !data || !data.length) { block.hidden = true; return; }
+            const esc = window.GARK_SAFE.esc;
+            box.innerHTML = data.map(a => {
+              const n = Math.min(5, Math.max(1, parseInt(a.note, 10) || 5));
+              const svc = a.service === 'reseau' ? 'Installation de réseau local' : 'Installation de caméras';
+              const initial = esc((String(a.nom || '?').trim()[0] || '?').toUpperCase());
+              return `
+                <figure class="testimonial">
+                  <div class="testimonial-stars" role="img" aria-label="${n} / 5">${'<i class="fas fa-star"></i>'.repeat(n)}${'<i class="fas fa-star off"></i>'.repeat(5 - n)}</div>
+                  <blockquote class="testimonial-text">${esc(a.texte)}</blockquote>
+                  <figcaption class="testimonial-author">
+                    <div class="testimonial-avatar" aria-hidden="true">${initial}</div>
+                    <div class="testimonial-info">
+                      <strong>${esc(a.nom)}</strong>
+                      <span>${svc}</span>${a.ville ? `<span> · ${esc(a.ville)}</span>` : ''}
+                    </div>
+                  </figcaption>
+                </figure>`;
+            }).join('');
+            block.hidden = false;
+          }, () => { block.hidden = true; });
+      }
+
+      /* ============================================================
          9. BOOT
          ============================================================ */
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
           initCompareSection();
+          loadAvis();
         });
       } else {
         initCompareSection();
+        loadAvis();
       }
 
     })();

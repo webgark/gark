@@ -614,6 +614,28 @@
     </div>
   </div>
 
+  <!-- GOOGLE ANALYTICS -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-chart-line"></i> Google Analytics</h2>
+      <p>Collez l'ID de mesure GA4 (commence par G-). Vide = pas de statistiques. Le visiteur doit accepter avant que Google se charge.</p>
+    </div>
+    <div class="social-warning" id="gaWarning" hidden>
+      <i class="fas fa-exclamation-triangle"></i>
+      Exécutez d'abord le fichier <b>supabase-avis-analytics.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+    </div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>ID de mesure</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-chart-line"></i>
+          <input type="text" data-field="ga_id" placeholder="G-XXXXXXXXXX" maxlength="22" autocomplete="off" spellcheck="false">
+        </div>
+        <small>Google Analytics &gt; Admin &gt; Flux de données &gt; Web &gt; « ID de mesure ».</small>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- SAVE BAR -->
@@ -658,6 +680,8 @@ const SettingsAdmin = (function () {
   // ✅ Réseaux sociaux (colonnes ajoutées par supabase-reseaux-sociaux.sql)
   const SOCIAL_FIELDS = ['facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'whatsapp', 'linkedin_url', 'x_url'];
   let hasSocialColumns = true;
+  // ✅ Google Analytics (colonne ajoutée par supabase-avis-analytics.sql)
+  let hasGaColumn = true;
 
   const DEFAULTS = {
     id: ROW_ID,
@@ -670,7 +694,8 @@ const SettingsAdmin = (function () {
     logo_dark_url: '',
     favicon_url: '',
     facebook_url: '', instagram_url: '', youtube_url: '', tiktok_url: '',
-    whatsapp: '', linkedin_url: '', x_url: ''
+    whatsapp: '', linkedin_url: '', x_url: '',
+    ga_id: ''
   };
 
   const state = {
@@ -744,8 +769,12 @@ const SettingsAdmin = (function () {
       hasSocialColumns = !data || ('facebook_url' in data);
       const warn = document.getElementById('socialWarning');
       if (warn) warn.hidden = hasSocialColumns;
+      hasGaColumn = !data || ('ga_id' in data);
+      const gaWarn = document.getElementById('gaWarning');
+      if (gaWarn) gaWarn.hidden = hasGaColumn;
       const row = data ? { ...DEFAULTS, ...data } : { ...DEFAULTS };
       for (const k of SOCIAL_FIELDS) row[k] = row[k] || '';
+      row.ga_id = row.ga_id || '';
       state.original = JSON.parse(JSON.stringify(row));
       state.current  = JSON.parse(JSON.stringify(row));
       state.loaded = true;
@@ -964,7 +993,7 @@ const SettingsAdmin = (function () {
     if (state.pendingLogoFile) return true;
     if (state.pendingRemove && state.original.logo_url) return true;
 
-    for (const k of FIELDS.concat(SOCIAL_FIELDS)) {
+    for (const k of FIELDS.concat(SOCIAL_FIELDS, ['ga_id'])) {
       const a = String(state.original[k] ?? '');
       const b = String(state.current[k] ?? '');
       if (a !== b) return true;
@@ -1045,6 +1074,14 @@ const SettingsAdmin = (function () {
         }
         for (const k of SOCIAL_FIELDS) state.current[k] = updateData[k];
       }
+
+      // Google Analytics : ID G-XXXX ou vide
+      const gaRaw = String(state.current.ga_id ?? '').trim().toUpperCase();
+      if (gaRaw !== String(state.original.ga_id ?? '')) {
+        if (!hasGaColumn) throw new Error('Colonne ga_id absente : exécutez supabase-avis-analytics.sql dans SQL Editor.');
+        if (gaRaw && !/^G-[A-Z0-9]{4,20}$/.test(gaRaw)) throw new Error('ID Google Analytics invalide (format attendu : G-XXXXXXXXXX).');
+      }
+      if (hasGaColumn) { updateData.ga_id = gaRaw; state.current.ga_id = gaRaw; }
 
       // 3️⃣ UPDATE ou INSERT
       const { data: updated, error: updateError } = await supabase

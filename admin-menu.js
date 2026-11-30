@@ -19,7 +19,8 @@
     { section: 'Contenu', items: [
       { key: 'services',     label: 'Services',      icon: 'fa-tools',  href: 'admin-service.html' },
       { key: 'realisations', label: 'Réalisations',  icon: 'fa-images', href: 'admin-realisations.html' },
-      { key: 'avant-apres',  label: 'Avant / Après', icon: 'fa-magic',  href: 'admin-avant-apres.html' }
+      { key: 'avant-apres',  label: 'Avant / Après', icon: 'fa-magic',  href: 'admin-avant-apres.html' },
+      { key: 'avis',         label: 'Avis clients',  icon: 'fa-star',   href: 'admin-avis.html' }
     ]},
     { section: 'Messages', items: [
       { key: 'devis',    label: 'Demandes de devis', icon: 'fa-file-signature', href: 'admin-devis.html',   badge: 'devis' },

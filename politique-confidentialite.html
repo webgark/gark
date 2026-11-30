@@ -6,6 +6,24 @@
   <meta name="description" content="Politique de confidentialité GARK : données collectées, finalités, durée de conservation et vos droits selon la loi n° 09-08.">
   <title>Politique de Confidentialité · GARK</title>
   <meta name="robots" content="noindex, follow">
+  <!-- SEO : partage (Facebook, WhatsApp, X) + adresse officielle de la page -->
+  <link rel="canonical" href="https://VOTRE-DOMAINE.ma/politique-confidentialite.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GARK">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="ar_MA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Politique de Confidentialité · GARK">
+  <meta property="og:description" content="Politique de confidentialité GARK : données collectées, finalités, durée de conservation et vos droits selon la loi n° 09-08.">
+  <meta property="og:url" content="https://VOTRE-DOMAINE.ma/politique-confidentialite.html">
+  <meta property="og:image" content="https://VOTRE-DOMAINE.ma/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GARK — Installation de caméras et de réseau local à Fès">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Politique de Confidentialité · GARK">
+  <meta name="twitter:description" content="Politique de confidentialité GARK : données collectées, finalités, durée de conservation et vos droits selon la loi n° 09-08.">
+  <meta name="twitter:image" content="https://VOTRE-DOMAINE.ma/og-image.jpg">
 
   <!-- ============================================================
        🔒 ANTI-FLASH : Appliquer le thème AVANT tout le reste
@@ -1020,7 +1038,10 @@
             <h2>11. Cookies et stockage local</h2>
           </div>
           <p>
-            Le site n'utilise pas de cookies publicitaires ni d'outils de suivi. Il utilise uniquement le stockage local du navigateur pour mémoriser la langue et le thème d'affichage choisis et, pour l'espace administrateur, la session de connexion. Vous pouvez effacer ces données à tout moment depuis votre navigateur.
+            Le site n'utilise pas de cookies publicitaires. Il utilise le stockage local du navigateur pour mémoriser la langue et le thème d'affichage choisis, votre choix sur les statistiques et, pour l'espace administrateur, la session de connexion. Vous pouvez effacer ces données à tout moment depuis votre navigateur.
+          </p>
+          <p>
+            Statistiques de visite : seulement si vous l'acceptez dans le bandeau affiché à la première visite, le site utilise Google Analytics pour compter les visites (pages vues, type d'appareil, pays). Ces données servent uniquement à améliorer le site. Si vous refusez, rien n'est chargé. Pour changer d'avis, effacez les données du site dans votre navigateur : le bandeau s'affichera de nouveau.
           </p>
 
         </article>
@@ -1307,5 +1328,8 @@
     })();
   </script>
 
+  <!-- SDK Supabase + config (coordonnées du header/footer, statistiques) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
 </body>
 </html>

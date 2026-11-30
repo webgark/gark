@@ -1,0 +1,8 @@
+# GARK — règles pour les moteurs de recherche
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login.html
+Disallow: /*.sql$
+
+Sitemap: https://VOTRE-DOMAINE.ma/sitemap.xml
