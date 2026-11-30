@@ -5,4 +5,4 @@ Disallow: /admin
 Disallow: /login.html
 Disallow: /*.sql$
 
-Sitemap: https://VOTRE-DOMAINE.ma/sitemap.xml
+Sitemap: https://webgark.github.io/gark/sitemap.xml
