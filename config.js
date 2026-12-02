@@ -362,3 +362,76 @@ window.GARK_SOCIAL = (function () {
     .then(function (r) { if (!r.error && r.data) start(r.data.ga_id); })
     .catch(function () {});
 })();
+
+/* ============================================================
+   ⚡ IMAGES DIFFÉRÉES
+   Un élément avec data-bg="URL" ne charge son image de fond
+   qu'en approchant de l'écran (cartes services, réalisations…).
+   Marche aussi pour les cartes ajoutées plus tard par JavaScript.
+   ============================================================ */
+(function () {
+  'use strict';
+  function show(el) {
+    var url = el.getAttribute('data-bg');
+    if (!url) return;
+    el.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')";
+    el.removeAttribute('data-bg');
+  }
+  var io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { io.unobserve(e.target); show(e.target); }
+        });
+      }, { rootMargin: '300px 0px' })
+    : null;
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    if (root.hasAttribute && root.hasAttribute('data-bg')) { io ? io.observe(root) : show(root); }
+    root.querySelectorAll('[data-bg]').forEach(function (el) { io ? io.observe(el) : show(el); });
+  }
+  function start() {
+    scan(document.body);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { m.addedNodes.forEach(scan); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+
+/* ============================================================
+   🖼️ COMPRESSION DES PHOTOS AVANT ENVOI (admin)
+   Une photo de téléphone (4-8 MB) devient ~200-400 KB :
+   max 1920 px de large, WebP (ou JPEG si le navigateur ne sait pas).
+   Si le résultat n'est pas plus léger, on garde le fichier d'origine.
+   ============================================================ */
+window.GARK_IMG = {
+  compress: function (file, maxSide, quality) {
+    maxSide = maxSide || 1920;
+    quality = quality || 0.82;
+    if (!file || !/^image\/(jpe?g|png|webp)$/i.test(file.type)) return Promise.resolve(file);
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        function done(blob, type, ext) {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          var name = file.name.replace(/\.[a-z0-9]+$/i, '') + '.' + ext;
+          resolve(new File([blob], name, { type: type, lastModified: Date.now() }));
+        }
+        c.toBlob(function (blob) {
+          if (blob && blob.type === 'image/webp') return done(blob, 'image/webp', 'webp');
+          c.toBlob(function (jpg) { done(jpg, 'image/jpeg', 'jpg'); }, 'image/jpeg', quality);
+        }, 'image/webp', quality);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+};

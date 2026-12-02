@@ -30,10 +30,13 @@
   applyRootAttrs();
 
   // Police arabe
-  var font = document.createElement('link');
-  font.rel = 'stylesheet';
-  font.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap';
-  document.head.appendChild(font);
+  // (les polices arabes sont déjà chargées dans le <head> de chaque page)
+  if (!document.querySelector('link[href*="Noto+Kufi+Arabic"]')) {
+    var font = document.createElement('link');
+    font.rel = 'stylesheet';
+    font.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap';
+    document.head.appendChild(font);
+  }
   var css = document.createElement('style');
   css.textContent =
     'html[lang="ar"] body, html[lang="ar"] body *:not(i):not([class*="fa-"]):not(code){font-family:var(--g-font-ar,"IBM Plex Sans Arabic"),system-ui,sans-serif!important;letter-spacing:0!important}' +
