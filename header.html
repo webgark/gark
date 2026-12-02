@@ -41,7 +41,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--g-font-body, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
   }
 
   @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
@@ -131,7 +131,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 4px 10px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.3 * var(--g-glow, 1)));
     overflow: hidden;
     padding: 4px;
     transition: background 0.3s ease, box-shadow 0.3s ease;
@@ -291,15 +291,15 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(59,130,246,0.06), transparent);
+    background: linear-gradient(135deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.06), transparent);
     opacity: 0;
     transition: opacity 0.25s;
     pointer-events: none;
   }
 
   .rating-badge:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(59,130,246,0.22);
+    transform: var(--g-lift, translateY(-2px));
+    box-shadow: 0 6px 16px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.22 * var(--g-glow, 1)));
     border-color: var(--hdr-teal);
   }
 
@@ -342,7 +342,7 @@
   }
 
   .rating-badge .rating-score {
-    font-family: 'Segoe UI', sans-serif;
+    font-family: var(--g-font-body, 'Segoe UI', sans-serif);
     font-size: 13px;
     font-weight: 800;
     color: var(--hdr-text-strong);
@@ -396,13 +396,13 @@
     font-weight: 700;
     font-size: 15px;
     transition: background 0.2s, transform 0.1s;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 4px 12px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.25 * var(--g-glow, 1)));
     white-space: nowrap;
   }
 
   .cta-btn:hover {
     background-color: var(--hdr-teal-dark);
-    transform: translateY(-1px);
+    transform: var(--g-lift, translateY(-1px));
   }
 
   /* Login Button */
@@ -470,7 +470,7 @@
     align-items: center;
     justify-content: center;
     z-index: 1001;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    box-shadow: 0 4px 12px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.35 * var(--g-glow, 1)));
     transition: background 0.2s, transform 0.2s;
   }
 
@@ -692,7 +692,7 @@
   .top-social-icons { display: inline-flex; align-items: center; gap: 12px; }
   .top-bar-right a.gark-social-link { color: #ffffff; font-size: 13px; line-height: 1; display: inline-flex; opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
   .top-bar-right a.gark-social-link:hover,
-  .top-bar-right a.gark-social-link:focus-visible { opacity: 1; color: #60a5fa; text-decoration: none; }
+  .top-bar-right a.gark-social-link:focus-visible { opacity: 1; color: var(--g-cam-2, #60a5fa); text-decoration: none; }
 </style>
 
 <header class="site-header">
@@ -1025,7 +1025,7 @@
         Erreur de chargement
       </li>
       <li>
-        <a href="services.html" style="color:#3b82f6;">
+        <a href="services.html" style="color:var(--g-cam, #3b82f6);">
           <i class="fa-solid fa-arrow-right"></i> Voir tous les services
         </a>
       </li>

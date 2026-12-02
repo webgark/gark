@@ -168,7 +168,7 @@ console.log('📦 config.js chargé — MNA:', window.MNA);
       theme.name = 'theme-color';
       document.head.appendChild(theme);
     }
-    theme.content = '#3b82f6';
+    theme.content = '#0D1A26';
 
   } catch (err) {
     console.warn('⚠️ Favicon Supabase:', err.message);
@@ -321,12 +321,12 @@ window.GARK_SOCIAL = (function () {
     var css = document.createElement('style');
     css.textContent =
       '#garkConsent{position:fixed;right:16px;bottom:16px;z-index:100001;max-width:380px;padding:16px 18px;border-radius:14px;' +
-      'background:rgba(13,17,23,.96);color:#e2e8f0;border:1px solid rgba(59,130,246,.45);box-shadow:0 12px 32px rgba(0,0,0,.4);' +
-      'font:14px/1.5 system-ui,sans-serif}' +
-      '#garkConsent p{margin:0 0 12px}#garkConsent a{color:#93c5fd;text-decoration:underline}' +
+      'background:var(--g-surface,rgba(13,17,23,.96));color:var(--g-ink,#e2e8f0);border:1px solid var(--g-line-2,rgba(59,130,246,.45));box-shadow:0 10px 28px rgba(0,0,0,.16);' +
+      'font:14px/1.55 var(--g-font-body,system-ui),sans-serif}' +
+      '#garkConsent p{margin:0 0 12px}#garkConsent a{color:var(--g-cam-2,#93c5fd);text-decoration:underline}' +
       '#garkConsent .gc-btns{display:flex;gap:8px;flex-wrap:wrap}' +
-      '#garkConsent button{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(59,130,246,.6);cursor:pointer;font:700 14px system-ui,sans-serif;padding:0 14px}' +
-      '#garkConsent .gc-yes{background:#3b82f6;color:#fff;border-color:#3b82f6}#garkConsent .gc-no{background:transparent;color:#cbd5e1}' +
+      '#garkConsent button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--g-line-2,rgba(59,130,246,.6));cursor:pointer;font:600 14px var(--g-font-body,system-ui),sans-serif;padding:0 14px}' +
+      '#garkConsent .gc-yes{background:var(--g-cam,#3b82f6);color:#fff;border-color:var(--g-cam,#3b82f6)}#garkConsent .gc-no{background:transparent;color:var(--g-ink,#cbd5e1)}' +
       'html[dir="rtl"] #garkConsent{right:auto;left:16px}' +
       '@media (max-width:600px){#garkConsent,html[dir="rtl"] #garkConsent{left:12px;right:12px;bottom:60px;max-width:none}}';
     document.head.appendChild(css);

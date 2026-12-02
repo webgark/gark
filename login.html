@@ -10,19 +10,18 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('mna-theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', t);
+        // L'espace admin garde toujours la console sombre
+        document.documentElement.setAttribute('data-theme', 'dark');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
 <!-- Placeholder temporaire (remplacé par config.js) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D1A26'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -95,8 +94,8 @@
       content: '';
       position: fixed; inset: 0;
       background:
-        radial-gradient(ellipse at 15% 15%, rgba(59,130,246,0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 85%, rgba(59,130,246,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 15%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-wash, 1))) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 85%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.12 * var(--g-wash, 1))) 0%, transparent 50%),
         var(--mna-section-alt);
       z-index: -2;
       transition: background 0.4s ease;
@@ -105,8 +104,8 @@
       content: '';
       position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+        linear-gradient(rgb(var(--g-cam-rgb, 59 130 246) / 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
@@ -148,7 +147,7 @@
       position: absolute;
       top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(59,130,246,0.10) 0%, transparent 40%);
+      background: radial-gradient(circle, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.10 * var(--g-wash, 1))) 0%, transparent 40%);
       animation: rotateGlow 25s linear infinite;
       pointer-events: none;
       z-index: 0;
@@ -164,19 +163,19 @@
     .login-logo {
       width: 68px; height: 68px;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--mna-teal), var(--g-cam-deep, #1d4ed8));
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       font-size: 1.7rem;
       margin: 0 auto 1.2rem;
-      box-shadow: 0 15px 35px rgba(59,130,246,0.45);
+      box-shadow: 0 15px 35px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.45 * var(--g-glow, 1)));
       animation: pulseIcon 3s ease-in-out infinite;
     }
     @keyframes pulseIcon {
-      0%, 100% { box-shadow: 0 15px 35px rgba(59,130,246,0.45); transform: scale(1); }
-      50% { box-shadow: 0 15px 55px rgba(59,130,246,0.65); transform: scale(1.04); }
+      0%, 100% { box-shadow: 0 15px 35px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.45 * var(--g-glow, 1))); transform: scale(1); }
+      50% { box-shadow: 0 15px 55px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.65 * var(--g-glow, 1))); transform: scale(1.04); }
     }
 
     .login-brand {
@@ -218,8 +217,8 @@
     .form-label {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 1.5px);
+      text-transform: var(--g-case, uppercase);
       color: var(--mna-text-light);
       padding-left: 0.2rem;
     }
@@ -259,7 +258,7 @@
     .form-input:focus {
       border-color: var(--mna-teal);
       background: var(--mna-input-bg-focus);
-      box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+      box-shadow: 0 0 0 4px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-glow, 1)));
     }
 
     .toggle-pwd {
@@ -276,7 +275,7 @@
     }
     .toggle-pwd:hover {
       color: var(--mna-teal-hover);
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
     }
 
     .input-wrap.has-toggle .form-input { padding-right: 3rem; }
@@ -343,18 +342,18 @@
       width: 100%;
       margin-top: 1.2rem;
       padding: 1.05rem 1.5rem;
-      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--mna-teal), var(--g-cam-deep, #1d4ed8));
       color: #ffffff;
       font-weight: 700;
       font-size: 0.95rem;
       letter-spacing: 0.5px;
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
       transition: var(--mna-transition);
-      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
+      box-shadow: 0 12px 28px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
       position: relative;
       overflow: hidden;
     }
@@ -367,8 +366,8 @@
     }
     .btn-login:hover:not(:disabled)::before { left: 100%; }
     .btn-login:hover:not(:disabled) {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
+      transform: var(--g-lift, translateY(-3px));
+      box-shadow: 0 18px 40px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.55 * var(--g-glow, 1)));
     }
     .btn-login:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .btn-login .spinner-btn {
@@ -409,13 +408,13 @@
     }
 
     .alert-success {
-      background: rgba(59,130,246,0.12);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.12);
       border: 1px solid var(--mna-border-teal-strong);
       color: var(--mna-teal-hover);
     }
     [data-theme="light"] .alert-success {
-      color: #1d4ed8;
-      background: rgba(59,130,246,0.08);
+      color: var(--g-cam-deep, #1d4ed8);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.08);
     }
 
     .login-footer {
@@ -466,7 +465,7 @@
       transform: scale(1.12) rotate(15deg);
       border-color: var(--mna-teal);
       background: var(--mna-toggle-hover-bg);
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.55), 0 10px 30px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.55 * var(--g-glow, 1))), 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
     [data-theme="light"] .theme-toggle .fa-moon { display: inline-block; }
@@ -493,6 +492,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="admin-theme.css">
 </head>
 <body>
 

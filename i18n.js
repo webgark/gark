@@ -32,17 +32,18 @@
   // Police arabe
   var font = document.createElement('link');
   font.rel = 'stylesheet';
-  font.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap';
+  font.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap';
   document.head.appendChild(font);
   var css = document.createElement('style');
   css.textContent =
-    'html[lang="ar"] body, html[lang="ar"] body *:not(i):not([class*="fa-"]):not(code){font-family:"Cairo",system-ui,sans-serif!important;letter-spacing:0!important}' +
+    'html[lang="ar"] body, html[lang="ar"] body *:not(i):not([class*="fa-"]):not(code){font-family:var(--g-font-ar,"IBM Plex Sans Arabic"),system-ui,sans-serif!important;letter-spacing:0!important}' +
+    'html[lang="ar"] body :is(h1,h2,h3,h4,.g-display){font-family:var(--g-font-ar-display,"Noto Kufi Arabic"),system-ui,sans-serif!important;line-height:1.45}' +
     'html[dir="rtl"] .fa-arrow-right{transform:scaleX(-1)}' +
     'html[dir="rtl"] [data-settings-text="phone"],html[dir="rtl"] [data-brand-phone],html[dir="rtl"] a[href^="tel:"] span{direction:ltr;unicode-bidi:isolate}' +
-    '.gark-lang{position:fixed;left:16px;bottom:16px;z-index:100000;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(13,17,23,.92);box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(59,130,246,.45);direction:ltr}' +
-    '.gark-lang button{min-width:44px;height:36px;border:0;border-radius:999px;background:transparent;color:#cbd5e1;font:700 14px/1 system-ui,sans-serif;cursor:pointer;padding:0 10px}' +
-    '.gark-lang button[aria-pressed="true"]{background:#3b82f6;color:#fff}' +
-    '.gark-lang button:focus-visible{outline:2px solid #10b981;outline-offset:2px}' +
+    '.gark-lang{position:fixed;left:16px;bottom:16px;z-index:100000;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--g-surface,rgba(13,17,23,.92));box-shadow:0 6px 18px rgba(0,0,0,.18);border:1px solid var(--g-line-2,rgba(59,130,246,.45));direction:ltr}' +
+    '.gark-lang button{min-width:44px;height:36px;border:0;border-radius:999px;background:transparent;color:var(--g-ink-2,#cbd5e1);font:600 14px/1 var(--g-font-body,system-ui),sans-serif;cursor:pointer;padding:0 10px}' +
+    '.gark-lang button[aria-pressed="true"]{background:var(--g-ink,#3b82f6);color:var(--g-paper,#fff)}' +
+    '.gark-lang button:focus-visible{outline:2px solid var(--g-focus,#10b981);outline-offset:2px}' +
     'body:has(.nav-actions.active) .gark-lang{bottom:auto;top:16px}' +
     '@media (max-width:600px){.gark-lang{left:12px;bottom:12px;padding:3px;opacity:.95}.gark-lang button{min-width:34px;height:30px;font-size:12px;padding:0 7px}}';
   document.head.appendChild(css);

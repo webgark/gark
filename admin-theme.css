@@ -1,0 +1,252 @@
+/* ============================================================
+   GARK — Console d'administration (identité v2)
+   Chargé en fin de <head> de chaque page admin + login.
+   Même identité que le site public : encre, cobalt (caméras),
+   vert câble (réseau). Le bleu ne sert qu'aux actions principales ;
+   le reste de l'interface reste neutre et calme.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');
+
+html {
+  --g-font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --g-font-display: 'Archivo', 'IBM Plex Sans', system-ui, sans-serif;
+
+  --g-k950: #060B10; --g-k950-rgb: 6 11 16;
+  --g-k900: #0A1118; --g-k900-rgb: 10 17 24;
+  --g-k850: #0F1821; --g-k850-rgb: 15 24 33;
+  --g-k800: #172430; --g-k800-rgb: 23 36 48;
+
+  --g-paper: #0A1118;
+  --g-surface: #111B25;
+  --g-surface-2: #172430;
+  --g-ink: #E9EEF1;
+  --g-ink-2: #A6B3BE;
+  --g-ink-3: #7A8894;
+  --g-line: #22313E;
+  --g-line-2: #33475A;
+
+  --g-cam: #3B5CE6;
+  --g-cam-2: #9DB1FF;
+  --g-cam-3: #C4D1FF;
+  --g-cam-deep: #3B5CE6;
+  /* Teintes discrètes (survols, sélections, bordures) : gris bleuté neutre */
+  --g-cam-rgb: 138 156 184;
+  --g-net: #13985F;     --g-net-rgb: 19 152 95;
+  --g-net-2: #58D49E;
+
+  --g-glow: 0;
+  --g-wash: 0;
+  --g-case: none;
+  --g-track: 0.01em;
+  --g-lift: none;
+  --g-btn-radius: 8px;
+
+  /* Variables historiques des pages admin */
+  --navy: #172430;
+  --navy-dark: #0F1821;
+  --navy-deep: #0A1118;
+  --navy-black: #060B10;
+  --teal: #3B5CE6;
+  --teal-light: #9DB1FF;
+  --white: #E9EEF1;
+  --text-light: #A6B3BE;
+  --text-muted: #7A8894;
+  --border: #22313E;
+  --font: var(--g-font-body);
+  --font-display: var(--g-font-display);
+  --transition: .18s ease;
+
+  /* Menu latéral (admin-menu.js) */
+  --mna-sidebar-bg: #060B10;
+  --mna-sidebar-border: #1A2733;
+  --mna-sidebar-text: #C9D2D9;
+  --mna-sidebar-text-muted: #7A8894;
+  --mna-sidebar-teal: #9DB1FF;
+  --mna-sidebar-teal-light: #C4D1FF;
+  --mna-font: var(--g-font-body);
+  --mna-font-display: var(--g-font-display);
+  --mna-teal: #3B5CE6;
+  --mna-teal-hover: #4E6CF0;
+  --mna-white: #E9EEF1;
+  --mna-text-light: #A6B3BE;
+  --mna-text-lighter: #C9D2D9;
+  --mna-card-bg: #111B25;
+  --mna-border-teal: #22313E;
+  --mna-border-teal-strong: #33475A;
+  --mna-input-bg: #0A1118;
+  --mna-input-bg-focus: #0A1118;
+  --mna-shadow-card: none;
+  color-scheme: dark;
+}
+
+html body {
+  font-family: var(--g-font-body);
+  background: var(--g-paper);
+  color: var(--g-ink);
+  font-feature-settings: "kern", "liga", "tnum";
+}
+html body :is(h1, h2, h3) {
+  font-family: var(--g-font-display);
+  font-stretch: 86%;
+  letter-spacing: -0.01em;
+}
+html body ::selection { background: var(--g-cam); color: #fff; }
+html body :focus-visible { outline: 2px solid var(--g-cam-2); outline-offset: 2px; }
+html body ::-webkit-scrollbar-thumb { background: var(--g-line-2); border-radius: 0; }
+html body ::-webkit-scrollbar-track { background: var(--g-paper); }
+
+/* ---------- Menu latéral ---------- */
+html body .mna-admin-sidebar { background: var(--g-k950); border-color: var(--mna-sidebar-border); box-shadow: none; }
+html body .mna-sidebar-logo {
+  background: var(--g-ink);
+  color: var(--g-k950);
+  border-radius: 7px;
+  box-shadow: none;
+  font-family: var(--g-font-display);
+  font-stretch: 80%;
+}
+html body .mna-sidebar-group-label {
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--g-ink-3);
+  letter-spacing: 0;
+}
+html body .mna-sidebar-link { border-radius: 6px; font-weight: 500; border: 1px solid transparent; }
+html body .mna-sidebar-link i { color: var(--g-ink-3); opacity: 1; }
+html body .mna-sidebar-link:hover { background: var(--g-surface); color: var(--g-ink); }
+html body .mna-sidebar-link.active {
+  background: var(--g-surface-2);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+html body .mna-sidebar-link.active i { color: var(--g-cam-2); }
+html body .mna-sidebar-link.active::before { background: var(--g-cam-2); box-shadow: none; }
+html body .mna-sidebar-badge { background: var(--g-cam); color: #fff; box-shadow: none; }
+html body .mna-sidebar-toggle { border-radius: 6px; }
+html body .mna-admin-mobile-bar { background: var(--g-k950); border-color: var(--mna-sidebar-border); box-shadow: none; }
+
+/* ---------- En-tête de page ---------- */
+html body .top-header { border-color: var(--g-line); }
+html body .top-header h1 { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 800; }
+html body :is(.connection-badge, .user-badge) { border-radius: 6px; box-shadow: none; }
+
+/* ---------- Cartes & statistiques ---------- */
+html body .card {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html body .card-header { border-color: var(--g-line); }
+html body .card-header h2 { font-size: 1.15rem; }
+html body .card-header h2 i { color: var(--g-ink-3); }
+html body .stat-card {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html body .stat-card:hover { border-color: var(--g-line-2); box-shadow: none; }
+html body .stat-card::before { display: none; }
+html body .stat-card .stat-icon {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  background: var(--g-surface-2);
+  border: 0;
+  color: var(--g-ink-2);
+}
+html body .stat-card .stat-value {
+  font-family: var(--g-font-display);
+  font-stretch: 78%;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--g-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+html body .stat-card .stat-label { color: var(--g-ink-3); }
+
+/* ---------- Boutons ---------- */
+html body .btn { border-radius: 8px; font-weight: 600; letter-spacing: 0; box-shadow: none; }
+html body .btn-primary { background: var(--g-cam); color: #fff; box-shadow: none; }
+html body .btn-primary:hover:not(:disabled) { background: #4E6CF0; box-shadow: none; transform: none; }
+html body .btn-secondary { background: transparent; border: 1px solid var(--g-line-2); color: var(--g-ink); }
+html body .btn-secondary:hover { background: var(--g-surface-2); border-color: var(--g-line-2); }
+html body .btn-ghost { border-color: var(--g-line); color: var(--g-ink-2); }
+html body .btn-ghost:hover { background: var(--g-surface-2); border-color: var(--g-line-2); color: var(--g-ink); }
+html body .btn-danger { background: #C8352B; color: #fff; box-shadow: none; }
+html body .btn-danger:hover { background: #B02C23; transform: none; box-shadow: none; }
+
+/* ---------- Tableaux ---------- */
+html body table.data-table th {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--g-ink-3);
+  border-bottom: 1px solid var(--g-line);
+}
+html body table.data-table td { border-color: var(--g-line); color: var(--g-ink-2); font-variant-numeric: tabular-nums; }
+html body table.data-table tbody tr:hover { background: var(--g-surface-2); }
+html body .table-wrap { border-color: var(--g-line); border-radius: 8px; }
+html body .badge { border-radius: 4px; font-weight: 600; }
+
+/* ---------- Formulaires ---------- */
+html body :is(.form-field, .field, .form-group) :is(input, select, textarea),
+html body .modal :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: var(--g-paper);
+  border: 1px solid var(--g-line-2);
+  border-radius: 6px;
+  color: var(--g-ink);
+  font-family: var(--g-font-body);
+}
+html body :is(input, select, textarea):focus { border-color: var(--g-cam-2) !important; box-shadow: 0 0 0 3px rgb(59 92 230 / .25) !important; }
+html body :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--g-cam); }
+
+/* ---------- Fenêtres, notifications, chargement ---------- */
+html body .modal-overlay { background: rgb(6 11 16 / .78); backdrop-filter: blur(3px); }
+html body .modal {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line-2);
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgb(0 0 0 / .45);
+}
+html body .modal-header { border-color: var(--g-line); }
+html body .toast {
+  background: var(--g-surface-2);
+  border: 1px solid var(--g-line-2);
+  border-inline-start: 3px solid var(--g-cam-2);
+  border-radius: 8px;
+  backdrop-filter: none;
+}
+html body .empty-state i { color: var(--g-line-2); }
+html body :is(.auth-check, .global-loader) { background: var(--g-k950); backdrop-filter: none; }
+html body .spinner { border-color: var(--g-line) !important; border-top-color: var(--g-cam-2) !important; }
+
+/* ---------- Page de connexion ---------- */
+html body :is(.login-card, .auth-card, .login-box) {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line);
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+html body :is(.login-card, .auth-card, .login-box)::before,
+html body :is(.login-card, .auth-card, .login-box)::after { display: none; }
+html body button#themeToggle.theme-toggle { display: none; }
+html body .login-logo { background: var(--g-surface-2); color: var(--g-ink); box-shadow: none; border-radius: 10px; }
+html body .login-brand { font-family: var(--g-font-display); font-stretch: 80%; color: var(--g-ink); }
+html body .login-brand .accent-dot { color: var(--g-net-2); }
+html body .login-title { color: var(--g-ink); }
+html body .login-wrapper { background: var(--g-paper); }
+
+/* Logos carrés des pages admin (initiales) */
+html body :is(.logo-icon, .brand .logo-icon) { background: var(--g-ink); color: var(--g-k950); box-shadow: none; border-radius: 7px; }
+html body .login-form button[type="submit"] { background: var(--g-cam); border-radius: 8px; box-shadow: none; letter-spacing: 0; }
+html body .login-form button[type="submit"]:hover:not(:disabled) { background: #4E6CF0; transform: none; box-shadow: none; }
+
+@media (max-width: 640px) {
+  html body .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  html body .stat-card { padding: 1rem; }
+  html body .stat-card .stat-icon { margin-bottom: .6rem; }
+  html body .stat-card .stat-value { font-size: 1.9rem; }
+}
