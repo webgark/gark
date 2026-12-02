@@ -31,7 +31,7 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('mna-theme') || 'dark';
+        var t = localStorage.getItem('mna-theme') || 'light';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -40,12 +40,11 @@
   </script>
 
   <!-- Placeholder favicon (remplacé par config.js) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D1A26'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ============================================================
@@ -167,8 +166,8 @@
       position: relative;
       padding: 4rem 1.5rem 4rem;
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-wash, 1))) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.10 * var(--g-wash, 1))) 0%, transparent 50%),
         var(--mna-section-alt);
       overflow: hidden;
       text-align: center;
@@ -176,16 +175,16 @@
     }
     [data-theme="light"] .hero-legal {
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 90%, rgba(59,130,246,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 10%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.08 * var(--g-wash, 1))) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.06 * var(--g-wash, 1))) 0%, transparent 50%),
         var(--mna-section-alt);
     }
     .hero-legal::before {
       content: '';
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+        linear-gradient(rgb(var(--g-cam-rgb, 59 130 246) / 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
@@ -200,7 +199,7 @@
 
     .breadcrumb {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
       border: 1px solid var(--mna-border-teal-strong);
       border-radius: 9999px;
       padding: 0.4rem 1.2rem;
@@ -229,10 +228,10 @@
       opacity: 0; animation: fadeInUp 0.9s 0.25s ease forwards;
     }
     .hero-legal h1 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #93c5fd 60%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
     }
 
     .hero-legal p.lead {
@@ -288,8 +287,8 @@
       font-family: var(--mna-font-display);
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 1.8px);
+      text-transform: var(--g-case, uppercase);
       color: var(--mna-teal-hover);
       margin-bottom: 1rem;
       padding-bottom: 0.7rem;
@@ -313,7 +312,7 @@
       flex-shrink: 0;
     }
     .legal-toc a:hover {
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
       color: var(--mna-white);
       padding-left: 1rem;
     }
@@ -346,10 +345,10 @@
       width: 48px; height: 48px;
       flex-shrink: 0;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--mna-teal), var(--g-cam-deep, #1d4ed8));
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-size: 1.15rem;
-      box-shadow: 0 10px 20px rgba(59,130,246,0.3);
+      box-shadow: 0 10px 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.3 * var(--g-glow, 1)));
     }
     .legal-block-header h2 {
       font-family: var(--mna-font-display);
@@ -409,7 +408,7 @@
     /* Encadré info */
     .info-callout {
       display: flex; align-items: flex-start; gap: 0.9rem;
-      background: rgba(59,130,246,0.08);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.08);
       border-left: 3px solid var(--mna-teal);
       border-radius: 10px;
       padding: 1rem 1.2rem;
@@ -496,19 +495,19 @@
     .btn-back {
       display: inline-flex; align-items: center; gap: 0.6rem;
       padding: 0.9rem 1.8rem;
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       font-weight: 700;
       font-size: 0.9rem;
       transition: var(--mna-transition);
     }
     .btn-back.primary {
-      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--mna-teal), var(--g-cam-deep, #1d4ed8));
       color: #ffffff;
-      box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+      box-shadow: 0 10px 25px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
     }
     .btn-back.primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(59,130,246,0.55);
+      transform: var(--g-lift, translateY(-3px));
+      box-shadow: 0 15px 35px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.55 * var(--g-glow, 1)));
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-back.secondary {
@@ -519,7 +518,7 @@
     .btn-back.secondary:hover {
       background: var(--mna-card-bg-hover);
       border-color: var(--mna-teal);
-      transform: translateY(-3px);
+      transform: var(--g-lift, translateY(-3px));
     }
     .btn-back.secondary i { color: var(--mna-teal-hover); }
 
@@ -917,7 +916,7 @@
             });
 
             // ✅ Sync le thème après chargement du footer
-            const savedTheme = localStorage.getItem('mna-theme') || 'dark';
+            const savedTheme = localStorage.getItem('mna-theme') || 'light';
             if (document.documentElement.getAttribute('data-theme') !== savedTheme) {
               document.documentElement.setAttribute('data-theme', savedTheme);
             }

@@ -11,7 +11,6 @@
 <!-- ===== Google Fonts : Manrope + Chakra Petch ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
 <!-- ===== STYLES DU FOOTER ===== -->
 <style>
@@ -146,7 +145,7 @@
     transform: scale(1.12) rotate(15deg);
     border-color: var(--mna-teal);
     background: var(--mna-toggle-hover-bg);
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.55), 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.55 * var(--g-glow, 1))), 0 10px 30px rgba(0, 0, 0, 0.3);
   }
 
   .theme-toggle i {
@@ -174,8 +173,8 @@
     display: inline-block;
     font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    letter-spacing: var(--g-track, 2px);
+    text-transform: var(--g-case, uppercase);
     color: var(--mna-teal);
     margin-bottom: 0.8rem;
     position: relative;
@@ -226,8 +225,8 @@
   .mna-footer-cta .cta-label {
     font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    letter-spacing: var(--g-track, 2px);
+    text-transform: var(--g-case, uppercase);
     color: var(--mna-text-light);
     margin-bottom: 0.4rem;
   }
@@ -262,15 +261,15 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    background: linear-gradient(135deg, #3b82f6, #10b981);
+    background: linear-gradient(135deg, var(--g-cam, #3b82f6), var(--g-net, #10b981));
     color: #ffffff;
     font-weight: 700;
     font-size: 0.85rem;
     padding: 0.85rem 1.8rem;
-    border-radius: 9999px;
+    border-radius: var(--g-btn-radius, 9999px);
     letter-spacing: 0.4px;
     margin-top: 0.8rem;
-    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 6px 18px rgb(var(--g-net-rgb, 16 185 129) / calc(0.3 * var(--g-glow, 1)));
     transition: var(--mna-transition);
     position: relative;
     overflow: hidden;
@@ -292,9 +291,9 @@
   }
 
   .mna-footer-cta .cta-button:hover {
-    background: linear-gradient(135deg, #60a5fa, #34d399);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.4);
+    background: linear-gradient(135deg, var(--g-cam-2, #60a5fa), var(--g-net-2, #34d399));
+    transform: var(--g-lift, translateY(-3px));
+    box-shadow: 0 10px 26px rgb(var(--g-net-rgb, 16 185 129) / calc(0.4 * var(--g-glow, 1)));
   }
 
   .mna-footer-cta .cta-button .arrow {
@@ -442,8 +441,8 @@
     font-size: 0.7rem;
     color: var(--mna-text-light);
     opacity: 0.6;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    text-transform: var(--g-case, uppercase);
+    letter-spacing: var(--g-track, 1px);
     margin-bottom: 0.1rem;
   }
 
@@ -501,7 +500,7 @@
   }
 
   [data-theme="light"] .mna-footer-bottom .legal-links .sep {
-    color: rgba(17, 24, 39, 0.25);
+    color: rgb(var(--g-k850-rgb, 17 24 39) / 0.25);
   }
 
   /* ============================================================
@@ -575,7 +574,7 @@
   /* ===== Réseaux sociaux (seuls ceux qui ont un lien s'affichent) ===== */
   [data-social-block][hidden], [data-social-list][hidden] { display: none !important; }
   .mna-footer-social { margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .mna-footer-social .social-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--mna-text-light); }
+  .mna-footer-social .social-label { font-size: 0.8rem; font-weight: 700; letter-spacing: var(--g-track, 1px); text-transform: var(--g-case, uppercase); color: var(--mna-text-light); }
   .mna-footer-social .social-icons { display: flex; gap: 10px; flex-wrap: wrap; }
   .mna-footer-social .gark-social-link {
     width: 40px; height: 40px; border-radius: 50%;
@@ -585,7 +584,7 @@
     transition: background 0.2s, transform 0.2s, color 0.2s;
   }
   .mna-footer-social .gark-social-link:hover,
-  .mna-footer-social .gark-social-link:focus-visible { background: var(--mna-teal); border-color: var(--mna-teal); color: #fff; transform: translateY(-2px); }
+  .mna-footer-social .gark-social-link:focus-visible { background: var(--mna-teal); border-color: var(--mna-teal); color: #fff; transform: var(--g-lift, translateY(-2px)); }
 </style>
 
 <!-- ============================================================
@@ -740,7 +739,7 @@
        ============================================================ */
     const html = document.documentElement;
 
-    const savedTheme = localStorage.getItem('mna-theme') || 'dark';
+    const savedTheme = localStorage.getItem('mna-theme') || 'light';
     html.setAttribute('data-theme', savedTheme);
 
     function bindToggle() {
@@ -930,7 +929,7 @@
           Erreur de chargement
         </li>
         <li>
-          <a href="services.html" style="color:#3b82f6;">
+          <a href="services.html" style="color:var(--g-cam, #3b82f6);">
             <i class="fas fa-arrow-right"></i> Voir tous les services
           </a>
         </li>

@@ -30,7 +30,7 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('mna-theme') || 'dark';
+        var t = localStorage.getItem('mna-theme') || 'light';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -39,7 +39,7 @@
   </script>
 
   <!-- Placeholder favicon (remplacé par config.js) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D1A26'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
 
   <!-- FontAwesome (non-bloquant) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
@@ -47,7 +47,6 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ============================================================
@@ -180,8 +179,8 @@
       justify-content: center;
       padding: 5rem 1.5rem;
       background:
-        radial-gradient(ellipse at 30% 20%, rgba(59,130,246,0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 70% 80%, rgba(59,130,246,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 20%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-wash, 1))) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.12 * var(--g-wash, 1))) 0%, transparent 50%),
         var(--mna-section-alt);
       overflow: hidden;
       text-align: center;
@@ -189,8 +188,8 @@
     }
     [data-theme="light"] .hero-story {
       background:
-        radial-gradient(ellipse at 30% 20%, rgba(59,130,246,0.10) 0%, transparent 50%),
-        radial-gradient(ellipse at 70% 80%, rgba(59,130,246,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 20%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.10 * var(--g-wash, 1))) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.07 * var(--g-wash, 1))) 0%, transparent 50%),
         var(--mna-section-alt);
     }
     .hero-story::before {
@@ -198,8 +197,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+        linear-gradient(rgb(var(--g-cam-rgb, 59 130 246) / 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.04) 1px, transparent 1px);
       background-size: 70px 70px;
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
@@ -213,7 +212,7 @@
       width: 800px;
       height: 800px;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 60%);
+      background: radial-gradient(circle, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.08 * var(--g-wash, 1))) 0%, transparent 60%);
       animation: rotateGlow 25s linear infinite;
       pointer-events: none;
     }
@@ -236,7 +235,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
       border: 1px solid var(--mna-border-teal-strong);
       border-radius: 9999px;
       padding: 0.4rem 1.2rem;
@@ -268,10 +267,10 @@
       animation: fadeInUp 0.9s 0.25s ease forwards;
     }
     .hero-story h1 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover) 0%, #93c5fd 50%, var(--mna-gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
       font-weight: 800;
       position: relative;
       display: inline-block;
@@ -310,8 +309,8 @@
       gap: 0.6rem;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 2px);
+      text-transform: var(--g-case, uppercase);
       color: var(--mna-teal-hover);
       opacity: 0;
       animation: fadeInUp 0.9s 0.7s ease forwards;
@@ -327,8 +326,8 @@
       z-index: 3;
       color: var(--mna-text-light);
       font-size: 0.65rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 2px);
+      text-transform: var(--g-case, uppercase);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -380,15 +379,15 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
       border: 1px solid var(--mna-border-teal-strong);
       color: var(--mna-teal-hover);
       padding: 0.3rem 1rem;
       border-radius: 9999px;
       font-size: 0.65rem;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 1.8px);
+      text-transform: var(--g-case, uppercase);
       margin-bottom: 1rem;
     }
     .section-title {
@@ -442,7 +441,7 @@
       height: 0;
       background: linear-gradient(180deg, var(--mna-teal), var(--mna-teal-hover));
       border-radius: 2px;
-      box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+      box-shadow: 0 0 15px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
       transition: height 0.1s linear;
     }
     .timeline-item {
@@ -486,27 +485,27 @@
       border: 3px solid var(--mna-teal);
       border-radius: 50%;
       z-index: 2;
-      box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+      box-shadow: 0 0 0 4px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-glow, 1)));
       transition: var(--mna-transition);
     }
     .timeline-item.visible .timeline-dot {
       background: var(--mna-teal);
-      box-shadow: 0 0 0 6px rgba(59,130,246,0.25), 0 0 20px rgba(59,130,246,0.5);
+      box-shadow: 0 0 0 6px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.25 * var(--g-glow, 1))), 0 0 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
       animation: dotPulse 2s ease-in-out infinite;
     }
     @keyframes dotPulse {
-      0%, 100% { box-shadow: 0 0 0 6px rgba(59,130,246,0.25), 0 0 20px rgba(59,130,246,0.5); }
-      50% { box-shadow: 0 0 0 12px rgba(59,130,246,0.1), 0 0 30px rgba(59,130,246,0.5); }
+      0%, 100% { box-shadow: 0 0 0 6px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.25 * var(--g-glow, 1))), 0 0 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1))); }
+      50% { box-shadow: 0 0 0 12px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.1 * var(--g-glow, 1))), 0 0 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1))); }
     }
 
     .timeline-year {
       font-family: var(--mna-font-display);
       font-size: 2.2rem;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
       line-height: 1;
       letter-spacing: -0.03em;
       margin-bottom: 0.6rem;
@@ -531,7 +530,7 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(59,130,246,0.12);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.12);
       border: 1px solid var(--mna-border-teal);
       color: var(--mna-teal-hover);
       font-size: 1rem;
@@ -577,14 +576,14 @@
     .value-card:hover {
       border-color: var(--mna-border-teal-strong);
       background: var(--mna-card-bg-hover);
-      transform: translateY(-8px);
-      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(59,130,246,0.15);
+      transform: var(--g-lift, translateY(-8px));
+      box-shadow: var(--mna-shadow-hover), 0 0 40px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-glow, 1)));
     }
     .value-card .value-icon {
       width: 64px;
       height: 64px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(59,130,246,0.05));
+      background: linear-gradient(135deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.25), rgb(var(--g-cam-rgb, 59 130 246) / 0.05));
       border: 1px solid var(--mna-border-teal);
       display: flex;
       align-items: center;
@@ -595,9 +594,9 @@
       transition: var(--mna-transition);
     }
     .value-card:hover .value-icon {
-      background: linear-gradient(135deg, rgba(59,130,246,0.5), rgba(59,130,246,0.15));
+      background: linear-gradient(135deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.5), rgb(var(--g-cam-rgb, 59 130 246) / 0.15));
       transform: rotate(-10deg) scale(1.08);
-      box-shadow: 0 0 30px rgba(59,130,246,0.4);
+      box-shadow: 0 0 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
     }
     .value-card h3 {
       font-family: var(--mna-font-display);
@@ -638,8 +637,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+        linear-gradient(rgb(var(--g-cam-rgb, 59 130 246) / 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.03) 1px, transparent 1px);
       background-size: 80px 80px;
       pointer-events: none;
     }
@@ -675,15 +674,15 @@
     }
     .counter-card:hover::after { width: 85%; }
     .counter-card:hover {
-      transform: translateY(-8px);
+      transform: var(--g-lift, translateY(-8px));
       border-color: var(--mna-border-teal-strong);
-      box-shadow: var(--mna-shadow-hover), 0 0 40px rgba(59,130,246,0.15);
+      box-shadow: var(--mna-shadow-hover), 0 0 40px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-glow, 1)));
     }
     .counter-card .counter-icon {
       width: 56px;
       height: 56px;
       border-radius: 16px;
-      background: rgba(59,130,246,0.15);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.15);
       border: 1px solid var(--mna-border-teal);
       display: flex;
       align-items: center;
@@ -694,7 +693,7 @@
       transition: var(--mna-transition);
     }
     .counter-card:hover .counter-icon {
-      background: rgba(59,130,246,0.3);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.3);
       transform: rotate(-8deg) scale(1.1);
     }
     .counter-card .counter-value {
@@ -703,10 +702,10 @@
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1;
-      background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
       margin-bottom: 0.6rem;
     }
     .counter-card .counter-label {
@@ -741,7 +740,7 @@
       position: absolute;
       top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 40%);
+      background: radial-gradient(circle, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.12 * var(--g-wash, 1))) 0%, transparent 40%);
       animation: rotateGlow 25s linear infinite;
       pointer-events: none;
     }
@@ -750,8 +749,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+        linear-gradient(rgb(var(--g-cam-rgb, 59 130 246) / 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.03) 1px, transparent 1px);
       background-size: 50px 50px;
       mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
@@ -763,19 +762,19 @@
       width: 70px;
       height: 70px;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--mna-teal), var(--g-cam-deep, #1d4ed8));
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       font-size: 1.8rem;
       margin: 0 auto 1.5rem;
-      box-shadow: 0 15px 35px rgba(59,130,246,0.4);
+      box-shadow: 0 15px 35px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
       animation: pulseIcon 3s ease-in-out infinite;
     }
     @keyframes pulseIcon {
-      0%, 100% { box-shadow: 0 15px 35px rgba(59,130,246,0.4); transform: scale(1); }
-      50% { box-shadow: 0 15px 50px rgba(59,130,246,0.6); transform: scale(1.03); }
+      0%, 100% { box-shadow: 0 15px 35px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1))); transform: scale(1); }
+      50% { box-shadow: 0 15px 50px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.6 * var(--g-glow, 1))); transform: scale(1.03); }
     }
     .cta-box h2 {
       font-family: var(--mna-font-display);
@@ -790,10 +789,10 @@
       color: var(--mna-white);
     }
     .cta-box h2 .accent {
-      background: linear-gradient(135deg, var(--mna-teal-hover), #93c5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
     }
     .cta-box p {
       color: var(--mna-text-light);
@@ -812,14 +811,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
-      background: linear-gradient(135deg, var(--mna-teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--mna-teal), var(--g-cam-deep, #1d4ed8));
       color: #ffffff;
       font-weight: 700;
       font-size: 0.98rem;
       padding: 1.1rem 2.4rem;
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       transition: var(--mna-transition);
-      box-shadow: 0 12px 28px rgba(59,130,246,0.4);
+      box-shadow: 0 12px 28px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
       white-space: nowrap;
       cursor: pointer;
       position: relative;
@@ -835,8 +834,8 @@
     }
     .btn-primary:hover::before { left: 100%; }
     .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(59,130,246,0.55);
+      transform: var(--g-lift, translateY(-3px));
+      box-shadow: 0 18px 40px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.55 * var(--g-glow, 1)));
       background: linear-gradient(135deg, var(--mna-teal-hover), var(--mna-teal));
     }
     .btn-primary i { transition: transform 0.25s ease; }
@@ -852,14 +851,14 @@
       font-weight: 600;
       font-size: 0.95rem;
       padding: 1.1rem 2rem;
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       transition: var(--mna-transition);
       white-space: nowrap;
     }
     .btn-secondary:hover {
       background: var(--mna-card-bg-hover);
       border-color: var(--mna-teal);
-      transform: translateY(-3px);
+      transform: var(--g-lift, translateY(-3px));
     }
     .btn-secondary i { color: var(--mna-teal-hover); }
 
@@ -1205,7 +1204,7 @@
             });
 
             // ✅ Sync le thème après chargement du footer
-            const savedTheme = localStorage.getItem('mna-theme') || 'dark';
+            const savedTheme = localStorage.getItem('mna-theme') || 'light';
             if (document.documentElement.getAttribute('data-theme') !== savedTheme) {
               document.documentElement.setAttribute('data-theme', savedTheme);
             }

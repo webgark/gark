@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
@@ -92,7 +91,7 @@
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--navy-deep); }
-    ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.4); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--teal); }
 
     .mna-admin-main { padding: 2rem 1.5rem 8rem; min-height: 100vh; }
@@ -105,12 +104,12 @@
     .brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
     .brand .logo-icon {
       width: 52px; height: 52px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
       color: var(--white); font-family: var(--font-display);
       font-weight: 800; font-size: 1.2rem;
-      box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+      box-shadow: 0 10px 25px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
       overflow: hidden;
       padding: 6px;
     }
@@ -119,26 +118,26 @@
     }
     .brand h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
     .brand span {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--teal-light); display: block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: var(--g-track, 1.5px);
+      text-transform: var(--g-case, uppercase); color: var(--teal-light); display: block;
     }
     .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.7rem 1.4rem; border-radius: 9999px;
+      padding: 0.7rem 1.4rem; border-radius: var(--g-btn-radius, 9999px);
       font-weight: 700; font-size: 0.85rem;
       transition: var(--transition); cursor: pointer;
       border: none; font-family: var(--font); white-space: nowrap;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       color: var(--white);
-      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+      box-shadow: 0 8px 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.3 * var(--g-glow, 1)));
     }
     .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(59,130,246,0.5);
+      transform: var(--g-lift, translateY(-2px));
+      box-shadow: 0 12px 28px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
       background: linear-gradient(135deg, var(--teal-light), var(--teal));
     }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -173,7 +172,7 @@
 
     .global-loader {
       position: fixed; inset: 0;
-      background: rgba(7,9,12,0.85);
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.85);
       backdrop-filter: blur(8px);
       z-index: 99999;
       display: none;
@@ -183,7 +182,7 @@
     .global-loader.active { display: flex; }
     .global-loader .spinner {
       width: 50px; height: 50px;
-      border: 3px solid rgba(59,130,246,0.2);
+      border: 3px solid rgb(var(--g-cam-rgb, 59 130 246) / 0.2);
       border-top-color: var(--teal);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -194,7 +193,7 @@
     .container { max-width: 900px; margin: 0 auto; }
 
     .card {
-      background: rgba(31,41,55,0.4);
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.4);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem 1.8rem;
@@ -231,7 +230,7 @@
     .form-field input {
       width: 100%;
       padding: 0.75rem 1rem;
-      background: rgba(7,9,12,0.5);
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5);
       border: 1px solid var(--border);
       border-radius: 11px;
       color: var(--white); font-size: 0.88rem;
@@ -239,7 +238,7 @@
     }
     .form-field input:focus {
       border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+      box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1)));
     }
     .form-field small {
       display: block; font-size: 0.7rem;
@@ -269,7 +268,7 @@
 
     .logo-preview {
       width: 180px; height: 180px;
-      background: rgba(7,9,12,0.5);
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5);
       border: 2px dashed var(--border);
       border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
@@ -284,7 +283,7 @@
     }
     .logo-preview.dragover {
       border-color: var(--teal);
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
       transform: scale(1.02);
     }
     .logo-preview img {
@@ -323,7 +322,7 @@
       font-size: 0.72rem;
       font-family: monospace;
       color: var(--teal-light);
-      background: rgba(59,130,246,0.08);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.08);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.5rem 0.7rem;
@@ -335,7 +334,7 @@
     .upload-progress {
       display: none;
       height: 4px;
-      background: rgba(59,130,246,0.15);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.15);
       border-radius: 4px;
       overflow: hidden;
       margin-top: 0.5rem;
@@ -352,7 +351,7 @@
     /* SAVE BAR */
     .save-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(31,41,55,0.95);
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
       backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
       padding: 1rem 1.5rem;
@@ -370,7 +369,7 @@
       pointer-events: none;
     }
     .toast {
-      background: rgba(31,41,55,0.95);
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
       border: 1px solid var(--border);
       border-left: 3px solid var(--teal);
       border-radius: 12px;
@@ -415,6 +414,7 @@
       .logo-preview { margin: 0 auto; }
     }
   </style>
+  <link rel="stylesheet" href="admin-theme.css">
 </head>
 <body>
 

@@ -85,18 +85,17 @@
   }
 }
   </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D1A26'/><text x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'>G</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- SDK Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 
   <script>
     (function() {
-      const saved = localStorage.getItem('mna-theme') || 'dark';
+      const saved = localStorage.getItem('mna-theme') || 'light';
       document.documentElement.setAttribute('data-theme', saved);
     })();
   </script>
@@ -205,11 +204,11 @@
     .hero-hud .c4 { bottom:0; right:0; border-width:0 2px 2px 0; }
     .hero-hud .rec, .hero-hud .cam, .hero-hud .ts { position:absolute; font:600 13px/1 'Chakra Petch', monospace; letter-spacing:.08em; color:rgba(255,255,255,0.75); }
     .hero-hud .rec { top:14px; left:18px; display:flex; align-items:center; gap:8px; }
-    .hero-hud .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,0.25); animation: hudBlink 1.4s steps(2,start) infinite; }
+    .hero-hud .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--g-net, #10b981); box-shadow:0 0 0 4px rgb(var(--g-net-rgb, 16 185 129) / calc(0.25 * var(--g-glow, 1))); animation: hudBlink 1.4s steps(2,start) infinite; }
     .hero-hud .cam { top:14px; right:18px; }
     .hero-hud .ts { bottom:14px; right:18px; }
-    [data-theme="light"] .hero-hud .c { border-color: rgba(17,24,39,0.25); }
-    [data-theme="light"] .hero-hud .rec, [data-theme="light"] .hero-hud .cam, [data-theme="light"] .hero-hud .ts { color: rgba(17,24,39,0.6); }
+    [data-theme="light"] .hero-hud .c { border-color: rgb(var(--g-k850-rgb, 17 24 39) / 0.25); }
+    [data-theme="light"] .hero-hud .rec, [data-theme="light"] .hero-hud .cam, [data-theme="light"] .hero-hud .ts { color: rgb(var(--g-k850-rgb, 17 24 39) / 0.6); }
     @keyframes hudBlink { to { visibility:hidden; } }
     @media (max-width:600px){ .hero-hud .cam, .hero-hud .ts { display:none; } }
     @media (prefers-reduced-motion: reduce){ .hero-hud .rec::before { animation:none; } }
@@ -269,8 +268,8 @@
       padding: 5rem 1.5rem 4rem;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 25% 25%, rgba(59,130,246,0.20) 0%, transparent 55%),
-        radial-gradient(ellipse at 75% 75%, rgba(16,185,129,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 25% 25%, rgb(var(--g-cam-rgb, 59 130 246) / calc(0.20 * var(--g-wash, 1))) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 75%, rgb(var(--g-net-rgb, 16 185 129) / calc(0.08 * var(--g-wash, 1))) 0%, transparent 50%),
         var(--bg-section-alt);
       z-index: 2;
       transition: background 0.4s ease;
@@ -280,8 +279,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+        linear-gradient(rgb(var(--g-cam-rgb, 59 130 246) / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.05) 1px, transparent 1px);
       background-size: 80px 80px;
       mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
@@ -302,11 +301,11 @@
       transform: translate(-50%, -50%);
       background: conic-gradient(
         from 0deg,
-        rgba(59,130,246,0.10) 0deg,
-        rgba(16,185,129,0.08) 90deg,
-        rgba(59,130,246,0.10) 180deg,
-        rgba(16,185,129,0.08) 270deg,
-        rgba(59,130,246,0.10) 360deg
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.10) 0deg,
+        rgb(var(--g-net-rgb, 16 185 129) / 0.08) 90deg,
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.10) 180deg,
+        rgb(var(--g-net-rgb, 16 185 129) / 0.08) 270deg,
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.10) 360deg
       );
       border-radius: 50%;
       filter: blur(80px);
@@ -333,7 +332,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
-      background: rgba(59,130,246,0.12);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.12);
       border: 1px solid var(--border-color);
       border-radius: 9999px;
       padding: 0.6rem 1.6rem;
@@ -344,7 +343,7 @@
       -webkit-backdrop-filter: blur(14px);
       opacity: 0;
       animation: fadeInDown 0.8s 0.15s ease forwards;
-      box-shadow: 0 8px 25px rgba(59,130,246,0.2);
+      box-shadow: 0 8px 25px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.2 * var(--g-glow, 1)));
       max-width: 100%;
       text-align: center;
       line-height: 1.5;
@@ -393,19 +392,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .hero-title .accent-gold {
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold-light), var(--gold));
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 4s linear infinite;
+      
+      
+      
+      
+      
+      
     }
     @keyframes shimmer { to { background-position: 200% center; } }
     .hero-title .accent-teal {
-      background: linear-gradient(135deg, var(--teal-light), var(--teal-bright), #93c5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
     }
     .hero-subtitle {
       font-size: clamp(0.95rem, 2vw, 1.15rem);
@@ -428,14 +427,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       color: #ffffff;
       font-weight: 700;
       font-size: 0.95rem;
       padding: 1.1rem 2.3rem;
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       transition: var(--transition);
-      box-shadow: 0 12px 30px rgba(59,130,246,0.45);
+      box-shadow: 0 12px 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.45 * var(--g-glow, 1)));
       white-space: nowrap;
       cursor: pointer;
       position: relative;
@@ -443,8 +442,8 @@
       animation: ctaPulse 2.5s ease-in-out infinite;
     }
     @keyframes ctaPulse {
-      0%, 100% { box-shadow: 0 12px 30px rgba(59,130,246,0.45), 0 0 0 0 rgba(59,130,246,0.5); }
-      50% { box-shadow: 0 12px 38px rgba(59,130,246,0.6), 0 0 0 16px rgba(59,130,246,0); }
+      0%, 100% { box-shadow: 0 12px 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.45 * var(--g-glow, 1))), 0 0 0 0 rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1))); }
+      50% { box-shadow: 0 12px 38px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.6 * var(--g-glow, 1))), 0 0 0 16px rgb(var(--g-cam-rgb, 59 130 246) / calc(0 * var(--g-glow, 1))); }
     }
     .btn-primary::before {
       content: '';
@@ -458,9 +457,9 @@
     }
     .btn-primary:hover::before { left: 100%; }
     .btn-primary:hover {
-      transform: translateY(-3px) scale(1.02);
+      transform: var(--g-lift, translateY(-3px) scale(1.02));
       background: linear-gradient(135deg, var(--teal-light), var(--teal));
-      box-shadow: 0 18px 45px rgba(59,130,246,0.6);
+      box-shadow: 0 18px 45px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.6 * var(--g-glow, 1)));
     }
     .btn-primary i { transition: transform 0.3s ease; }
     .btn-primary:hover i { transform: translateX(5px); }
@@ -474,7 +473,7 @@
       font-weight: 600;
       font-size: 0.92rem;
       padding: 1.1rem 2rem;
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       transition: var(--transition);
@@ -483,7 +482,7 @@
     .btn-secondary:hover {
       background: var(--bg-card-hover);
       border-color: var(--teal);
-      transform: translateY(-3px);
+      transform: var(--g-lift, translateY(-3px));
       box-shadow: var(--shadow-card);
     }
     .btn-secondary i { color: var(--teal-bright); }
@@ -507,17 +506,17 @@
       font-family: var(--font-display);
       font-size: 1.6rem;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
       line-height: 1;
     }
     .hero-stat .label {
       font-size: 0.7rem;
       color: var(--text-muted);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 1.5px);
+      text-transform: var(--g-case, uppercase);
       font-weight: 600;
     }
     .scroll-hint {
@@ -528,8 +527,8 @@
       z-index: 4;
       color: var(--text-muted);
       font-size: 0.62rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 2px);
+      text-transform: var(--g-case, uppercase);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -581,15 +580,15 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(59,130,246,0.1);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.1);
       border: 1px solid var(--border-color);
       color: var(--teal);
       padding: 0.35rem 1.1rem;
       border-radius: 9999px;
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 1.8px);
+      text-transform: var(--g-case, uppercase);
       margin-bottom: 1rem;
     }
     .section-title {
@@ -602,10 +601,10 @@
       color: var(--text-primary);
     }
     .section-title .accent {
-      background: linear-gradient(135deg, var(--teal), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
     }
     .section-subtitle {
       color: var(--text-muted);
@@ -664,7 +663,7 @@
       background: linear-gradient(180deg, transparent, var(--teal-bright), var(--teal-bright), transparent);
       z-index: 5;
       transform: translateX(-50%);
-      box-shadow: 0 0 20px var(--teal-bright), 0 0 40px rgba(59,130,246,0.6);
+      box-shadow: 0 0 20px var(--teal-bright), 0 0 40px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.6 * var(--g-glow, 1)));
       pointer-events: none;
     }
     .compare-knob {
@@ -674,7 +673,7 @@
       transform: translate(-50%, -50%);
       width: 64px;
       height: 64px;
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       border: 3px solid #ffffff;
       border-radius: 50%;
       display: flex;
@@ -684,13 +683,13 @@
       font-size: 1rem;
       gap: 0.15rem;
       z-index: 6;
-      box-shadow: 0 0 0 10px rgba(59,130,246,0.15), 0 15px 35px rgba(0,0,0,0.5);
+      box-shadow: 0 0 0 10px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-glow, 1))), 0 15px 35px rgba(0,0,0,0.5);
       pointer-events: none;
       animation: knobPulse 2.5s infinite;
     }
     @keyframes knobPulse {
-      0%, 100% { box-shadow: 0 0 0 10px rgba(59,130,246,0.15), 0 15px 35px rgba(0,0,0,0.5); }
-      50% { box-shadow: 0 0 0 16px rgba(59,130,246,0.08), 0 15px 35px rgba(0,0,0,0.6); }
+      0%, 100% { box-shadow: 0 0 0 10px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.15 * var(--g-glow, 1))), 0 15px 35px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 0 0 16px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.08 * var(--g-glow, 1))), 0 15px 35px rgba(0,0,0,0.6); }
     }
     .compare-knob i { font-size: 0.75rem; }
     .compare-label {
@@ -701,20 +700,20 @@
       border-radius: 9999px;
       font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: var(--g-track, 2px);
+      text-transform: var(--g-case, uppercase);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.25);
       pointer-events: none;
     }
     .compare-label.before {
       left: 1.5rem;
-      background: rgba(31,41,55,0.85);
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.85);
       color: #cbd5e1;
     }
     .compare-label.after {
       right: 1.5rem;
-      background: rgba(59,130,246,0.95);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.95);
       color: #ffffff;
     }
     .compare-caption {
@@ -751,7 +750,7 @@
     .compare-nav-dot.active {
       background: var(--teal);
       transform: scale(1.3);
-      box-shadow: 0 0 12px rgba(59,130,246,0.6);
+      box-shadow: 0 0 12px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.6 * var(--g-glow, 1)));
     }
     .compare-nav-btn {
       display: inline-flex;
@@ -761,7 +760,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      border-radius: 9999px;
+      border-radius: var(--g-btn-radius, 9999px);
       font-size: 0.8rem;
       font-weight: 600;
       transition: var(--transition);
@@ -797,10 +796,10 @@
       transform: translate(-50%, -50%);
       background: conic-gradient(
         from 0deg,
-        rgba(59,130,246,0.10) 0deg,
-        rgba(16,185,129,0.06) 120deg,
-        rgba(59,130,246,0.10) 240deg,
-        rgba(16,185,129,0.06) 360deg
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.10) 0deg,
+        rgb(var(--g-net-rgb, 16 185 129) / 0.06) 120deg,
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.10) 240deg,
+        rgb(var(--g-net-rgb, 16 185 129) / 0.06) 360deg
       );
       border-radius: 50%;
       filter: blur(90px);
@@ -900,7 +899,7 @@
     .service-item:hover .service-card::before { transform: scaleX(1); }
     .service-item:hover .service-card {
       border-color: var(--teal);
-      box-shadow: var(--shadow-hover), 0 0 40px rgba(59,130,246,0.25);
+      box-shadow: var(--shadow-hover), 0 0 40px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.25 * var(--g-glow, 1)));
     }
 
     .service-number {
@@ -911,10 +910,10 @@
       font-size: 4.5rem;
       font-weight: 800;
       line-height: 1;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
       opacity: 0.15;
       transition: var(--transition);
       pointer-events: none;
@@ -929,7 +928,7 @@
       width: 68px;
       height: 68px;
       border-radius: 20px;
-      background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(59,130,246,0.05));
+      background: linear-gradient(135deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.25), rgb(var(--g-cam-rgb, 59 130 246) / 0.05));
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
@@ -952,10 +951,10 @@
       transition: opacity 0.4s ease;
     }
     .service-item:hover .service-icon {
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       color: #ffffff;
-      transform: translateY(-4px) rotate(-8deg);
-      box-shadow: 0 15px 35px rgba(59,130,246,0.5);
+      transform: var(--g-lift, translateY(-4px))rotate(-8deg);
+      box-shadow: 0 15px 35px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
     }
     .service-item:hover .service-icon::after { opacity: 1; }
 
@@ -973,11 +972,11 @@
       font-size: 0.78rem;
       color: var(--teal-bright);
       font-weight: 600;
-      letter-spacing: 0.5px;
+      letter-spacing: var(--g-track, 0.5px);
       margin-bottom: 1rem;
       position: relative;
       z-index: 1;
-      text-transform: uppercase;
+      text-transform: var(--g-case, uppercase);
     }
     .service-card p {
       font-size: 0.87rem;
@@ -1011,14 +1010,14 @@
       top: 1.2rem;
       left: 1.2rem;
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #07090c;
+      color: var(--g-k950, #07090c);
       font-size: 0.6rem;
       font-weight: 900;
       letter-spacing: 1.5px;
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
       z-index: 5;
-      box-shadow: 0 6px 18px rgba(16,185,129,0.5);
+      box-shadow: 0 6px 18px rgb(var(--g-net-rgb, 16 185 129) / calc(0.5 * var(--g-glow, 1)));
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
@@ -1031,16 +1030,16 @@
 
     .service-item.featured .service-card {
       border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(16,185,129,0.10), var(--bg-card));
+      background: linear-gradient(160deg, rgb(var(--g-net-rgb, 16 185 129) / 0.10), var(--bg-card));
     }
     .service-item.featured .service-icon {
       color: var(--gold);
-      background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(16,185,129,0.05));
+      background: linear-gradient(135deg, rgb(var(--g-net-rgb, 16 185 129) / 0.25), rgb(var(--g-net-rgb, 16 185 129) / 0.05));
     }
     .service-item.featured:hover .service-icon {
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #07090c;
-      box-shadow: 0 15px 35px rgba(16,185,129,0.5);
+      color: var(--g-k950, #07090c);
+      box-shadow: 0 15px 35px rgb(var(--g-net-rgb, 16 185 129) / calc(0.5 * var(--g-glow, 1)));
     }
 
     .services-cta {
@@ -1072,10 +1071,10 @@
       grid-column: 1 / -1;
       text-align: center;
       padding: 3rem 1rem;
-      color: #10b981;
+      color: var(--g-net, #10b981);
       font-size: 0.9rem;
-      background: rgba(16,185,129,0.08);
-      border: 1px solid rgba(16,185,129,0.3);
+      background: rgb(var(--g-net-rgb, 16 185 129) / 0.08);
+      border: 1px solid rgb(var(--g-net-rgb, 16 185 129) / 0.3);
       border-radius: 16px;
     }
     .services-error i { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
@@ -1112,7 +1111,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--teal), var(--gold));
       border-radius: 2px;
-      box-shadow: 0 0 12px rgba(59,130,246,0.5);
+      box-shadow: 0 0 12px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
       transition: width 1s ease;
     }
     .roadmap-step {
@@ -1148,7 +1147,7 @@
       width: 30px;
       height: 30px;
       background: var(--gold);
-      color: #07090c;
+      color: var(--g-k950, #07090c);
       border-radius: 50%;
       font-size: 0.75rem;
       font-weight: 900;
@@ -1156,15 +1155,15 @@
       align-items: center;
       justify-content: center;
       border: 3px solid var(--bg-primary);
-      box-shadow: 0 4px 12px rgba(16,185,129,0.4);
+      box-shadow: 0 4px 12px rgb(var(--g-net-rgb, 16 185 129) / calc(0.4 * var(--g-glow, 1)));
     }
     .roadmap-step:hover .roadmap-circle,
     .roadmap-step.active .roadmap-circle {
-      background: linear-gradient(145deg, var(--teal), #1d4ed8);
+      background: linear-gradient(145deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       border-color: var(--teal-light);
       color: #ffffff;
       transform: scale(1.08);
-      box-shadow: 0 0 0 10px rgba(59,130,246,0.12), 0 0 30px rgba(59,130,246,0.6), var(--shadow-hover);
+      box-shadow: 0 0 0 10px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.12 * var(--g-glow, 1))), 0 0 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.6 * var(--g-glow, 1))), var(--shadow-hover);
     }
     .roadmap-step:hover .roadmap-circle::before,
     .roadmap-step.active .roadmap-circle::before {
@@ -1230,7 +1229,7 @@
     }
     .trust-counter:hover::after { width: 85%; }
     .trust-counter:hover {
-      transform: translateY(-6px);
+      transform: var(--g-lift, translateY(-6px));
       border-color: var(--teal);
       box-shadow: var(--shadow-hover);
     }
@@ -1238,7 +1237,7 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: rgba(59,130,246,0.15);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.15);
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
@@ -1249,17 +1248,17 @@
       transition: var(--transition);
     }
     .trust-counter:hover .trust-counter-icon {
-      background: rgba(59,130,246,0.3);
+      background: rgb(var(--g-cam-rgb, 59 130 246) / 0.3);
       transform: rotate(-8deg) scale(1.08);
     }
     .trust-counter-value {
       font-family: var(--font-display);
       font-size: 2.4rem;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--teal), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
       line-height: 1;
       margin-bottom: 0.5rem;
     }
@@ -1308,11 +1307,11 @@
       font-family: var(--font-display);
       font-size: 5rem;
       line-height: 1;
-      color: rgba(59,130,246,0.25);
+      color: rgb(var(--g-cam-rgb, 59 130 246) / 0.25);
       font-weight: 800;
     }
     .testimonial:hover {
-      transform: translateY(-5px);
+      transform: var(--g-lift, translateY(-5px));
       border-color: var(--teal);
       box-shadow: var(--shadow-hover);
     }
@@ -1342,7 +1341,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -1375,7 +1374,7 @@
     .cta-box {
       position: relative;
       background:
-        linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.04)),
+        linear-gradient(135deg, rgb(var(--g-cam-rgb, 59 130 246) / 0.15), rgb(var(--g-cam-rgb, 59 130 246) / 0.04)),
         var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 28px;
@@ -1395,11 +1394,11 @@
       height: 200%;
       background: conic-gradient(
         from 0deg,
-        rgba(59,130,246,0.15) 0deg,
-        rgba(16,185,129,0.10) 90deg,
-        rgba(59,130,246,0.15) 180deg,
-        rgba(16,185,129,0.10) 270deg,
-        rgba(59,130,246,0.15) 360deg
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.15) 0deg,
+        rgb(var(--g-net-rgb, 16 185 129) / 0.10) 90deg,
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.15) 180deg,
+        rgb(var(--g-net-rgb, 16 185 129) / 0.10) 270deg,
+        rgb(var(--g-cam-rgb, 59 130 246) / 0.15) 360deg
       );
       filter: blur(70px);
       animation: rotateGlow 25s linear infinite;
@@ -1410,19 +1409,19 @@
       width: 76px;
       height: 76px;
       border-radius: 22px;
-      background: linear-gradient(135deg, var(--teal), #1d4ed8);
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       font-size: 1.9rem;
       margin: 0 auto 1.5rem;
-      box-shadow: 0 20px 45px rgba(59,130,246,0.5);
+      box-shadow: 0 20px 45px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
       animation: iconPulse 3s ease-in-out infinite;
     }
     @keyframes iconPulse {
-      0%, 100% { box-shadow: 0 20px 45px rgba(59,130,246,0.5); transform: scale(1); }
-      50% { box-shadow: 0 20px 60px rgba(59,130,246,0.7); transform: scale(1.05); }
+      0%, 100% { box-shadow: 0 20px 45px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1))); transform: scale(1); }
+      50% { box-shadow: 0 20px 60px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.7 * var(--g-glow, 1))); transform: scale(1.05); }
     }
     .cta-box h2 {
       font-family: var(--font-display);
@@ -1437,10 +1436,10 @@
       color: var(--text-primary);
     }
     .cta-box h2 .accent {
-      background: linear-gradient(135deg, var(--teal), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      
+      
+      
+      
     }
     .cta-box p {
       color: var(--text-light);
@@ -1478,7 +1477,7 @@
       .services-fan:hover .service-item:nth-child(1),
       .services-fan:hover .service-item:nth-child(2),
       .services-fan:hover .service-item:nth-child(3),
-      .services-fan:hover .service-item:nth-child(4) { transform: translateY(-6px); }
+      .services-fan:hover .service-item:nth-child(4) { transform: var(--g-lift, translateY(-6px)); }
     }
 
     @media (max-width: 900px) {
@@ -1533,7 +1532,7 @@
     .hero-pick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:720px; margin:0 auto 2.2rem; }
     .hero-pick-card { --c: var(--svc-cam); display:flex; align-items:center; gap:.9rem; padding:1rem 1.15rem; border-radius:18px; text-decoration:none; color:var(--text-primary); background:var(--bg-card); border:1px solid color-mix(in srgb, var(--c) 40%, transparent); text-align:start; transition:transform .3s ease, border-color .3s ease, background .3s ease; backdrop-filter:blur(8px); }
     .hero-pick-card.net { --c: var(--svc-net); }
-    .hero-pick-card:hover { transform:translateY(-4px); border-color:var(--c); background:color-mix(in srgb, var(--c) 12%, var(--bg-card)); }
+    .hero-pick-card:hover { transform: var(--g-lift, translateY(-4px)); border-color:var(--c); background:color-mix(in srgb, var(--c) 12%, var(--bg-card)); }
     .hero-pick-icon { width:48px; height:48px; flex-shrink:0; border-radius:14px; display:grid; place-items:center; color:#fff; font-size:1.2rem; background:var(--c); box-shadow:0 10px 24px color-mix(in srgb, var(--c) 40%, transparent); }
     .hero-pick-text { display:flex; flex-direction:column; gap:.15rem; flex:1; min-width:0; }
     .hero-pick-text b { font-size:1rem; font-weight:800; }
@@ -1565,63 +1564,134 @@
        ============================================================ -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        <span>Pose et câblage à Fès et ses environs (Saïss, Agdal, Narjiss, Zouagha…)</span>
-      </div>
-
-      <h1 class="hero-title">
-        <span class="line"><span class="line-inner"><span class="accent-teal">Caméras de surveillance</span></span></span>
-        <span class="line"><span class="line-inner">&amp; <span class="accent-gold">Réseau local</span></span></span>
-      </h1>
-
-      <p class="hero-subtitle">
-        Deux métiers, un seul installateur : nous posons vos caméras et câblons votre réseau informatique, proprement, pour la maison, le commerce ou le bureau.
-      </p>
-
-      <div class="hero-pick">
-        <a href="#service-cameras" class="hero-pick-card cam">
-          <span class="hero-pick-icon"><i class="fas fa-video"></i></span>
-          <span class="hero-pick-text"><b>Installation de caméras</b><small>Caméras, enregistreur, smartphone</small></span>
-          <i class="fas fa-arrow-right"></i>
-        </a>
-        <a href="#service-reseau" class="hero-pick-card net">
-          <span class="hero-pick-icon"><i class="fas fa-network-wired"></i></span>
-          <span class="hero-pick-text"><b>Installation réseau local</b><small>Câbles RJ45, prises, Wi-Fi</small></span>
-          <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-
-      <div class="hero-ctas">
-        <a href="devis.html" class="btn-primary">
-          Obtenir mon devis gratuit <i class="fas fa-arrow-right"></i>
-        </a>
-        <a href="estimation.html" class="btn-secondary">
-          <i class="fas fa-calculator"></i> Estimer le prix des caméras
-        </a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="value">2</span>
-          <span class="label">Métiers, un seul interlocuteur</span>
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <span>Pose et câblage à Fès et ses environs (Saïss, Agdal, Narjiss, Zouagha…)</span>
         </div>
-        <div class="hero-stat">
-          <span class="value">48h</span>
-          <span class="label">Devis express</span>
+
+        <h1 class="hero-title">
+          <span class="line"><span class="line-inner"><span class="accent-teal">Caméras de surveillance</span></span></span>
+          <span class="line"><span class="line-inner">&amp; <span class="accent-gold">Réseau local</span></span></span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Deux métiers, un seul installateur : nous posons vos caméras et câblons votre réseau informatique, proprement, pour la maison, le commerce ou le bureau.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="devis.html" class="btn-primary">
+            Obtenir mon devis gratuit <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="estimation.html" class="btn-secondary">
+            <i class="fas fa-calculator"></i> Estimer le prix des caméras
+          </a>
         </div>
-        <div class="hero-stat">
-          <span class="value">100%</span>
-          <span class="label">Testé avant notre départ</span>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="value">2</span>
+            <span class="label">Métiers, un seul interlocuteur</span>
+          </div>
+          <div class="hero-stat">
+            <span class="value">48h</span>
+            <span class="label">Devis express</span>
+          </div>
+          <div class="hero-stat">
+            <span class="value">100%</span>
+            <span class="label">Testé avant notre départ</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="scroll-hint">
-      <span>Faites défiler</span>
-      <div class="mouse"></div>
+      <div class="hero-plan">
+        <div class="hero-feed" aria-hidden="true">
+          <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <pattern id="gGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" fill="none" stroke="#1B2A37" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="gCone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5B7BFF" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#5B7BFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="400" fill="#0A1118"/>
+            <rect width="500" height="400" fill="url(#gGrid)"/>
+            <!-- murs -->
+            <g fill="none" stroke="#C9D2D9" stroke-width="5" stroke-linecap="square">
+              <path d="M60 60H440V340H60Z"/>
+              <path d="M260 60V170M260 220V340"/>
+              <path d="M60 220H180M220 220H260"/>
+            </g>
+            <!-- porte d'entrée -->
+            <path d="M140 340v-2" stroke="#0A1118" stroke-width="9"/>
+            <path d="M120 340H175" stroke="#0A1118" stroke-width="7"/>
+            <path d="M120 340a55 55 0 0 1 55-55" fill="none" stroke="#5E6E7C" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <!-- champs des caméras -->
+            <g class="cone" style="transform-origin:68px 68px"><path d="M68 68L250 120L190 214Z" fill="url(#gCone)"/></g>
+            <g class="cone" style="transform-origin:432px 332px;animation-delay:-3s"><path d="M432 332L268 300L330 190Z" fill="url(#gCone)"/></g>
+            <g class="cone" style="transform-origin:68px 332px;animation-delay:-6s"><path d="M68 332L230 300L150 232Z" fill="url(#gCone)"/></g>
+            <!-- câbles réseau vers la baie -->
+            <g fill="none" stroke="#2FC07F" stroke-width="2.5" stroke-linejoin="round">
+              <path class="run" d="M410 90H300V150H240"/>
+              <path class="run" d="M410 90V240H330"/>
+              <path class="run" d="M410 90V110H432V332" />
+              <path class="run" d="M410 90H84V68"/>
+              <path class="run" d="M300 150V250H84V332"/>
+            </g>
+            <!-- baie / switch -->
+            <rect x="394" y="76" width="34" height="26" rx="3" fill="#13985F"/>
+            <g fill="#0A1118"><rect x="399" y="84" width="4" height="4"/><rect x="406" y="84" width="4" height="4"/><rect x="413" y="84" width="4" height="4"/><rect x="420" y="84" width="4" height="4"/></g>
+            <!-- prises RJ45 -->
+            <g fill="#0A1118" stroke="#2FC07F" stroke-width="2.5">
+              <rect x="232" y="143" width="14" height="14" rx="2"/>
+              <rect x="322" y="233" width="14" height="14" rx="2"/>
+            </g>
+            <!-- caméras -->
+            <g fill="#5B7BFF" stroke="#0A1118" stroke-width="3">
+              <circle cx="68" cy="68" r="9"/>
+              <circle cx="432" cy="332" r="9"/>
+              <circle cx="68" cy="332" r="9"/>
+            </g>
+          </svg>
+          <div class="hud">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <span class="rec">REC</span>
+            <span class="cam-id">CAM 01 · 1080p</span>
+            <span class="site">Fès</span>
+            <span class="ts" id="heroClock">--/--/---- --:--:--</span>
+          </div>
+        </div>
+
+        <div class="hero-pick">
+          <a href="#service-cameras" class="hero-pick-card cam">
+            <span class="hero-pick-icon"><i class="fas fa-video"></i></span>
+            <span class="hero-pick-text"><b>Installation de caméras</b><small>Caméras, enregistreur, smartphone</small></span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#service-reseau" class="hero-pick-card net">
+            <span class="hero-pick-icon"><i class="fas fa-network-wired"></i></span>
+            <span class="hero-pick-text"><b>Installation réseau local</b><small>Câbles RJ45, prises, Wi-Fi</small></span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var el = document.getElementById('heroClock');
+      if (!el) return;
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function tick() {
+        var d = new Date();
+        el.textContent = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
 
   <!-- ============================================================
        NOS 2 MÉTIERS
