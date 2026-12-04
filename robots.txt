@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /login.html
+Disallow: /merci.html
 Disallow: /*.sql$
 
 Sitemap: https://webgark.github.io/gark/sitemap.xml
