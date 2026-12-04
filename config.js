@@ -12,7 +12,7 @@ const SUPABASE_CONFIG = {
 // 🌍 INFOS SITE (fallback)
 const SITE_CONFIG = {
   name: 'GARK',
-  phone: '+212 7 83 28 13 79',
+  phone: '+212 7 89 60 66 68',
   email: 'webgark@gmail.com',
   zone: 'Fès et ses environs',
   siret: '',

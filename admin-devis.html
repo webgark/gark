@@ -1881,7 +1881,7 @@ const DevisAdmin = (function () {
 
     doc.setFontSize(7.5);
     doc.setTextColor(...GRAY);
-    doc.text('GARK — webgark@gmail.com — +212 7 83 28 13 79', pageW / 2, pageH - 10, { align: 'center' });
+    doc.text('GARK — webgark@gmail.com — +212 7 89 60 66 68', pageW / 2, pageH - 10, { align: 'center' });
 
     const filename = `Devis_${document.getElementById('devisNumero').value}_${client.nom || 'client'}.pdf`;
     doc.save(filename);
@@ -1910,7 +1910,7 @@ Merci de nous retourner le devis signé avec la mention "Bon pour accord".
 
 Cordialement,
 GARK
-+212 7 83 28 13 79
++212 7 89 60 66 68
 webgark@gmail.com`;
 
     const mailto = `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
