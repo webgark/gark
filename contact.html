@@ -1162,13 +1162,10 @@
           btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
           btn.style.background = 'linear-gradient(135deg, #25d366, #1da851)';
           console.log('✅ Message enregistré dans Supabase');
+          form.reset();
 
-          setTimeout(() => {
-            btn.innerHTML = original;
-            btn.disabled = false;
-            btn.style.background = '';
-            form.reset();
-          }, 3000);
+          // Page de remerciement : explique la suite (appel sous 48h, devis, pas d'acompte)
+          setTimeout(() => { window.location.href = 'merci.html?from=contact'; }, 600);
 
         } catch (err) {
           console.error('❌ Erreur envoi contact :', err);
