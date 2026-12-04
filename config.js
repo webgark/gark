@@ -435,3 +435,54 @@ window.GARK_IMG = {
     });
   }
 };
+
+/* ============================================================
+   📣 D'où vient le visiteur (pour les statistiques de l'admin)
+   - lien avec ?utm_source=… , fbclid (Facebook), gclid (Google)
+   - sinon le site d'où il arrive (facebook.com, instagram.com, google…)
+   - gardé pour la visite (premier site d'arrivée seulement)
+   Rien de personnel : seulement le nom du site.
+   ============================================================ */
+window.GARK_ORIGINE = (function () {
+  var KEY = 'gark-origine';
+  function detect() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var utm = (q.get('utm_source') || '').toLowerCase().trim();
+      if (utm) return utm.replace(/[^a-z0-9._-]/g, '').slice(0, 60);
+      if (q.get('fbclid')) return 'facebook';
+      if (q.get('gclid')) return 'google';
+      if (!document.referrer) return '';
+      var h = new URL(document.referrer).hostname.toLowerCase();
+      if (!h || h === location.hostname) return '';
+      if (/(^|\.)instagram\.com$/.test(h)) return 'instagram';
+      if (/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/.test(h)) return 'facebook';
+      if (/(^|\.)google\./.test(h)) return 'google';
+      if (/(^|\.)(tiktok\.com)$/.test(h)) return 'tiktok';
+      if (/(^|\.)(youtube\.com|youtu\.be)$/.test(h)) return 'youtube';
+      if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(h)) return 'whatsapp';
+      if (/(^|\.)(bing\.com|duckduckgo\.com|yahoo\.com)$/.test(h)) return 'moteur';
+      return h.replace(/^www\./, '').slice(0, 60);
+    } catch (e) { return ''; }
+  }
+  try {
+    if (sessionStorage.getItem(KEY) === null) sessionStorage.setItem(KEY, detect() || 'direct');
+  } catch (e) {}
+  function get() {
+    try { return sessionStorage.getItem(KEY) || 'direct'; } catch (e) { return detect() || 'direct'; }
+  }
+  return {
+    get: get,
+    // Envoie la ligne avec l'origine ; si la base n'a pas encore ces colonnes
+    // (script supabase-admin-suivi.sql pas encore lancé), renvoie sans elles.
+    insert: async function (client, table, row, connuPar) {
+      var extra = { origine: get() };
+      if (connuPar) extra.connu_par = connuPar;
+      var res = await client.from(table).insert([Object.assign({}, row, extra)]);
+      if (res.error && (res.error.code === 'PGRST204' || /connu_par|origine/i.test(res.error.message || ''))) {
+        res = await client.from(table).insert([row]);
+      }
+      return res;
+    }
+  };
+})();

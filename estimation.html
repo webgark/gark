@@ -1508,7 +1508,9 @@
             document.getElementById('estSuccess').classList.add('show');
             return;
           }
-          let { error } = await client.from('devis').insert([Object.assign({}, base, extra)]);
+          let { error } = window.GARK_ORIGINE
+            ? await window.GARK_ORIGINE.insert(client, 'devis', Object.assign({}, base, extra))
+            : await client.from('devis').insert([Object.assign({}, base, extra)]);
           // Si le script supabase-estimation.sql n'a pas encore été lancé : on envoie sans les nouveaux champs
           if (error && (error.code === 'PGRST204' || /column/i.test(error.message || ''))) {
             ({ error } = await client.from('devis').insert([base]));

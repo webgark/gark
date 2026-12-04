@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda · GARK</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preload" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="admin-suivi.js"></script>
+
+  <!-- 🔒 GARDE D'AUTHENTIFICATION -->
+  <script>
+    (function () {
+      'use strict';
+      const LOGIN_PAGE = 'login.html';
+      document.documentElement.style.visibility = 'hidden';
+
+      async function checkAuth() {
+        const client = window.MNA && window.MNA.getClient();
+        if (!client) { window.location.replace(LOGIN_PAGE); return; }
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+          if (error || !session || !session.user) {
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          const { data: profile } = await client
+            .from('profiles').select('role, is_active')
+            .eq('id', session.user.id).maybeSingle();
+
+          if (profile && profile.is_active === false) {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+
+          document.documentElement.style.visibility = '';
+          window.__MNA_AUTH_OK__ = true;
+          window.__MNA_USER__ = session.user;
+          document.dispatchEvent(new Event('mna-auth-ok'));
+        } catch (err) {
+          window.location.replace(LOGIN_PAGE);
+        }
+      }
+      checkAuth();
+    })();
+  </script>
+
+  <style>
+    :root {
+      --navy: #1f2937;
+      --navy-dark: #111827;
+      --navy-deep: #0d1117;
+      --navy-black: #07090c;
+      --teal: #3b82f6;
+      --teal-light: #60a5fa;
+      --gold: #ef4444;
+      --coral: #eb4046;
+      --green: #25d366;
+      --white: #ffffff;
+      --text-light: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(59,130,246,0.2);
+      --font: 'Manrope', system-ui, sans-serif;
+      --font-display: 'Chakra Petch', system-ui, sans-serif;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: var(--font);
+      background: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: var(--font); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deep); }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+    .mna-admin-main { padding: 2rem 1.5rem 8rem; min-height: 100vh; }
+
+    .top-header {
+      max-width: 900px; margin: 0 auto 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+    .brand .logo-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--font-display);
+      font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
+      overflow: hidden;
+      padding: 6px;
+    }
+    .brand .logo-icon img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .brand h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .brand span {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: var(--g-track, 1.5px);
+      text-transform: var(--g-case, uppercase); color: var(--teal-light); display: block;
+    }
+    .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: var(--g-btn-radius, 9999px);
+      font-weight: 700; font-size: 0.85rem;
+      transition: var(--transition); cursor: pointer;
+      border: none; font-family: var(--font); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.3 * var(--g-glow, 1)));
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: var(--g-lift, translateY(-2px));
+      box-shadow: 0 12px 28px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--teal); }
+    .btn-danger {
+      background: rgba(235,64,70,0.15);
+      border: 1px solid rgba(235,64,70,0.4);
+      color: #ff8b8f;
+    }
+    .btn-danger:hover { background: rgba(235,64,70,0.25); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+
+    .connection-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; color: #4ade80;
+    }
+    .connection-badge i { font-size: 0.5rem; }
+    .connection-badge.offline {
+      background: rgba(235,64,70,0.1);
+      border-color: rgba(235,64,70,0.3);
+      color: #ff8b8f;
+    }
+
+    .global-loader {
+      position: fixed; inset: 0;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .global-loader.active { display: flex; }
+    .global-loader .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgb(var(--g-cam-rgb, 59 130 246) / 0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .global-loader p { color: var(--text-light); font-size: 0.9rem; }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .card {
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.3rem;
+    }
+    .card-header h2 i { color: var(--teal-light); }
+    .card-header p { font-size: 0.82rem; color: var(--text-muted); font-weight: 400; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .form-field { margin-bottom: 0; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .social-warning { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #f59e0b; font-size: 0.85rem; }
+    .social-warning[hidden] { display: none; }
+    .form-field label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-light); margin-bottom: 0.4rem;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--white); font-size: 0.88rem;
+      transition: var(--transition); outline: none;
+    }
+    .form-field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1)));
+    }
+    .form-field small {
+      display: block; font-size: 0.7rem;
+      color: var(--text-muted); margin-top: 0.3rem;
+    }
+    .form-field .input-icon-wrap { position: relative; }
+    .form-field .input-icon-wrap i {
+      position: absolute; left: 0.9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal-light); font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .form-field .input-icon-wrap input { padding-left: 2.4rem; }
+
+
+    .form-field textarea, .form-field select {
+      width: 100%; padding: 0.75rem 1rem;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); border: 1px solid var(--border);
+      border-radius: 11px; color: var(--white); font-size: 0.88rem; outline: none;
+      transition: var(--transition);
+    }
+    .form-field textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+    .form-field select option { background: var(--g-k850, #111827); }
+    .form-field textarea:focus, .form-field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1))); }
+    .check-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text-light); cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--teal); }
+    .stars-input { display: flex; gap: 0.3rem; direction: ltr; }
+    .stars-input button { font-size: 1.4rem; color: #475569; padding: 0.1rem; }
+    .stars-input button.on { color: #fbbf24; }
+    .form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+    .info-box { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgb(var(--g-cam-rgb, 59 130 246) / 0.08); border: 1px solid var(--border); color: var(--text-light); font-size: 0.82rem; }
+    .avis-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .avis-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;
+      padding: 1rem 1.1rem; border-radius: 14px;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); border: 1px solid var(--border);
+    }
+    .avis-item.hidden-avis { opacity: 0.6; border-style: dashed; }
+    .avis-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .avis-meta strong { color: var(--white); font-size: 0.92rem; }
+    .avis-stars { color: #fbbf24; letter-spacing: 1px; }
+    .avis-text { font-size: 0.86rem; color: var(--text-light); white-space: pre-wrap; word-break: break-word; }
+    .pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .pill.on { background: rgba(37,211,102,0.15); color: #4ade80; }
+    .pill.off { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+    .pill.svc { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.15); color: var(--teal-light); }
+    .avis-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+    .empty { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-size: 0.9rem; }
+    @media (max-width: 700px) { .avis-item { grid-template-columns: 1fr; } .avis-actions { justify-content: flex-start; } }
+
+    /* SAVE BAR */
+    .save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      z-index: 100;
+      display: flex; justify-content: center; gap: 0.7rem;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+    }
+    .save-bar .btn { padding: 0.9rem 2rem; font-size: 0.9rem; }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed; bottom: 5.5rem; right: 1.5rem;
+      z-index: 10000;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: var(--white); font-size: 0.85rem; font-weight: 500;
+      min-width: 260px; max-width: 380px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 0.7rem;
+      animation: toastIn 0.3s ease;
+      backdrop-filter: blur(20px);
+      pointer-events: auto;
+    }
+    @keyframes toastIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--coral); }
+    .toast.warning { border-left-color: var(--gold); }
+    .toast.info { border-left-color: var(--teal); }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--coral); }
+    .toast.warning i { color: var(--gold); }
+    .toast.info i { color: var(--teal-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .mna-admin-main { padding: 5.5rem 1.2rem 9rem; }
+      .save-bar { padding: 0.85rem 1rem; }
+      .save-bar .btn { padding: 0.75rem 1.2rem; font-size: 0.82rem; }
+    }
+    @media (max-width: 700px) {
+      .mna-admin-main { padding: 5rem 1rem 10rem; }
+      .top-header { flex-direction: column; align-items: flex-start; }
+      .header-actions { width: 100%; }
+      .card { padding: 1.5rem 1.2rem; border-radius: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .save-bar { flex-direction: column-reverse; }
+      .save-bar .btn { width: 100%; }
+      .toast-container { right: 0.8rem; left: 0.8rem; bottom: 8rem; }
+      .toast { max-width: 100%; min-width: 0; }
+    }
+
+    .container { max-width: 1100px; }
+    .top-header { max-width: 1100px; }
+    .cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .cal-nav h3 { font-family: var(--font-display); font-size: 1.1rem; text-transform: capitalize; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-head { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-align: center; padding: 0.3rem 0; }
+    .cal-day { min-height: 92px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.14); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.35); padding: 0.3rem; display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-width: 0; }
+    .cal-day:hover { border-color: var(--teal); }
+    .cal-day.out { opacity: 0.35; }
+    .cal-day.today { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+    .cal-day .d { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+    .ev { display: block; font-size: 0.68rem; line-height: 1.25; padding: 2px 5px; border-radius: 5px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; border: 0; text-align: left; width: 100%; font-family: inherit; }
+    .ev.installation { background: #2563eb; }
+    .ev.visite { background: #7c3aed; }
+    .ev.autre { background: #475569; }
+    .ev.fait { opacity: 0.5; text-decoration: line-through; }
+    .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-light); margin-top: 0.8rem; }
+    .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+    @media (max-width: 700px) { .cal-day { min-height: 58px; } .ev { font-size: 0; padding: 0; height: 6px; } .cal-head { font-size: 0.62rem; } }
+    .up-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .up-item { display: grid; grid-template-columns: 92px 1fr auto; gap: 1rem; align-items: start; padding: 0.9rem 1rem; border-radius: 14px; background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); border: 1px solid var(--border); }
+    .up-item.fait { opacity: 0.55; }
+    .up-date { font-family: var(--font-display); font-weight: 800; line-height: 1.15; }
+    .up-date small { display: block; font-family: var(--font); font-weight: 600; color: var(--text-muted); font-size: 0.75rem; }
+    .up-main strong { font-size: 0.95rem; }
+    .up-main .meta { font-size: 0.8rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.25rem; }
+    .up-main .meta a { color: var(--teal-light); }
+    .up-main .notes { font-size: 0.8rem; color: var(--text-light); margin-top: 0.35rem; white-space: pre-wrap; }
+    .up-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 700px) { .up-item { grid-template-columns: 1fr; } .up-actions { justify-content: flex-start; } }
+    .pill.installation { background: rgba(37,99,235,0.2); color: #93c5fd; }
+    .pill.visite { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+    .pill.autre { background: rgba(71,85,105,0.3); color: #cbd5e1; }
+    .tabs { display: flex; gap: 0.4rem; }
+
+  </style>
+  <link rel="stylesheet" href="admin-theme.css">
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader">
+  <div class="spinner"></div>
+  <p>Chargement…</p>
+</div>
+
+<div class="container">
+
+  <div class="top-header">
+    <div class="brand">
+      <div class="logo-icon"><span>GK</span></div>
+      <div>
+        <h1>GARK</h1>
+        <span>Admin · Agenda</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="connection-badge" id="connectionBadge">
+        <i class="fas fa-circle"></i>
+        <span>Supabase</span>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="AgendaAdmin.newEvent()">
+        <i class="fas fa-plus"></i> <span>Ajouter</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" onclick="AgendaAdmin.load()">
+        <i class="fas fa-sync-alt"></i> <span>Recharger</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="social-warning" id="tableWarning" hidden>
+    <i class="fas fa-exclamation-triangle"></i>
+    La table <b>agenda</b> n'existe pas encore : exécutez <b>supabase-admin-suivi.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+  </div>
+
+  <!-- FORMULAIRE -->
+  <div class="card" id="formCard" hidden>
+    <div class="card-header">
+      <h2><i class="fas fa-calendar-plus"></i> <span id="formTitle">Nouveau rendez-vous</span></h2>
+      <p>Visite gratuite ou installation. Le client et le lieu sont repris de la demande de devis si vous en choisissez une.</p>
+    </div>
+    <form id="evForm" autocomplete="off">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="fDevis">Demande de devis liée</label>
+          <select id="fDevis"><option value="">— Aucune —</option></select>
+        </div>
+        <div class="form-field">
+          <label for="fType">Type</label>
+          <select id="fType">
+            <option value="installation">Installation</option>
+            <option value="visite">Visite (relevé sur place)</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fClient">Client *</label>
+          <input type="text" id="fClient" maxlength="120" required>
+        </div>
+        <div class="form-field">
+          <label for="fTel">Téléphone</label>
+          <input type="tel" id="fTel" maxlength="30">
+        </div>
+        <div class="form-field">
+          <label for="fLieu">Lieu (adresse, quartier)</label>
+          <input type="text" id="fLieu" maxlength="200" placeholder="Ex : Saïss, rue …">
+        </div>
+        <div class="form-field">
+          <label for="fDebut">Date et heure *</label>
+          <input type="datetime-local" id="fDebut" required>
+        </div>
+        <div class="form-field">
+          <label for="fDuree">Durée prévue (heures)</label>
+          <input type="number" id="fDuree" min="0.5" max="72" step="0.5" value="2">
+        </div>
+        <div class="form-field full">
+          <label for="fNotes">Notes</label>
+          <textarea id="fNotes" maxlength="2000" style="min-height:80px;" placeholder="Matériel à vérifier, accès, contact sur place…"></textarea>
+        </div>
+        <div class="form-field" style="display:flex;align-items:center;">
+          <label class="check-row"><input type="checkbox" id="fFait"> Fait</label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> <span>Enregistrer</span></button>
+        <button type="button" class="btn btn-secondary" id="cancelBtn"><i class="fas fa-times"></i> <span>Annuler</span></button>
+        <button type="button" class="btn btn-danger" id="deleteBtn" hidden><i class="fas fa-trash"></i> <span>Supprimer</span></button>
+      </div>
+    </form>
+  </div>
+
+  <!-- CALENDRIER -->
+  <div class="card">
+    <div class="cal-nav">
+      <button class="btn btn-secondary btn-sm" id="prevMonth" aria-label="Mois précédent"><i class="fas fa-chevron-left"></i></button>
+      <h3 id="monthTitle"></h3>
+      <div class="tabs">
+        <button class="btn btn-secondary btn-sm" id="todayBtn">Aujourd'hui</button>
+        <button class="btn btn-secondary btn-sm" id="nextMonth" aria-label="Mois suivant"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="legend">
+      <span style="--c:#2563eb">Installation</span>
+      <span style="--c:#7c3aed">Visite</span>
+      <span style="--c:#475569">Autre</span>
+    </div>
+  </div>
+
+  <!-- À VENIR -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-list"></i> À venir <span id="upCount" style="color:var(--text-muted);font-size:0.85rem;"></span></h2>
+      <p>Les rendez-vous des prochains jours, du plus proche au plus lointain. Cliquez sur un jour du calendrier pour en ajouter un.</p>
+    </div>
+    <div class="up-list" id="upList"><div class="empty">Chargement…</div></div>
+  </div>
+
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const AgendaAdmin = (function () {
+  'use strict';
+  const supabase = window.MNA && window.MNA.getClient();
+  const S = window.GARK_SUIVI, ui = S.ui, esc = S.esc;
+  const TYPES = { installation: 'Installation', visite: 'Visite', autre: 'Autre' };
+  const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  let rows = [], devis = [], editingId = null;
+  let cursor = new Date(); cursor.setDate(1);
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const dayKey = (d) => { const x = new Date(d); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
+  const hhmm = (d) => { const x = new Date(d); return pad(x.getHours()) + ':' + pad(x.getMinutes()); };
+  const toLocalInput = (d) => { const x = new Date(d); return dayKey(x) + 'T' + hhmm(x); };
+  const mapsUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+  function renderCalendar() {
+    const y = cursor.getFullYear(), m = cursor.getMonth();
+    document.getElementById('monthTitle').textContent = cursor.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    const first = new Date(y, m, 1);
+    const start = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
+    const today = dayKey(new Date());
+    const byDay = {};
+    rows.forEach(r => { (byDay[dayKey(r.debut)] = byDay[dayKey(r.debut)] || []).push(r); });
+    let html = JOURS.map(j => `<div class="cal-head">${j}</div>`).join('');
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      if (i === 35 && d.getMonth() !== m) break;
+      const k = dayKey(d);
+      const evs = (byDay[k] || []).sort((a, b) => new Date(a.debut) - new Date(b.debut));
+      html += `<div class="cal-day${d.getMonth() !== m ? ' out' : ''}${k === today ? ' today' : ''}" data-day="${k}">
+        <span class="d">${d.getDate()}</span>
+        ${evs.map(e => `<button type="button" class="ev ${esc(e.type)}${e.fait ? ' fait' : ''}" data-id="${esc(e.id)}" title="${esc(hhmm(e.debut) + ' · ' + TYPES[e.type] + ' · ' + e.client + (e.lieu ? ' · ' + e.lieu : ''))}">${esc(hhmm(e.debut) + ' ' + e.client)}</button>`).join('')}
+      </div>`;
+    }
+    document.getElementById('calGrid').innerHTML = html;
+  }
+
+  function renderUpcoming() {
+    const from = new Date(); from.setHours(0, 0, 0, 0);
+    const list = rows.filter(r => new Date(r.debut) >= from).sort((a, b) => new Date(a.debut) - new Date(b.debut));
+    document.getElementById('upCount').textContent = list.length ? '(' + list.length + ')' : '';
+    const el = document.getElementById('upList');
+    if (!list.length) { el.innerHTML = '<div class="empty">Aucun rendez-vous à venir.</div>'; return; }
+    el.innerHTML = list.map(r => {
+      const d = new Date(r.debut);
+      return `<div class="up-item${r.fait ? ' fait' : ''}">
+        <div class="up-date">${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}<small>${hhmm(d)} · ${esc(String(r.duree_h).replace('.', ','))} h</small></div>
+        <div class="up-main">
+          <span class="pill ${esc(r.type)}">${esc(TYPES[r.type] || r.type)}</span>${r.fait ? ' <span class="pill on">Fait</span>' : ''}
+          <div style="margin-top:0.3rem;"><strong>${esc(r.client)}</strong></div>
+          <div class="meta">
+            ${r.telephone ? `<a href="tel:${esc(r.telephone)}"><i class="fas fa-phone"></i> ${esc(r.telephone)}</a>` : ''}
+            ${r.lieu ? `<a href="${esc(mapsUrl(r.lieu))}" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt"></i> ${esc(r.lieu)}</a>` : ''}
+            ${r.devis_id ? `<a href="admin-devis.html?open=${encodeURIComponent(r.devis_id)}"><i class="fas fa-file-signature"></i> Voir la demande</a>` : ''}
+          </div>
+          ${r.notes ? `<div class="notes">${esc(r.notes)}</div>` : ''}
+        </div>
+        <div class="up-actions">
+          <button class="btn btn-secondary btn-sm" data-act="fait" data-id="${esc(r.id)}"><i class="fas fa-check"></i> ${r.fait ? 'Pas fait' : 'Fait'}</button>
+          <button class="btn btn-secondary btn-sm" data-act="edit" data-id="${esc(r.id)}"><i class="fas fa-pen"></i> Modifier</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function render() { renderCalendar(); renderUpcoming(); }
+
+  function fillDevisSelect() {
+    const sel = document.getElementById('fDevis');
+    const open = devis.filter(d => !['perdu', 'termine'].includes(S.etapeOf(d)));
+    sel.innerHTML = '<option value="">— Aucune —</option>' + open.map(d =>
+      `<option value="${esc(d.id)}">${esc(((d.prenom || '') + ' ' + (d.nom || '')).trim() || 'Sans nom')} · ${esc(d.commune || '')} · ${esc(new Date(d.created_at).toLocaleDateString('fr-FR'))}</option>`).join('');
+  }
+
+  function showForm(r, preset) {
+    editingId = r ? r.id : null;
+    document.getElementById('formCard').hidden = false;
+    document.getElementById('formTitle').textContent = r ? 'Modifier le rendez-vous' : 'Nouveau rendez-vous';
+    document.getElementById('deleteBtn').hidden = !r;
+    const v = r || Object.assign({ type: 'installation', client: '', telephone: '', lieu: '', duree_h: 2, notes: '', fait: false, devis_id: '' }, preset || {});
+    if (v.devis_id && !devis.some(d => d.id === v.devis_id)) v.devis_id = '';
+    document.getElementById('fDevis').value = v.devis_id || '';
+    document.getElementById('fType').value = v.type;
+    document.getElementById('fClient').value = v.client || '';
+    document.getElementById('fTel').value = v.telephone || '';
+    document.getElementById('fLieu').value = v.lieu || '';
+    document.getElementById('fDebut').value = v.debut ? toLocalInput(v.debut) : '';
+    document.getElementById('fDuree').value = v.duree_h || 2;
+    document.getElementById('fNotes').value = v.notes || '';
+    document.getElementById('fFait').checked = !!v.fait;
+    document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function hideForm() { editingId = null; document.getElementById('formCard').hidden = true; }
+
+  function fromDevis(id) {
+    const d = devis.find(x => x.id === id);
+    if (!d) return {};
+    return {
+      devis_id: d.id,
+      client: ((d.prenom || '') + ' ' + (d.nom || '')).trim(),
+      telephone: d.telephone || '',
+      lieu: [d.adresse, d.commune].filter(Boolean).join(', '),
+      type: ['nouveau', 'appele'].includes(S.etapeOf(d)) ? 'visite' : 'installation'
+    };
+  }
+
+  async function save(e) {
+    e.preventDefault();
+    const debut = document.getElementById('fDebut').value;
+    const client = document.getElementById('fClient').value.trim();
+    if (!client || !debut) { ui.toast('Client et date obligatoires', 'warning'); return; }
+    const payload = {
+      devis_id: document.getElementById('fDevis').value || null,
+      type: document.getElementById('fType').value,
+      client,
+      telephone: document.getElementById('fTel').value.trim(),
+      lieu: document.getElementById('fLieu').value.trim(),
+      debut: new Date(debut).toISOString(),
+      duree_h: parseFloat(document.getElementById('fDuree').value) || 2,
+      notes: document.getElementById('fNotes').value.trim(),
+      fait: document.getElementById('fFait').checked
+    };
+    ui.loader(true);
+    try {
+      const { error } = editingId
+        ? await supabase.from('agenda').update(payload).eq('id', editingId)
+        : await supabase.from('agenda').insert([payload]);
+      if (error) throw error;
+      // Suivi : une visite planifiée fait passer la demande à l'étape « Visite »
+      if (payload.devis_id && payload.type === 'visite') {
+        const d = devis.find(x => x.id === payload.devis_id);
+        if (d && ['nouveau', 'appele'].includes(S.etapeOf(d))) {
+          await supabase.from('devis').update({ etape: 'visite', etape_maj: new Date().toISOString() }).eq('id', d.id);
+        }
+      }
+      ui.toast(editingId ? 'Rendez-vous modifié ✓' : 'Rendez-vous ajouté ✓');
+      cursor = new Date(payload.debut); cursor.setDate(1);
+      hideForm();
+      await load();
+    } catch (err) { console.error(err); ui.toast(ui.errMsg(err), 'error'); }
+    finally { ui.loader(false); }
+  }
+
+  async function removeCurrent() {
+    const r = rows.find(x => x.id === editingId);
+    if (!r || !confirm('Supprimer le rendez-vous de ' + r.client + ' ?')) return;
+    ui.loader(true);
+    try {
+      const { error } = await supabase.from('agenda').delete().eq('id', r.id);
+      if (error) throw error;
+      ui.toast('Rendez-vous supprimé');
+      hideForm();
+      await load();
+    } catch (err) { ui.toast(ui.errMsg(err), 'error'); }
+    finally { ui.loader(false); }
+  }
+
+  async function toggleFait(id) {
+    const r = rows.find(x => x.id === id);
+    if (!r) return;
+    const { error } = await supabase.from('agenda').update({ fait: !r.fait }).eq('id', id);
+    if (error) { ui.toast(ui.errMsg(error), 'error'); return; }
+    r.fait = !r.fait;
+    render();
+  }
+
+  async function load() {
+    ui.loader(true);
+    try {
+      const [a, b] = await Promise.all([
+        supabase.from('agenda').select('*').order('debut', { ascending: true }),
+        supabase.from('devis').select('*').order('created_at', { ascending: false }).limit(300)
+      ]);
+      if (b.error) throw b.error;
+      devis = b.data || [];
+      fillDevisSelect();
+      if (a.error) {
+        if (ui.missingSql(a.error)) { document.getElementById('tableWarning').hidden = false; rows = []; }
+        else throw a.error;
+      } else {
+        document.getElementById('tableWarning').hidden = true;
+        rows = a.data || [];
+      }
+      ui.connection(true);
+      render();
+    } catch (err) {
+      console.error(err);
+      ui.connection(false);
+      ui.toast(ui.errMsg(err), 'error');
+    } finally { ui.loader(false); }
+  }
+
+  function newEvent(dayStr) {
+    const preset = {};
+    if (dayStr) preset.debut = new Date(dayStr + 'T09:00');
+    showForm(null, preset);
+  }
+
+  async function boot() {
+    document.getElementById('evForm').addEventListener('submit', save);
+    document.getElementById('cancelBtn').addEventListener('click', hideForm);
+    document.getElementById('deleteBtn').addEventListener('click', removeCurrent);
+    document.getElementById('fDevis').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const p = fromDevis(e.target.value);
+      if (!document.getElementById('fClient').value) document.getElementById('fClient').value = p.client || '';
+      if (!document.getElementById('fTel').value) document.getElementById('fTel').value = p.telephone || '';
+      if (!document.getElementById('fLieu').value) document.getElementById('fLieu').value = p.lieu || '';
+    });
+    document.getElementById('prevMonth').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() - 1); renderCalendar(); });
+    document.getElementById('nextMonth').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() + 1); renderCalendar(); });
+    document.getElementById('todayBtn').addEventListener('click', () => { cursor = new Date(); cursor.setDate(1); renderCalendar(); });
+    document.getElementById('calGrid').addEventListener('click', (e) => {
+      const ev = e.target.closest('.ev');
+      if (ev) { const r = rows.find(x => x.id === ev.dataset.id); if (r) showForm(r); return; }
+      const day = e.target.closest('.cal-day');
+      if (day) newEvent(day.dataset.day);
+    });
+    document.getElementById('upList').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'edit') { const r = rows.find(x => x.id === b.dataset.id); if (r) showForm(r); }
+      else toggleFait(b.dataset.id);
+    });
+    await load();
+    // Ouverture depuis une demande de devis (admin-agenda.html?devis=<id>)
+    const id = new URLSearchParams(location.search).get('devis');
+    if (id) {
+      history.replaceState(null, '', location.pathname);
+      showForm(null, fromDevis(id));
+    }
+  }
+  return { boot, load, newEvent: () => newEvent() };
+})();
+window.GARK_SUIVI.ui.onAuth(AgendaAdmin.boot);
+</script>
+
+<script src="admin-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Textes du site · GARK</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preload" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="admin-suivi.js"></script>
+  <script>window.GARK_I18N_DATA_ONLY = true;</script>
+  <script src="i18n.js"></script>
+
+  <!-- 🔒 GARDE D'AUTHENTIFICATION -->
+  <script>
+    (function () {
+      'use strict';
+      const LOGIN_PAGE = 'login.html';
+      document.documentElement.style.visibility = 'hidden';
+
+      async function checkAuth() {
+        const client = window.MNA && window.MNA.getClient();
+        if (!client) { window.location.replace(LOGIN_PAGE); return; }
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+          if (error || !session || !session.user) {
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          const { data: profile } = await client
+            .from('profiles').select('role, is_active')
+            .eq('id', session.user.id).maybeSingle();
+
+          if (profile && profile.is_active === false) {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+
+          document.documentElement.style.visibility = '';
+          window.__MNA_AUTH_OK__ = true;
+          window.__MNA_USER__ = session.user;
+          document.dispatchEvent(new Event('mna-auth-ok'));
+        } catch (err) {
+          window.location.replace(LOGIN_PAGE);
+        }
+      }
+      checkAuth();
+    })();
+  </script>
+
+  <style>
+    :root {
+      --navy: #1f2937;
+      --navy-dark: #111827;
+      --navy-deep: #0d1117;
+      --navy-black: #07090c;
+      --teal: #3b82f6;
+      --teal-light: #60a5fa;
+      --gold: #ef4444;
+      --coral: #eb4046;
+      --green: #25d366;
+      --white: #ffffff;
+      --text-light: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(59,130,246,0.2);
+      --font: 'Manrope', system-ui, sans-serif;
+      --font-display: 'Chakra Petch', system-ui, sans-serif;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: var(--font);
+      background: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: var(--font); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deep); }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+    .mna-admin-main { padding: 2rem 1.5rem 8rem; min-height: 100vh; }
+
+    .top-header {
+      max-width: 900px; margin: 0 auto 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+    .brand .logo-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--font-display);
+      font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
+      overflow: hidden;
+      padding: 6px;
+    }
+    .brand .logo-icon img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .brand h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .brand span {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: var(--g-track, 1.5px);
+      text-transform: var(--g-case, uppercase); color: var(--teal-light); display: block;
+    }
+    .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: var(--g-btn-radius, 9999px);
+      font-weight: 700; font-size: 0.85rem;
+      transition: var(--transition); cursor: pointer;
+      border: none; font-family: var(--font); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.3 * var(--g-glow, 1)));
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: var(--g-lift, translateY(-2px));
+      box-shadow: 0 12px 28px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--teal); }
+    .btn-danger {
+      background: rgba(235,64,70,0.15);
+      border: 1px solid rgba(235,64,70,0.4);
+      color: #ff8b8f;
+    }
+    .btn-danger:hover { background: rgba(235,64,70,0.25); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+
+    .connection-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; color: #4ade80;
+    }
+    .connection-badge i { font-size: 0.5rem; }
+    .connection-badge.offline {
+      background: rgba(235,64,70,0.1);
+      border-color: rgba(235,64,70,0.3);
+      color: #ff8b8f;
+    }
+
+    .global-loader {
+      position: fixed; inset: 0;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .global-loader.active { display: flex; }
+    .global-loader .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgb(var(--g-cam-rgb, 59 130 246) / 0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .global-loader p { color: var(--text-light); font-size: 0.9rem; }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .card {
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.3rem;
+    }
+    .card-header h2 i { color: var(--teal-light); }
+    .card-header p { font-size: 0.82rem; color: var(--text-muted); font-weight: 400; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .form-field { margin-bottom: 0; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .social-warning { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #f59e0b; font-size: 0.85rem; }
+    .social-warning[hidden] { display: none; }
+    .form-field label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-light); margin-bottom: 0.4rem;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--white); font-size: 0.88rem;
+      transition: var(--transition); outline: none;
+    }
+    .form-field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1)));
+    }
+    .form-field small {
+      display: block; font-size: 0.7rem;
+      color: var(--text-muted); margin-top: 0.3rem;
+    }
+    .form-field .input-icon-wrap { position: relative; }
+    .form-field .input-icon-wrap i {
+      position: absolute; left: 0.9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal-light); font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .form-field .input-icon-wrap input { padding-left: 2.4rem; }
+
+
+    .form-field textarea, .form-field select {
+      width: 100%; padding: 0.75rem 1rem;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); border: 1px solid var(--border);
+      border-radius: 11px; color: var(--white); font-size: 0.88rem; outline: none;
+      transition: var(--transition);
+    }
+    .form-field textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+    .form-field select option { background: var(--g-k850, #111827); }
+    .form-field textarea:focus, .form-field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1))); }
+    .check-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text-light); cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--teal); }
+    .stars-input { display: flex; gap: 0.3rem; direction: ltr; }
+    .stars-input button { font-size: 1.4rem; color: #475569; padding: 0.1rem; }
+    .stars-input button.on { color: #fbbf24; }
+    .form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+    .info-box { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgb(var(--g-cam-rgb, 59 130 246) / 0.08); border: 1px solid var(--border); color: var(--text-light); font-size: 0.82rem; }
+    .avis-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .avis-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;
+      padding: 1rem 1.1rem; border-radius: 14px;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); border: 1px solid var(--border);
+    }
+    .avis-item.hidden-avis { opacity: 0.6; border-style: dashed; }
+    .avis-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .avis-meta strong { color: var(--white); font-size: 0.92rem; }
+    .avis-stars { color: #fbbf24; letter-spacing: 1px; }
+    .avis-text { font-size: 0.86rem; color: var(--text-light); white-space: pre-wrap; word-break: break-word; }
+    .pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .pill.on { background: rgba(37,211,102,0.15); color: #4ade80; }
+    .pill.off { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+    .pill.svc { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.15); color: var(--teal-light); }
+    .avis-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+    .empty { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-size: 0.9rem; }
+    @media (max-width: 700px) { .avis-item { grid-template-columns: 1fr; } .avis-actions { justify-content: flex-start; } }
+
+    /* SAVE BAR */
+    .save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      z-index: 100;
+      display: flex; justify-content: center; gap: 0.7rem;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+    }
+    .save-bar .btn { padding: 0.9rem 2rem; font-size: 0.9rem; }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed; bottom: 5.5rem; right: 1.5rem;
+      z-index: 10000;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: var(--white); font-size: 0.85rem; font-weight: 500;
+      min-width: 260px; max-width: 380px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 0.7rem;
+      animation: toastIn 0.3s ease;
+      backdrop-filter: blur(20px);
+      pointer-events: auto;
+    }
+    @keyframes toastIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--coral); }
+    .toast.warning { border-left-color: var(--gold); }
+    .toast.info { border-left-color: var(--teal); }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--coral); }
+    .toast.warning i { color: var(--gold); }
+    .toast.info i { color: var(--teal-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .mna-admin-main { padding: 5.5rem 1.2rem 9rem; }
+      .save-bar { padding: 0.85rem 1rem; }
+      .save-bar .btn { padding: 0.75rem 1.2rem; font-size: 0.82rem; }
+    }
+    @media (max-width: 700px) {
+      .mna-admin-main { padding: 5rem 1rem 10rem; }
+      .top-header { flex-direction: column; align-items: flex-start; }
+      .header-actions { width: 100%; }
+      .card { padding: 1.5rem 1.2rem; border-radius: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .save-bar { flex-direction: column-reverse; }
+      .save-bar .btn { width: 100%; }
+      .toast-container { right: 0.8rem; left: 0.8rem; bottom: 8rem; }
+      .toast { max-width: 100%; min-width: 0; }
+    }
+
+    .container { max-width: 1000px; }
+    .top-header { max-width: 1000px; }
+    .search-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .search-row input[type=search] { flex: 1; min-width: 220px; padding: 0.75rem 1rem; background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); border: 1px solid var(--border); border-radius: 11px; color: var(--white); font: inherit; font-size: 0.88rem; outline: none; }
+    .search-row input[type=search]:focus { border-color: var(--teal); }
+    .tx-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .tx-item { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; align-items: center; padding: 0.75rem 1rem; border-radius: 12px; background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); border: 1px solid var(--border); }
+    .tx-item.changed { border-color: rgba(37,211,102,0.45); }
+    .tx-fr { font-size: 0.86rem; color: var(--white); word-break: break-word; }
+    .tx-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.2rem; word-break: break-word; }
+    .tx-sub[dir=rtl] { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+    .editor .form-field textarea { min-height: 90px; }
+    .editor textarea[dir=rtl] { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 0.95rem; }
+    .key-box { padding: 0.7rem 0.9rem; border-radius: 10px; background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); border: 1px dashed var(--border); font-size: 0.82rem; color: var(--text-light); word-break: break-word; }
+    .more { text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 0.6rem; }
+
+  </style>
+  <link rel="stylesheet" href="admin-theme.css">
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader">
+  <div class="spinner"></div>
+  <p>Chargement…</p>
+</div>
+
+<div class="container">
+
+  <div class="top-header">
+    <div class="brand">
+      <div class="logo-icon"><span>GK</span></div>
+      <div>
+        <h1>GARK</h1>
+        <span>Admin · Textes du site</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="connection-badge" id="connectionBadge">
+        <i class="fas fa-circle"></i>
+        <span>Supabase</span>
+      </div>
+      <a href="index.html" target="_blank" class="btn btn-secondary btn-sm"><i class="fas fa-external-link-alt"></i> <span>Voir le site</span></a>
+    </div>
+  </div>
+
+  <div class="social-warning" id="tableWarning" hidden>
+    <i class="fas fa-exclamation-triangle"></i>
+    La table <b>site_textes</b> n'existe pas encore : exécutez <b>supabase-admin-suivi.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+  </div>
+
+  <!-- ÉDITEUR -->
+  <div class="card editor" id="editorCard" hidden>
+    <div class="card-header">
+      <h2><i class="fas fa-language"></i> Modifier un texte</h2>
+      <p>Texte d'origine (tel qu'il est dans la page) :</p>
+    </div>
+    <div class="key-box" id="eKey"></div>
+    <form id="eForm" style="margin-top:1.2rem;">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="eFr">Français</label>
+          <textarea id="eFr" maxlength="3000" dir="ltr"></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="eAr">العربية</label>
+          <textarea id="eAr" maxlength="3000" dir="rtl" lang="ar"></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="eEn">English</label>
+          <textarea id="eEn" maxlength="3000" dir="ltr" lang="en"></textarea>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top:1rem;">
+        Écrivez du texte simple (pas de HTML). Les visiteurs voient le changement en moins de 10 minutes.
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <span>Enregistrer</span></button>
+        <button type="button" class="btn btn-secondary" id="eCancel"><i class="fas fa-times"></i> <span>Fermer</span></button>
+        <button type="button" class="btn btn-danger" id="eReset" hidden><i class="fas fa-undo"></i> <span>Remettre le texte d'origine</span></button>
+      </div>
+    </form>
+  </div>
+
+  <!-- LISTE -->
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-font"></i> Textes du site</h2>
+      <p>Cherchez un titre, une question de la FAQ, un bouton… dans n'importe quelle langue, puis cliquez sur « Modifier ». Les textes modifiés sont en vert.</p>
+    </div>
+    <div class="search-row">
+      <input type="search" id="q" placeholder="Rechercher un texte (ex : Devis gratuit, الضمان, warranty…)">
+      <label class="check-row"><input type="checkbox" id="onlyChanged"> Modifiés seulement</label>
+    </div>
+    <div class="tx-list" id="list"><div class="empty">Chargement…</div></div>
+    <details style="margin-top:1.2rem;">
+      <summary style="cursor:pointer;color:var(--teal-light);font-size:0.85rem;">Le texte n'est pas dans la liste ?</summary>
+      <div class="form-field" style="margin-top:0.8rem;">
+        <label for="newKey">Copiez ici le texte français exact, tel qu'il s'affiche sur le site</label>
+        <textarea id="newKey" maxlength="3000" style="min-height:70px;"></textarea>
+        <button type="button" class="btn btn-secondary btn-sm" id="newKeyBtn" style="margin-top:0.6rem;"><i class="fas fa-plus"></i> Modifier ce texte</button>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const TextesAdmin = (function () {
+  'use strict';
+  const supabase = window.MNA && window.MNA.getClient();
+  const S = window.GARK_SUIVI, ui = S.ui, esc = S.esc;
+  const DICT = window.GARK_I18N_DICT || {};
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const LIMIT = 60;
+  let ovr = {};          // cle -> { fr, ar, en }
+  let current = null;    // clé en cours de modification
+
+  // On ne propose pas les titres d'onglet et textes techniques très courts
+  const KEYS = Object.keys(DICT).filter(k => k.length > 1 && !/^[\d\s.,:+\-()%/]+$/.test(k));
+
+  function defaults(k) {
+    const e = DICT[k] || [];
+    return { fr: k, ar: e[0] || '', en: e[1] || '' };
+  }
+  function shown(k) {
+    const d = defaults(k), o = ovr[k] || {};
+    return { fr: o.fr || d.fr, ar: o.ar || d.ar, en: o.en || d.en };
+  }
+
+  function renderList() {
+    const q = norm(document.getElementById('q').value).toLowerCase();
+    const only = document.getElementById('onlyChanged').checked;
+    let keys = KEYS.concat(Object.keys(ovr).filter(k => !DICT[k]));
+    if (only) keys = keys.filter(k => ovr[k]);
+    if (q) keys = keys.filter(k => {
+      const v = shown(k);
+      return (k + ' ' + v.fr + ' ' + v.ar + ' ' + v.en).toLowerCase().includes(q);
+    });
+    const el = document.getElementById('list');
+    if (!q && !only) {
+      el.innerHTML = `<div class="empty">Tapez un mot pour chercher parmi ${KEYS.length} textes${Object.keys(ovr).length ? ', ou cochez « Modifiés seulement » (' + Object.keys(ovr).length + ')' : ''}.</div>`;
+      return;
+    }
+    if (!keys.length) { el.innerHTML = '<div class="empty">Aucun texte trouvé.</div>'; return; }
+    el.innerHTML = keys.slice(0, LIMIT).map((k, i) => {
+      const v = shown(k);
+      return `<div class="tx-item${ovr[k] ? ' changed' : ''}">
+        <div>
+          <div class="tx-fr">${esc(v.fr)}</div>
+          ${v.ar ? `<div class="tx-sub" dir="rtl" lang="ar">${esc(v.ar)}</div>` : ''}
+          ${v.en ? `<div class="tx-sub" lang="en">${esc(v.en)}</div>` : ''}
+        </div>
+        <button class="btn btn-secondary btn-sm" data-k="${i}"><i class="fas fa-pen"></i> Modifier</button>
+      </div>`;
+    }).join('') + (keys.length > LIMIT ? `<div class="more">${keys.length - LIMIT} autres résultats : précisez la recherche.</div>` : '');
+    el._keys = keys;
+  }
+
+  function edit(k) {
+    current = k;
+    const v = shown(k);
+    document.getElementById('eKey').textContent = k;
+    document.getElementById('eFr').value = v.fr;
+    document.getElementById('eAr').value = v.ar;
+    document.getElementById('eEn').value = v.en;
+    document.getElementById('eReset').hidden = !ovr[k];
+    document.getElementById('editorCard').hidden = false;
+    document.getElementById('editorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function closeEditor() { current = null; document.getElementById('editorCard').hidden = true; }
+
+  function clearSiteCache() { try { localStorage.removeItem('gark-textes-v1'); } catch (e) {} }
+
+  async function save(e) {
+    e.preventDefault();
+    if (!current) return;
+    const d = defaults(current);
+    // On garde seulement ce qui change : le reste suit les traductions du site
+    const val = (id, def) => { const v = document.getElementById(id).value.trim(); return norm(v) === norm(def) ? '' : v; };
+    const row = { cle: current, fr: val('eFr', d.fr), ar: val('eAr', d.ar), en: val('eEn', d.en), updated_at: new Date().toISOString() };
+    ui.loader(true);
+    try {
+      let error;
+      if (!row.fr && !row.ar && !row.en) {
+        ({ error } = await supabase.from('site_textes').delete().eq('cle', current));
+        if (!error) delete ovr[current];
+      } else {
+        ({ error } = await supabase.from('site_textes').upsert(row, { onConflict: 'cle' }));
+        if (!error) ovr[current] = { fr: row.fr, ar: row.ar, en: row.en };
+      }
+      if (error) throw error;
+      clearSiteCache();
+      ui.toast('Texte enregistré ✓');
+      closeEditor();
+      renderList();
+    } catch (err) {
+      console.error(err);
+      ui.toast(ui.missingSql(err) ? 'Exécutez d\'abord supabase-admin-suivi.sql dans Supabase.' : ui.errMsg(err), 'error');
+    } finally { ui.loader(false); }
+  }
+
+  async function resetCurrent() {
+    if (!current || !confirm('Remettre le texte d\'origine dans les 3 langues ?')) return;
+    ui.loader(true);
+    try {
+      const { error } = await supabase.from('site_textes').delete().eq('cle', current);
+      if (error) throw error;
+      delete ovr[current];
+      clearSiteCache();
+      ui.toast('Texte d\'origine remis');
+      closeEditor();
+      renderList();
+    } catch (err) { ui.toast(ui.errMsg(err), 'error'); }
+    finally { ui.loader(false); }
+  }
+
+  async function load() {
+    ui.loader(true);
+    try {
+      const { data, error } = await supabase.from('site_textes').select('cle, fr, ar, en');
+      if (error) {
+        if (ui.missingSql(error)) document.getElementById('tableWarning').hidden = false;
+        else throw error;
+      }
+      ovr = {};
+      (data || []).forEach(r => { ovr[norm(r.cle)] = { fr: r.fr || '', ar: r.ar || '', en: r.en || '' }; });
+      ui.connection(true);
+      renderList();
+    } catch (err) {
+      console.error(err);
+      ui.connection(false);
+      ui.toast(ui.errMsg(err), 'error');
+    } finally { ui.loader(false); }
+  }
+
+  function boot() {
+    let t;
+    document.getElementById('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(renderList, 200); });
+    document.getElementById('onlyChanged').addEventListener('change', renderList);
+    document.getElementById('list').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-k]');
+      const keys = document.getElementById('list')._keys || [];
+      if (b) edit(keys[+b.dataset.k]);
+    });
+    document.getElementById('eForm').addEventListener('submit', save);
+    document.getElementById('eCancel').addEventListener('click', closeEditor);
+    document.getElementById('eReset').addEventListener('click', resetCurrent);
+    document.getElementById('newKeyBtn').addEventListener('click', () => {
+      const k = norm(document.getElementById('newKey').value);
+      if (!k) { ui.toast('Collez d\'abord le texte', 'warning'); return; }
+      edit(k);
+    });
+    load();
+  }
+  return { boot, load };
+})();
+window.GARK_SUIVI.ui.onAuth(TextesAdmin.boot);
+</script>
+
+<script src="admin-menu.js"></script>
+</body>
+</html>
