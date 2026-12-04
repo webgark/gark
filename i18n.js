@@ -16,6 +16,47 @@
   // ---- Ajouts : pages 404, merci et conditions générales ----
   Object.assign(DICT, {"Les présentes conditions générales s'appliquent à toutes les prestations réalisées par GARK pour ses clients, particuliers, professionnels, entreprises et administrations.": ["تطبق هذه الشروط العامة على جميع الخدمات التي تنجزها GARK لزبائنها: الأفراد والمهنيين والشركات والإدارات.", "These terms and conditions apply to all services provided by GARK to its clients: individuals, professionals, companies and public administrations."], "Toute demande de devis ou commande de prestation implique l'acceptation de ces conditions.": ["كل طلب عرض سعر أو طلب خدمة يعني قبول هذه الشروط.", "Any quote request or service order implies acceptance of these terms."], "GARK propose uniquement deux prestations :": ["تقدم GARK خدمتين فقط:", "GARK offers only two services:"], "Installation de caméras de surveillance :": ["تركيب كاميرات المراقبة:", "Security camera installation:"], "pose des caméras, passage des câbles, raccordement et configuration de l'enregistreur, accès à distance sur smartphone. Pour les particuliers comme pour les professionnels.": ["تثبيت الكاميرات، تمديد الأسلاك، ربط وضبط جهاز التسجيل، والوصول عن بعد عبر الهاتف. للأفراد والمهنيين.", "camera mounting, cable routing, connecting and setting up the recorder, remote access on smartphone. For homes and businesses."], "Installation de réseau local :": ["تركيب الشبكة المحلية:", "Local network installation:"], "câblage informatique, prises réseau RJ45, baie de brassage, raccordement et configuration des équipements réseau. Cette prestation s'adresse surtout aux entreprises et aux administrations.": ["تمديد الأسلاك المعلوماتية، مقابس الشبكة RJ45، خزانة التوصيل، ربط وضبط معدات الشبكة. هذه الخدمة موجهة أساساً للشركات والإدارات.", "network cabling, RJ45 network outlets, patch panel rack, connecting and configuring network equipment. This service is mainly for companies and public administrations."], "Toute autre prestation ne fait pas partie de nos services.": ["أي خدمة أخرى لا تدخل ضمن خدماتنا.", "Any other service is outside the scope of our services."], "GARK vend uniquement la main-d'œuvre : l'installation et le raccordement. GARK ne vend pas de matériel.": ["تبيع GARK اليد العاملة فقط: التركيب والربط. GARK لا تبيع المعدات.", "GARK sells labour only: installation and connection. GARK does not sell equipment."], "Avec le devis, le client reçoit la liste du matériel nécessaire (caméras, enregistreur, disque dur, câbles, prises, switch…). Le client achète lui-même ce matériel chez le vendeur de son choix.": ["مع عرض السعر، يتسلم الزبون لائحة المعدات اللازمة (كاميرات، جهاز تسجيل، قرص صلب، أسلاك، مقابس، سويتش…). ويشتري الزبون هذه المعدات بنفسه من البائع الذي يختاره.", "With the quote, the client receives the list of required equipment (cameras, recorder, hard drive, cables, outlets, switch…). The client buys this equipment themselves from the seller of their choice."], "Le matériel doit être disponible sur place le jour de l'installation. La garantie du matériel est assurée par le vendeur ou le fabricant, pas par GARK.": ["يجب أن تكون المعدات متوفرة في عين المكان يوم التركيب. ضمان المعدات يتكفل به البائع أو المصنّع، وليس GARK.", "The equipment must be available on site on the installation day. The equipment warranty is provided by the seller or the manufacturer, not by GARK."], "Le devis est gratuit et sans engagement. Pour le réseau local, le devis est établi après une visite technique gratuite.": ["عرض السعر مجاني وبدون التزام. بالنسبة للشبكة المحلية، يُعدّ عرض السعر بعد معاينة تقنية مجانية.", "The quote is free and with no obligation. For local networks, the quote is prepared after a free technical visit."], "L'estimation en ligne concerne seulement les caméras. Elle est indicative : seul le devis accepté fixe le prix final.": ["التقدير عبر الإنترنت يخص الكاميرات فقط. وهو تقريبي: عرض السعر المقبول وحده يحدد الثمن النهائي.", "The online estimate covers cameras only. It is indicative: only the accepted quote sets the final price."], "Le câble est compté au mètre, selon le type de mur (placo, brique, béton, pierre) et la méthode de passage (apparent, goulotte, gaine, encastré, sous terre).": ["يُحسب الكابل بالمتر حسب نوع الحائط (بلاكو، آجر، خرسانة، حجر) وطريقة التمديد (ظاهر، قناة goulotte، غلاف، داخل الحائط، تحت الأرض).", "Cable is charged per metre, depending on the wall type (plasterboard, brick, concrete, stone) and the routing method (surface, trunking, conduit, recessed, underground)."], "Aucun acompte n'est demandé, pour aucun devis.": ["لا نطلب أي تسبيق، في أي عرض سعر.", "No deposit is required, for any quote."], "Le client paie la main-d'œuvre après la fin des travaux, une fois l'installation testée et mise en service devant lui.": ["يؤدي الزبون ثمن اليد العاملة بعد انتهاء الأشغال، بعد اختبار التركيب وتشغيله أمامه.", "The client pays for the labour after the work is finished, once the installation has been tested and commissioned in front of them."], "Vous envoyez votre demande ou vous nous appelez.": ["ترسل طلبك أو تتصل بنا.", "You send your request or call us."], "Nous vous rappelons, et nous faisons une visite gratuite si besoin.": ["نعاود الاتصال بك، ونقوم بمعاينة مجانية عند الحاجة.", "We call you back, and make a free visit if needed."], "Vous recevez le devis de main-d'œuvre et la liste du matériel.": ["تتسلم عرض سعر اليد العاملة ولائحة المعدات.", "You receive the labour quote and the equipment list."], "Nous fixons ensemble la date de l'installation.": ["نحدد معاً تاريخ التركيب.", "We set the installation date together."], "Nous installons, nous testons et nous vous montrons comment tout utiliser.": ["نركّب، نختبر، ونريك كيف تستعمل كل شيء.", "We install, test and show you how to use everything."], "Donner accès aux lieux à la date prévue.": ["تمكيننا من الدخول إلى المكان في التاريخ المحدد.", "Provide access to the premises on the agreed date."], "Avoir le matériel de la liste sur place.": ["توفير معدات اللائحة في عين المكان.", "Have the equipment from the list on site."], "Prévoir l'électricité et, si besoin, la connexion internet.": ["توفير الكهرباء، والإنترنت عند الحاجة.", "Provide electricity and, if needed, an internet connection."], "Obtenir les autorisations nécessaires (propriétaire, syndic, administration).": ["الحصول على التراخيص اللازمة (المالك، السانديك، الإدارة).", "Obtain any required permissions (owner, building management, administration)."], "Tout travail en plus du devis est d'abord accepté par le client avant d'être réalisé.": ["أي عمل إضافي خارج عرض السعر يجب أن يوافق عليه الزبون قبل إنجازه.", "Any work beyond the quote is first approved by the client before it is carried out."], "GARK s'engage à réaliser un travail propre et soigné. Si un défaut lié à notre installation apparaît, contactez-nous : nous le corrigeons.": ["تلتزم GARK بإنجاز عمل نظيف ومتقن. إذا ظهر عيب مرتبط بتركيبنا، اتصل بنا: سنصلحه.", "GARK commits to clean, careful work. If a defect related to our installation appears, contact us: we will fix it."], "Les pannes du matériel, une mauvaise utilisation ou une modification faite par une autre personne ne sont pas couvertes.": ["أعطال المعدات، أو سوء الاستعمال، أو أي تعديل قام به شخص آخر غير مشمولة.", "Equipment failures, misuse or changes made by someone else are not covered."], "Le client peut reporter ou annuler l'intervention sans frais. Merci de nous prévenir le plus tôt possible.": ["يمكن للزبون تأجيل أو إلغاء التدخل بدون مصاريف. المرجو إخبارنا في أقرب وقت.", "The client may postpone or cancel the visit free of charge. Please let us know as early as possible."], "Le client reste responsable de l'usage de ses caméras : ne pas filmer la voie publique ni les voisins, informer les personnes filmées et faire, si besoin, les démarches auprès de la CNDP.": ["يبقى الزبون مسؤولاً عن استعمال كاميراته: عدم تصوير الطريق العام أو الجيران، إخبار الأشخاص المصوَّرين، والقيام عند الحاجة بالإجراءات لدى اللجنة الوطنية لمراقبة حماية المعطيات (CNDP).", "The client remains responsible for how their cameras are used: do not film public roads or neighbours, inform the people being filmed and, if needed, complete the formalities with the CNDP."], "Pour toute réclamation, contactez-nous par téléphone ou par email : nous cherchons toujours une solution à l'amiable.": ["لأي شكاية، اتصل بنا عبر الهاتف أو البريد الإلكتروني: نبحث دائماً عن حل ودي.", "For any complaint, contact us by phone or email: we always look for an amicable solution."], "Ces conditions sont soumises au droit marocain. À défaut d'accord, les tribunaux compétents du Maroc seront saisis.": ["تخضع هذه الشروط للقانون المغربي. وفي حالة عدم الاتفاق، تُرفع القضية إلى المحاكم المختصة بالمغرب.", "These terms are governed by Moroccan law. Failing agreement, the competent courts of Morocco will have jurisdiction."], "1. Objet": ["1. الموضوع", "1. Purpose"], "2. Nos deux prestations": ["2. خدمتانا", "2. Our two services"], "3. Main-d'œuvre uniquement": ["3. اليد العاملة فقط", "3. Labour only"], "4. Devis gratuit": ["4. عرض سعر مجاني", "4. Free quote"], "5. Paiement sans acompte": ["5. الأداء بدون تسبيق", "5. Payment with no deposit"], "6. Déroulement": ["6. سير العمل", "6. How it works"], "7. Engagements du client": ["7. التزامات الزبون", "7. Client commitments"], "8. Qualité du travail": ["8. جودة العمل", "8. Quality of work"], "9. Report ou annulation": ["9. التأجيل أو الإلغاء", "9. Postponement or cancellation"], "10. Vidéosurveillance et loi 09-08": ["10. المراقبة بالفيديو والقانون 09-08", "10. Video surveillance and law 09-08"], "11. Réclamations et droit applicable": ["11. الشكايات والقانون المطبق", "11. Complaints and applicable law"], "Conditions générales": ["الشروط العامة", "Terms and conditions"], "Conditions Générales": ["الشروط العامة", "Terms and Conditions"], "Les règles simples de nos prestations : main-d'œuvre uniquement, matériel acheté par le client, devis gratuit et aucun acompte.": ["القواعد البسيطة لخدماتنا: اليد العاملة فقط، المعدات يشتريها الزبون، عرض سعر مجاني وبدون أي تسبيق.", "The simple rules of our services: labour only, equipment bought by the client, free quote and no deposit."], "Une question sur ces conditions ?": ["سؤال حول هذه الشروط؟", "A question about these terms?"], "Conditions Générales · GARK": ["الشروط العامة · GARK", "Terms and Conditions · GARK"], "Page introuvable": ["الصفحة غير موجودة", "Page not found"], "La page que vous cherchez n'existe pas ou a été déplacée. Vérifiez l'adresse ou utilisez les liens ci-dessous.": ["الصفحة التي تبحث عنها غير موجودة أو تم نقلها. تحقق من العنوان أو استعمل الروابط أسفله.", "The page you are looking for does not exist or has moved. Check the address or use the links below."], "Pages utiles": ["صفحات مفيدة", "Useful pages"], "Page introuvable · GARK": ["الصفحة غير موجودة · GARK", "Page not found · GARK"], "Nous étudions votre demande": ["ندرس طلبك", "We review your request"], "Votre demande est bien enregistrée. Nous la lisons avec attention.": ["تم تسجيل طلبك. نقرأه بعناية.", "Your request has been saved. We read it carefully."], "Nous vous appelons": ["نتصل بك", "We call you"], "Nous vous rappelons sous 48h pour préciser votre besoin et, si besoin, fixer une visite gratuite.": ["نتصل بك خلال 48 ساعة لتوضيح حاجتك، وتحديد معاينة مجانية عند الحاجة.", "We call you back within 48h to clarify your needs and, if needed, schedule a free visit."], "Devis + liste du matériel": ["عرض السعر + لائحة المعدات", "Quote + equipment list"], "Vous recevez un devis gratuit pour la main-d'œuvre et la liste du matériel à acheter vous-même.": ["تتسلم عرض سعر مجاني لليد العاملة ولائحة المعدات التي تشتريها بنفسك.", "You receive a free labour quote and the list of equipment to buy yourself."], "Installation sans acompte": ["التركيب بدون تسبيق", "Installation with no deposit"], "Nous installons et testons tout. Aucun acompte : vous payez une fois le travail terminé.": ["نركّب ونختبر كل شيء. بدون تسبيق: تؤدي بعد انتهاء العمل.", "We install and test everything. No deposit: you pay once the work is done."], "Merci, votre demande est bien envoyée !": ["شكراً، تم إرسال طلبك بنجاح!", "Thank you, your request has been sent!"], "Merci, votre message est bien envoyé !": ["شكراً، تم إرسال رسالتك بنجاح!", "Thank you, your message has been sent!"], "Nous vous recontactons sous 48h. Gardez votre téléphone à portée de main.": ["سنتصل بك خلال 48 ساعة. احتفظ بهاتفك قريباً منك.", "We will get back to you within 48h. Keep your phone nearby."], "WhatsApp": ["واتساب", "WhatsApp"], "La suite, étape par étape": ["الخطوات القادمة", "What happens next, step by step"], "En attendant notre appel": ["في انتظار اتصالنا", "While you wait for our call"], "Découvrez nos installations ou relisez nos conditions.": ["اكتشف تركيباتنا أو اطّلع على شروطنا.", "Browse our installations or read our terms."], "Voir nos réalisations": ["شاهد إنجازاتنا", "See our work"], "Merci · GARK": ["شكراً · GARK", "Thank you · GARK"]});
 
+  // ---- Ajouts : origine du client (formulaire de devis) ----
+  Object.assign(DICT, {"Comment nous avez-vous connu ?": ["كيف تعرفت علينا؟", "How did you hear about us?"], "Bouche à oreille (un proche, un voisin…)": ["من خلال شخص تعرفه (قريب، جار…)", "Word of mouth (a relative, a neighbour…)"]});
+
+  // L'admin lit seulement la liste des traductions (page Textes du site)
+  if (window.GARK_I18N_DATA_ONLY) { window.GARK_I18N_DICT = DICT; return; }
+
+  // ---- Textes modifiés dans l'admin (table site_textes) ----
+  // OVR["texte français d'origine"] = { fr, ar, en } ; un champ vide = texte d'origine
+  var OVR = {};
+  var OVR_KEY = 'gark-textes-v1';
+  var OVR_TTL = 10 * 60 * 1000;
+  function setOverrides(rows) {
+    var o = {};
+    (rows || []).forEach(function (r) {
+      if (!r || !r.cle) return;
+      o[r.cle.replace(/\s+/g, ' ').trim()] = { fr: r.fr || '', ar: r.ar || '', en: r.en || '' };
+    });
+    OVR = o;
+  }
+  try {
+    var cached = JSON.parse(localStorage.getItem(OVR_KEY) || 'null');
+    if (cached && Array.isArray(cached.rows)) setOverrides(cached.rows);
+  } catch (e) {}
+  function loadOverrides() {
+    var cfg = window.MNA && window.MNA.SUPABASE_CONFIG;
+    if (!cfg || !window.fetch) return;
+    try {
+      var c = JSON.parse(localStorage.getItem(OVR_KEY) || 'null');
+      if (c && c.t && Date.now() - c.t < OVR_TTL) return;
+    } catch (e) {}
+    fetch(cfg.url + '/rest/v1/site_textes?select=cle,fr,ar,en', {
+      headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey }
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+      if (!Array.isArray(rows)) return;   // table pas encore créée : on ne change rien
+      try { localStorage.setItem(OVR_KEY, JSON.stringify({ t: Date.now(), rows: rows })); } catch (e) {}
+      setOverrides(rows);
+      if (typeof run === 'function') run();
+    }).catch(function () {});
+  }
+  function known(k) { return !!(DICT[k] || OVR[k]); }
+
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
   var lang = 'fr';
   try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
@@ -60,7 +101,10 @@
 
   function tr(fr) {
     var k = norm(fr);
-    if (lang === 'fr' || !k) return null;
+    if (!k) return null;
+    var o = OVR[k];
+    if (o && o[lang]) return o[lang];
+    if (lang === 'fr') return null;
     var e = DICT[k];
     if (!e) return null;
     return lang === 'ar' ? e[0] : e[1];
@@ -81,12 +125,12 @@
       if (ltr !== node.data) node.data = ltr;
       return;
     }
-    if (!DICT[norm(src)]) return;
+    if (!known(norm(src))) return;
     if (!orig.has(node)) orig.set(node, src);
     // Les <option> sans value envoient leur texte : on garde la valeur française
     if (p.nodeName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', norm(src));
     var t = tr(src);
-    var out = t === null ? src : src.replace(/\S[\s\S]*\S|\S/, t);
+    var out = t === null ? src : src.replace(/\S[\s\S]*\S|\S/, function () { return t; });
     if (node.data !== out) node.data = out;
     node.__garkLast = node.data;
   }
@@ -98,7 +142,7 @@
       var store = origAttr.get(el) || {};
       var cur = el.getAttribute(a);
       var src = (store[a] && store['_' + a] === cur) ? store[a] : cur;
-      if (!DICT[norm(src)]) continue;
+      if (!known(norm(src))) continue;
       store[a] = src;
       var t = tr(src);
       var out = t === null ? src : t;
@@ -168,6 +212,7 @@
   function start() {
     buildSwitcher();
     run();
+    loadOverrides();
     var mo = new MutationObserver(function (list) {
       if (busy) return;
       busy = true;

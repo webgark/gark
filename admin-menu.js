@@ -14,17 +14,20 @@
 
   const MENU_ITEMS = [
     { section: 'Général', items: [
-      { key: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie', href: 'admin.html' }
+      { key: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie', href: 'admin.html' },
+      { key: 'stats',     label: 'Statistiques', icon: 'fa-chart-bar', href: 'admin-stats.html' }
     ]},
     { section: 'Contenu', items: [
       { key: 'services',     label: 'Services',      icon: 'fa-tools',  href: 'admin-service.html' },
       { key: 'realisations', label: 'Réalisations',  icon: 'fa-images', href: 'admin-realisations.html' },
       { key: 'avant-apres',  label: 'Avant / Après', icon: 'fa-magic',  href: 'admin-avant-apres.html' },
-      { key: 'avis',         label: 'Avis clients',  icon: 'fa-star',   href: 'admin-avis.html' }
+      { key: 'avis',         label: 'Avis clients',  icon: 'fa-star',   href: 'admin-avis.html' },
+      { key: 'textes',       label: 'Textes du site', icon: 'fa-language', href: 'admin-textes.html' }
     ]},
     { section: 'Messages', items: [
       { key: 'devis',    label: 'Demandes de devis', icon: 'fa-file-signature', href: 'admin-devis.html',   badge: 'devis' },
-      { key: 'contacts', label: 'Messages contact',  icon: 'fa-envelope',       href: 'admin-contact.html', badge: 'contacts' }
+      { key: 'contacts', label: 'Messages contact',  icon: 'fa-envelope',       href: 'admin-contact.html', badge: 'contacts' },
+      { key: 'agenda',   label: 'Agenda',            icon: 'fa-calendar-alt',   href: 'admin-agenda.html' }
     ]},
     { section: 'Chiffrage', items: [
       { key: 'terrain', label: 'Devis sur place', icon: 'fa-ruler-combined', href: 'admin-terrain.html' },

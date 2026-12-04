@@ -785,6 +785,20 @@
             </div>
           </div>
 
+          <div class="field">
+            <label for="connu_par">Comment nous avez-vous connu ? <span class="opt">(facultatif)</span></label>
+            <select id="connu_par" name="connu_par">
+              <option value="" selected>Sélectionnez…</option>
+              <option value="facebook">Facebook</option>
+              <option value="instagram">Instagram</option>
+              <option value="google">Google</option>
+              <option value="tiktok">TikTok</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="recommandation">Bouche à oreille (un proche, un voisin…)</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
           <!-- DÉTAILS FACULTATIFS -->
           <details class="more-details">
             <summary><i class="fas fa-plus-circle"></i> Ajouter des détails (facultatif)</summary>
@@ -1379,7 +1393,10 @@
           };
 
           const isBot = window.GARK_SPAM && window.GARK_SPAM.isBot(form);
-          const { error } = isBot ? { error: null } : await client.from('devis').insert([data]);
+          const connuPar = (fd.get('connu_par') || '').toString().trim();
+          const { error } = isBot ? { error: null }
+            : window.GARK_ORIGINE ? await window.GARK_ORIGINE.insert(client, 'devis', data, connuPar)
+            : await client.from('devis').insert([data]);
           if (error) throw error;
 
           btn.innerHTML = '<i class="fas fa-check"></i> Demande envoyée !';

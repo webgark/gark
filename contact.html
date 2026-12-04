@@ -1156,7 +1156,9 @@
           };
 
           const isBot = window.GARK_SPAM && window.GARK_SPAM.isBot(form);
-          const { error } = isBot ? { error: null } : await client.from('contacts').insert([data]);
+          const { error } = isBot ? { error: null }
+            : window.GARK_ORIGINE ? await window.GARK_ORIGINE.insert(client, 'contacts', data)
+            : await client.from('contacts').insert([data]);
           if (error) throw error;
 
           btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
