@@ -759,3 +759,27 @@ html[data-theme] .hero .hero-pick-card > i { margin-inline-start: auto; color: v
    ------------------------------------------------------------ */
 html[data-theme] .gark-lang { border-radius: 8px; }
 html[data-theme] .gark-lang button { border-radius: 6px; }
+
+/* ------------------------------------------------------------
+   CONTRASTE — textes restés en blanc sur les fonds clairs
+   (les styles d'origine des pages supposaient un fond sombre)
+   ------------------------------------------------------------ */
+html[data-theme] .hero-service .hero-title-block h1 .subtitle { color: var(--g-ink-2); }
+html[data-theme] .hero-service .hero-description { color: var(--g-ink-2); }
+html[data-theme] .hero-service .hero-description strong { color: var(--g-ink); }
+html[data-theme] .breadcrumb .sep { color: var(--g-ink-3); }
+
+/* Carte « Estimation en direct » (estimation.html) */
+html[data-theme] .estimate-card { color: var(--g-ink); }
+html[data-theme] .estimate-card .rec,
+html[data-theme] .estimate-card h3,
+html[data-theme] .estimate-range .cur,
+html[data-theme] .estimate-empty,
+html[data-theme] .estimate-meta li { color: var(--g-ink-2); }
+html[data-theme] .estimate-meta li b { color: var(--g-ink); }
+html[data-theme="light"] .mat-title { color: #b91c1c; }
+html[data-theme="light"] .estimate-note { color: #7f1d1d; }
+
+/* Badge « Loi n° 09-08 » (politique de confidentialité) */
+html[data-theme="light"] .rgpd-badge { color: #15803d; }
+html[data-theme="light"] .radio-chip .reco { color: #047857; background: rgba(16,185,129,0.14); }
