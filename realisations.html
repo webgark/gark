@@ -1211,7 +1211,7 @@
         { bg: 'rgba(235,64,70,0.95)',  text: '#ffffff' },
         { bg: 'rgba(148,163,184,0.95)', text: '#ffffff' },
         { bg: 'rgba(168,85,247,0.95)', text: '#ffffff' },
-        { bg: 'rgba(251,146,60,0.95)', text: '#ffffff' },
+        { bg: 'rgba(251,146,60,0.95)', text: '#1a1206' },
         { bg: 'rgba(59,130,246,0.95)', text: '#ffffff' },
         { bg: 'rgba(236,72,153,0.95)', text: '#ffffff' },
         { bg: 'rgba(20,184,166,0.95)', text: '#ffffff' }
@@ -1306,17 +1306,17 @@
         }
 
         try {
-          // 1. Charger les catégories (services) en parallèle
-          await loadCategories();
+          // Catégories (services) et réalisations chargées en même temps
+          const [, { data, error }] = await Promise.all([
+            loadCategories(),
+            supabase
+              .from('realisations')
+              .select('id, title, category, year, location, surface, duree, image, images, description, sort_order, created_at')
+              .eq('status', 'published')
+              .order('sort_order', { ascending: true })
+              .order('created_at', { ascending: false })
+          ]);
           renderFilterTabs();
-
-          // 2. Charger les réalisations publiées
-          const { data, error } = await supabase
-            .from('realisations')
-            .select('*')
-            .eq('status', 'published')
-            .order('sort_order', { ascending: true })
-            .order('created_at', { ascending: false });
 
           if (error) throw error;
 

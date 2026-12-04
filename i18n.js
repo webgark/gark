@@ -71,8 +71,12 @@
     // le texte a été changé par la page depuis : on repart du nouveau texte
     if (orig.has(node) && node.__garkLast !== node.data) { src = node.data; orig.delete(node); }
     // Numéros de téléphone : toujours affichés de gauche à droite (même en arabe)
-    if (/^\s*\+?\d[\d\s().-]{6,}\s*$/.test(node.data) && node.data.indexOf('\u2066') < 0) {
-      node.data = node.data.replace(/\S[\s\S]*\S/, function (m) { return '\u2066' + m + '\u2069'; });
+    // (au moins 8 chiffres : un simple \u00ab 2 \u00bb entour\u00e9 d'espaces n'est pas un num\u00e9ro)
+    if (/^\s*\+?\d[\d\s().-]{6,}\s*$/.test(node.data) && node.data.indexOf('\u2066') < 0 &&
+        node.data.replace(/\D/g, '').length >= 8) {
+      var ltr = node.data.replace(/\S[\s\S]*\S/, function (m) { return '\u2066' + m + '\u2069'; });
+      // On n'\u00e9crit que si le texte change, sinon l'observateur se relance sans fin
+      if (ltr !== node.data) node.data = ltr;
       return;
     }
     if (!DICT[norm(src)]) return;
