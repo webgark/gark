@@ -486,3 +486,64 @@ window.GARK_ORIGINE = (function () {
     }
   };
 })();
+
+/* ============================================================
+   GARK — Finitions visuelles (site public uniquement)
+   - En-tête : ombre légère dès qu'on fait défiler la page.
+   - Sections et cartes : apparition douce quand elles entrent à l'écran.
+   Rien ne se passe si le visiteur a demandé moins d'animations.
+   ============================================================ */
+(function garkFx() {
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (/^admin|^login/.test(page)) return;
+
+  function start() {
+    // En-tête
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var h = document.querySelector('.site-header');
+        if (h) h.classList.toggle('g-scrolled', window.scrollY > 8);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Apparition
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SEL = '.section-header, .duo-card, .combo-band, .roadmap-step, .service-card, .value-card, .feature-card, ' +
+      '.step-card, .info-card, .contact-card, .team-card, .zone-card, .quick-card, .stat-card, .cta-box, .faq-item';
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('g-in');
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    function prepare(root) {
+      var list = (root || document).querySelectorAll(SEL);
+      Array.prototype.forEach.call(list, function (el) {
+        if (el.classList.contains('g-reveal') || el.closest('.site-header, .mna-footer, .hero')) return;
+        // déjà visible au chargement : on ne cache rien
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92 && r.bottom > 0) return;
+        // petit décalage entre cartes voisines
+        var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.setProperty('--g-delay', Math.min(sib, 4) * 0.07 + 's');
+        el.classList.add('g-reveal');
+        obs.observe(el);
+      });
+    }
+    prepare();
+    // contenus ajoutés plus tard (Supabase)
+    setTimeout(prepare, 1200);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
