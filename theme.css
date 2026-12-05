@@ -1404,3 +1404,30 @@ html[data-theme="dark"] .section-badge { border-color: rgb(157 177 255 / .22); }
 html[data-theme="dark"] :is(.service-card, .trust-counter, .testimonial, .faq-item, .info-card, .contact-card, .value-card, .feature-card, .step-card, .stat-card, .quick-card, .zone-card, .project-card, .related-card, .timeline-content:not(.timeline-empty)) {
   background: linear-gradient(180deg, rgb(255 255 255 / .025), transparent 40%), var(--g-surface);
 }
+
+/* ============================================================
+   CONTENU RÉGLÉ DANS L'ADMIN (site-contenu.js)
+   ============================================================ */
+/* Photo de bannière : voile de la couleur du thème pour garder le texte lisible */
+html[data-theme] .g-has-photo.g-has-photo {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--g-paper) 80%, transparent), color-mix(in srgb, var(--g-paper) 90%, transparent)),
+    var(--g-hero-photo) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Bandeau d'annonce (en haut de toutes les pages) */
+.g-bandeau { background: var(--g-cam, #2145D3); color: #fff; font: 600 .92rem/1.45 var(--g-font-body, system-ui), sans-serif; position: relative; z-index: 1001; }
+.g-bandeau-in { max-width: 1200px; margin: 0 auto; padding: .6rem 3rem .6rem 1rem; display: flex; align-items: center; justify-content: center; gap: .6rem; text-align: center; }
+.g-bandeau a, .g-bandeau span { color: #fff; }
+.g-bandeau a { text-decoration: underline; text-underline-offset: 3px; }
+.g-bandeau-x { position: absolute; inset-inline-end: .5rem; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .15); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.g-bandeau-x:hover { background: rgb(255 255 255 / .28); }
+html[dir="rtl"] .g-bandeau-in { padding: .6rem 1rem .6rem 3rem; }
+
+/* Carte Google Maps (contact.html) */
+.g-map { max-width: 1100px; margin: 2.5rem auto 0; padding: 0 1rem; }
+.g-map iframe { display: block; width: 100%; height: 380px; border: 1px solid var(--g-line, #ddd); border-radius: 12px; background: var(--g-surface-2, #eee); }
+@media (max-width: 600px) { .g-map iframe { height: 300px; } }

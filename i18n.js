@@ -19,6 +19,9 @@
   // ---- Ajouts : origine du client (formulaire de devis) ----
   Object.assign(DICT, {"Comment nous avez-vous connu ?": ["كيف تعرفت علينا؟", "How did you hear about us?"], "Bouche à oreille (un proche, un voisin…)": ["من خلال شخص تعرفه (قريب، جار…)", "Word of mouth (a relative, a neighbour…)"]});
 
+  // ---- Ajouts : contenu réglé dans l'admin (carte, adresse) ----
+  Object.assign(DICT, {"Carte": ["الخريطة", "Map"], "Nous trouver": ["موقعنا", "Find us"], "Notre emplacement sur la carte": ["موقعنا على الخريطة", "Our location on the map"]});
+
   // L'admin lit seulement la liste des traductions (page Textes du site)
   if (window.GARK_I18N_DATA_ONLY) { window.GARK_I18N_DICT = DICT; return; }
 
@@ -201,6 +204,7 @@
     lang = l;
     try { localStorage.setItem(KEY, l); } catch (e) {}
     applyRootAttrs();
+    try { document.dispatchEvent(new CustomEvent('gark:lang', { detail: l })); } catch (e) {}
     document.querySelectorAll('.gark-lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('lang') === l));
     });

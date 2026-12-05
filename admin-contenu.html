@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://stzydjjbhgyzdtqxvnvj.supabase.co wss://stzydjjbhgyzdtqxvnvj.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contenu du site · GARK</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preload" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap">
+
+  <script src="vendor/supabase/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="admin-suivi.js"></script>
+  <script>window.GARK_I18N_DATA_ONLY = true;</script>
+  <script src="i18n.js"></script>
+
+  <!-- 🔒 GARDE D'AUTHENTIFICATION -->
+  <script>
+    (function () {
+      'use strict';
+      const LOGIN_PAGE = 'login.html';
+      document.documentElement.style.visibility = 'hidden';
+
+      async function checkAuth() {
+        const client = window.MNA && window.MNA.getClient();
+        if (!client) { window.location.replace(LOGIN_PAGE); return; }
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+          if (error || !session || !session.user) {
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          const { data: profile } = await client
+            .from('profiles').select('role, is_active')
+            .eq('id', session.user.id).maybeSingle();
+
+          if (profile && profile.is_active === false) {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+
+          document.documentElement.style.visibility = '';
+          window.__MNA_AUTH_OK__ = true;
+          window.__MNA_USER__ = session.user;
+          document.dispatchEvent(new Event('mna-auth-ok'));
+        } catch (err) {
+          window.location.replace(LOGIN_PAGE);
+        }
+      }
+      checkAuth();
+    })();
+  </script>
+
+  <style>
+    :root {
+      --navy: #1f2937;
+      --navy-dark: #111827;
+      --navy-deep: #0d1117;
+      --navy-black: #07090c;
+      --teal: #3b82f6;
+      --teal-light: #60a5fa;
+      --gold: #ef4444;
+      --coral: #eb4046;
+      --green: #25d366;
+      --white: #ffffff;
+      --text-light: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(59,130,246,0.2);
+      --font: 'Manrope', system-ui, sans-serif;
+      --font-display: 'Chakra Petch', system-ui, sans-serif;
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: var(--font);
+      background: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: var(--font); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deep); }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+    .mna-admin-main { padding: 2rem 1.5rem 8rem; min-height: 100vh; }
+
+    .top-header {
+      max-width: 900px; margin: 0 auto 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+    .brand .logo-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--font-display);
+      font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.4 * var(--g-glow, 1)));
+      overflow: hidden;
+      padding: 6px;
+    }
+    .brand .logo-icon img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .brand h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .brand span {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: var(--g-track, 1.5px);
+      text-transform: var(--g-case, uppercase); color: var(--teal-light); display: block;
+    }
+    .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: var(--g-btn-radius, 9999px);
+      font-weight: 700; font-size: 0.85rem;
+      transition: var(--transition); cursor: pointer;
+      border: none; font-family: var(--font); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--g-cam-deep, #1d4ed8));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.3 * var(--g-glow, 1)));
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: var(--g-lift, translateY(-2px));
+      box-shadow: 0 12px 28px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.5 * var(--g-glow, 1)));
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--teal); }
+    .btn-danger {
+      background: rgba(235,64,70,0.15);
+      border: 1px solid rgba(235,64,70,0.4);
+      color: #ff8b8f;
+    }
+    .btn-danger:hover { background: rgba(235,64,70,0.25); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+
+    .connection-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; color: #4ade80;
+    }
+    .connection-badge i { font-size: 0.5rem; }
+    .connection-badge.offline {
+      background: rgba(235,64,70,0.1);
+      border-color: rgba(235,64,70,0.3);
+      color: #ff8b8f;
+    }
+
+    .global-loader {
+      position: fixed; inset: 0;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .global-loader.active { display: flex; }
+    .global-loader .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgb(var(--g-cam-rgb, 59 130 246) / 0.2);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .global-loader p { color: var(--text-light); font-size: 0.9rem; }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .card {
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.3rem;
+    }
+    .card-header h2 i { color: var(--teal-light); }
+    .card-header p { font-size: 0.82rem; color: var(--text-muted); font-weight: 400; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .form-field { margin-bottom: 0; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .social-warning { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #f59e0b; font-size: 0.85rem; }
+    .social-warning[hidden] { display: none; }
+    .form-field label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-light); margin-bottom: 0.4rem;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--white); font-size: 0.88rem;
+      transition: var(--transition); outline: none;
+    }
+    .form-field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1)));
+    }
+    .form-field small {
+      display: block; font-size: 0.7rem;
+      color: var(--text-muted); margin-top: 0.3rem;
+    }
+    .form-field .input-icon-wrap { position: relative; }
+    .form-field .input-icon-wrap i {
+      position: absolute; left: 0.9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal-light); font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .form-field .input-icon-wrap input { padding-left: 2.4rem; }
+
+
+    .form-field textarea, .form-field select {
+      width: 100%; padding: 0.75rem 1rem;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); border: 1px solid var(--border);
+      border-radius: 11px; color: var(--white); font-size: 0.88rem; outline: none;
+      transition: var(--transition);
+    }
+    .form-field textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+    .form-field select option { background: var(--g-k850, #111827); }
+    .form-field textarea:focus, .form-field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.18 * var(--g-glow, 1))); }
+    .check-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text-light); cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--teal); }
+    .stars-input { display: flex; gap: 0.3rem; direction: ltr; }
+    .stars-input button { font-size: 1.4rem; color: #475569; padding: 0.1rem; }
+    .stars-input button.on { color: #fbbf24; }
+    .form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+    .info-box { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgb(var(--g-cam-rgb, 59 130 246) / 0.08); border: 1px solid var(--border); color: var(--text-light); font-size: 0.82rem; }
+    .avis-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .avis-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;
+      padding: 1rem 1.1rem; border-radius: 14px;
+      background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); border: 1px solid var(--border);
+    }
+    .avis-item.hidden-avis { opacity: 0.6; border-style: dashed; }
+    .avis-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .avis-meta strong { color: var(--white); font-size: 0.92rem; }
+    .avis-stars { color: #fbbf24; letter-spacing: 1px; }
+    .avis-text { font-size: 0.86rem; color: var(--text-light); white-space: pre-wrap; word-break: break-word; }
+    .pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .pill.on { background: rgba(37,211,102,0.15); color: #4ade80; }
+    .pill.off { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+    .pill.svc { background: rgb(var(--g-cam-rgb, 59 130 246) / 0.15); color: var(--teal-light); }
+    .avis-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+    .empty { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-size: 0.9rem; }
+    @media (max-width: 700px) { .avis-item { grid-template-columns: 1fr; } .avis-actions { justify-content: flex-start; } }
+
+    /* SAVE BAR */
+    .save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      z-index: 100;
+      display: flex; justify-content: center; gap: 0.7rem;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+    }
+    .save-bar .btn { padding: 0.9rem 2rem; font-size: 0.9rem; }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed; bottom: 5.5rem; right: 1.5rem;
+      z-index: 10000;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgb(var(--g-k800-rgb, 31 41 55) / 0.95);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: var(--white); font-size: 0.85rem; font-weight: 500;
+      min-width: 260px; max-width: 380px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 0.7rem;
+      animation: toastIn 0.3s ease;
+      backdrop-filter: blur(20px);
+      pointer-events: auto;
+    }
+    @keyframes toastIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--coral); }
+    .toast.warning { border-left-color: var(--gold); }
+    .toast.info { border-left-color: var(--teal); }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--coral); }
+    .toast.warning i { color: var(--gold); }
+    .toast.info i { color: var(--teal-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .mna-admin-main { padding: 5.5rem 1.2rem 9rem; }
+      .save-bar { padding: 0.85rem 1rem; }
+      .save-bar .btn { padding: 0.75rem 1.2rem; font-size: 0.82rem; }
+    }
+    @media (max-width: 700px) {
+      .mna-admin-main { padding: 5rem 1rem 10rem; }
+      .top-header { flex-direction: column; align-items: flex-start; }
+      .header-actions { width: 100%; }
+      .card { padding: 1.5rem 1.2rem; border-radius: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .save-bar { flex-direction: column-reverse; }
+      .save-bar .btn { width: 100%; }
+      .toast-container { right: 0.8rem; left: 0.8rem; bottom: 8rem; }
+      .toast { max-width: 100%; min-width: 0; }
+    }
+    button.guide-card { width: 100%; text-align: inherit; font: inherit; color: inherit; cursor: pointer; }
+
+    .container { max-width: 1000px; }
+    .top-header { max-width: 1000px; }
+    .rtl { direction: rtl; text-align: right; font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif; }
+    .rtl .card-header h2, .rtl h3 { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+    .rtl .form-field label { font-size: 0.9rem; }
+    .rtl .hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.6; }
+    .ltr { direction: ltr; text-align: left; }
+
+    /* Onglets */
+    .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.2rem; position: sticky; top: 0; z-index: 20; padding: 0.6rem 0; background: var(--g-paper, var(--navy-deep)); }
+    .tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.7rem 1rem; min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); color: var(--text-light); font: 600 0.9rem 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+    .tab[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .tab .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; display: none; }
+    .tab.dirty .dot { display: inline-block; }
+    .panel[hidden] { display: none; }
+
+    /* Guide */
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.7rem; }
+    .guide-card { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); transition: border-color .15s; }
+    .guide-card:hover { border-color: var(--teal); }
+    .guide-card i { font-size: 1.15rem; color: var(--teal-light); margin-top: 0.15rem; width: 1.3rem; text-align: center; }
+    .guide-card b { display: block; font-size: 0.95rem; color: var(--white); }
+    .guide-card small { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.55; }
+
+    /* Langues côte à côte */
+    .lang3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+    .lang3 .form-field label { display: flex; align-items: center; gap: 0.4rem; }
+    .lang3 .flag { font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--text-light); }
+    .lang3 textarea { min-height: 70px !important; }
+    .req { color: #f59e0b; }
+
+    /* Photos des bannières */
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .img-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); }
+    .img-prev { position: relative; height: 140px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; background: #0A1118 center/cover no-repeat; color: #E9EEF1; text-align: center; padding: 1rem; }
+    .img-prev::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 17 24 / .78), rgb(10 17 24 / .9)); }
+    .img-prev.light { background-color: #F1F3F2; color: #0D1A26; }
+    .img-prev.light::before { background: linear-gradient(180deg, rgb(241 243 242 / .80), rgb(241 243 242 / .9)); }
+    .img-prev > * { position: relative; }
+    .img-prev b { font-size: 1.05rem; }
+    .img-prev small { font-size: 0.72rem; opacity: .75; }
+    .img-prev .none { font-size: 0.75rem; opacity: .6; }
+    .img-body { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .img-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .img-actions .btn { flex: 1; justify-content: center; min-height: 40px; }
+    .img-body input[type=url] { width: 100%; padding: 0.55rem 0.7rem; border-radius: 9px; border: 1px solid var(--border); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); color: var(--white); font-size: 0.78rem; direction: ltr; }
+    .theme-switch { display: inline-flex; gap: 0.3rem; margin-bottom: 0.9rem; }
+
+    /* Listes (FAQ, zones) */
+    .rows { display: flex; flex-direction: column; gap: 0.8rem; }
+    .row-card { border: 1px solid var(--border); border-radius: 14px; padding: 1rem; background: rgb(var(--g-k950-rgb, 7 9 12) / 0.45); }
+    .row-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+    .row-head .num { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--teal); color: #fff; font-weight: 700; font-size: 0.8rem; }
+    .row-head .grow { flex: 1; font-weight: 600; font-size: 0.9rem; color: var(--white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 120px; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text-light); display: inline-grid; place-items: center; }
+    .icon-btn:hover { border-color: var(--teal); color: var(--white); }
+    .icon-btn.del:hover { border-color: #eb4046; color: #eb4046; }
+    .icon-btn:disabled { opacity: .35; cursor: default; }
+    .row-card select { padding: 0.5rem; border-radius: 9px; border: 1px solid var(--border); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); color: var(--white); }
+    .zone-row { display: grid; grid-template-columns: 28px 1fr 1fr 1fr auto; gap: 0.5rem; align-items: center; }
+    .zone-row input { width: 100%; padding: 0.6rem 0.7rem; border-radius: 9px; border: 1px solid var(--border); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); color: var(--white); font: inherit; font-size: 0.88rem; min-height: 42px; }
+    .zone-row .acts { display: flex; gap: 0.3rem; }
+
+    /* Aperçu bandeau / carte */
+    .preview-label { font-size: 0.78rem; color: var(--text-muted); margin: 1rem 0 0.4rem; }
+    .ban-prev { background: #3B5CE6; color: #fff; padding: 0.65rem 1rem; border-radius: 10px; text-align: center; font-weight: 600; font-size: 0.92rem; }
+    .ban-prev.off { background: rgba(255,255,255,0.06); color: var(--text-muted); font-weight: 400; }
+    .map-prev iframe { width: 100%; height: 300px; border: 1px solid var(--border); border-radius: 12px; display: block; }
+    .steps { margin: 0.4rem 1.2rem 0 0; font-size: 0.85rem; color: var(--text-light); line-height: 1.9; }
+
+    /* Barre d'enregistrement */
+    .panel-save { position: sticky; bottom: 0; z-index: 15; margin-top: 1.2rem; padding: 0.8rem; border-radius: 14px; background: rgb(var(--g-k800-rgb, 31 41 55) / 0.96); border: 1px solid var(--border); display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; box-shadow: 0 -8px 24px rgba(0,0,0,.3); }
+    .panel-save .state { flex: 1; font-size: 0.85rem; color: var(--text-muted); min-width: 160px; }
+    .panel-save .state.dirty { color: #f59e0b; font-weight: 600; }
+    .panel-save .state.ok { color: #25d366; }
+    .panel-save .btn { min-height: 46px; padding: 0.7rem 1.4rem; font-size: 0.92rem; }
+
+    @media (max-width: 760px) {
+      .lang3 { grid-template-columns: 1fr; }
+      .zone-row { grid-template-columns: 28px 1fr auto; }
+      .zone-row input.z-ar, .zone-row input.z-en { grid-column: 2 / 3; }
+      .tabs { overflow-x: auto; flex-wrap: nowrap; }
+      .tab { flex: 0 0 auto; }
+      .panel-save .btn { flex: 1; justify-content: center; }
+    }
+  </style>
+  <link rel="stylesheet" href="admin-theme.css">
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader">
+  <div class="spinner"></div>
+  <p>كنحمّلو…</p>
+</div>
+
+<div class="container">
+
+  <div class="top-header">
+    <div class="brand">
+      <div class="logo-icon"><span>GK</span></div>
+      <div>
+        <h1>GARK</h1>
+        <span>Admin · محتوى الموقع</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="connection-badge" id="connectionBadge">
+        <i class="fas fa-circle"></i>
+        <span>Supabase</span>
+      </div>
+      <a href="index.html" target="_blank" class="btn btn-secondary btn-sm"><i class="fas fa-external-link-alt"></i> <span>شوف الموقع</span></a>
+    </div>
+  </div>
+
+  <div class="rtl" dir="rtl" lang="ar">
+
+  <div class="social-warning" id="tableWarning" hidden>
+    <i class="fas fa-exclamation-triangle"></i>
+    الجدول <b>site_contenu</b> ما كاينش. خدم الملف <b>supabase-contenu.sql</b> فـ Supabase &gt; SQL Editor ومن بعد عاود حمّل الصفحة.
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="guide" aria-selected="true"><i class="fas fa-compass"></i> فين نبدل؟</button>
+    <button class="tab" role="tab" data-tab="images"><i class="fas fa-image"></i> صور البانر <span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="faq"><i class="fas fa-question-circle"></i> الأسئلة الشائعة <span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="zones"><i class="fas fa-map-marker-alt"></i> المناطق <span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="bandeau"><i class="fas fa-bullhorn"></i> شريط الإعلان <span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="carte"><i class="fas fa-map"></i> الخريطة <span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="legal"><i class="fas fa-balance-scale"></i> المعلومات القانونية <span class="dot"></span></button>
+  </div>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="panel" data-panel="guide">
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-compass"></i> شنو بغيتي تبدل فالموقع؟</h2>
+        <p>اختار الحاجة، وغادي تمشي للصفحة اللي كتبدلها. كل تبديل كيبان للزوار فأقل من 10 دقايق.</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="admin-textes.html"><i class="fas fa-font"></i><div><b>أي نص فالموقع</b><small>العناوين، الأزرار، الجمل، الفوتر… بالفرنسية والعربية والإنجليزية.</small></div></a>
+        <a class="guide-card" href="admin-parametres.html"><i class="fas fa-phone-alt"></i><div><b>الهاتف، الإيميل، واتساب</b><small>مع اللوغو، اسم الشركة والروابط ديال فيسبوك وإنستغرام…</small></div></a>
+        <a class="guide-card" href="admin-service.html"><i class="fas fa-tools"></i><div><b>الخدمات</b><small>تفاصيل الكاميرات والشبكة المحلية، الصور والوصف.</small></div></a>
+        <a class="guide-card" href="admin-tarifs.html"><i class="fas fa-tags"></i><div><b>الأثمنة</b><small>ثمن كل نقطة، الكابل بالمتر حسب الحيط والطريقة.</small></div></a>
+        <a class="guide-card" href="admin-realisations.html"><i class="fas fa-images"></i><div><b>الإنجازات</b><small>صور ووصف الخدمات اللي ديرنا.</small></div></a>
+        <a class="guide-card" href="admin-avant-apres.html"><i class="fas fa-magic"></i><div><b>قبل / بعد</b><small>صور المقارنة.</small></div></a>
+        <a class="guide-card" href="admin-avis.html"><i class="fas fa-star"></i><div><b>آراء الكليان</b><small>قبول، تبديل أو حذف الآراء.</small></div></a>
+        <button type="button" class="guide-card" data-go="images"><i class="fas fa-image"></i><div><b>صورة البانر ديال كل صفحة</b><small>الصورة اللي كتبان لفوق فكل صفحة.</small></div></button>
+        <button type="button" class="guide-card" data-go="faq"><i class="fas fa-question-circle"></i><div><b>الأسئلة الشائعة</b><small>زيد، بدل، حيد أو رتب الأسئلة.</small></div></button>
+        <button type="button" class="guide-card" data-go="zones"><i class="fas fa-map-marker-alt"></i><div><b>مناطق الخدمة</b><small>المدن والأحياء اللي كنخدمو فيها.</small></div></button>
+        <button type="button" class="guide-card" data-go="bandeau"><i class="fas fa-bullhorn"></i><div><b>شريط الإعلان</b><small>رسالة قصيرة لفوق فكل الصفحات (عرض، عطلة…).</small></div></button>
+        <button type="button" class="guide-card" data-go="carte"><i class="fas fa-map"></i><div><b>الخريطة</b><small>خريطة Google Maps فصفحة الاتصال.</small></div></button>
+        <button type="button" class="guide-card" data-go="legal"><i class="fas fa-balance-scale"></i><div><b>المعلومات القانونية</b><small>RC، ICE، IF، العنوان… (صفحة Mentions légales).</small></div></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMAGES ============ -->
+  <section class="panel" data-panel="images" hidden>
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-image"></i> صور البانر</h2>
+        <p>صورة اختيارية لفوق كل صفحة. كنحطو عليها لون خفيف باش يبقى النص مقروء. بلا صورة = التصميم العادي.</p>
+      </div>
+      <div class="theme-switch">
+        <button type="button" class="btn btn-secondary btn-sm" data-prev-theme="dark"><i class="fas fa-moon"></i> معاينة: الوضع الداكن</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-prev-theme="light"><i class="fas fa-sun"></i> الوضع الفاتح</button>
+      </div>
+      <div class="img-grid" id="imgGrid"></div>
+      <input type="file" id="imgFile" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="panel" data-panel="faq" hidden>
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-question-circle"></i> الأسئلة الشائعة (صفحة FAQ)</h2>
+        <p>كتب كل سؤال وجوابو بالفرنسية (ضروري)، والعربية والإنجليزية. إلا خليتي العربية ولا الإنجليزية خاويين كيبان النص الفرنسي.</p>
+      </div>
+      <div class="info-box" id="faqDefaultInfo" hidden>
+        دابا الموقع كيبين الأسئلة الأصلية. ضغط «جيب الأسئلة الحالية» باش تبدا منهم.
+      </div>
+      <div class="rows" id="faqRows"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="faqAdd"><i class="fas fa-plus"></i> زيد سؤال</button>
+        <button type="button" class="btn btn-secondary" id="faqImport"><i class="fas fa-download"></i> جيب الأسئلة الحالية ديال الموقع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ZONES ============ -->
+  <section class="panel" data-panel="zones" hidden>
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-map-marker-alt"></i> مناطق الخدمة</h2>
+        <p>كيبانو فصفحة «الخدمات» وصفحة «اتصل بنا». الأول فاللائحة هو اللي كيتعلم بـ 📍.</p>
+      </div>
+      <div class="info-box" id="zonesDefaultInfo" hidden>
+        دابا الموقع كيبين المناطق الأصلية. ضغط «جيب المناطق الحالية» باش تبدا منهم.
+      </div>
+      <div class="rows" id="zoneRows"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="zoneAdd"><i class="fas fa-plus"></i> زيد منطقة</button>
+        <button type="button" class="btn btn-secondary" id="zoneImport"><i class="fas fa-download"></i> جيب المناطق الحالية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANDEAU ============ -->
+  <section class="panel" data-panel="bandeau" hidden>
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-bullhorn"></i> شريط الإعلان</h2>
+        <p>جملة قصيرة كتبان لفوق فكل صفحات الموقع. الزائر يقدر يسدها.</p>
+      </div>
+      <label class="check-row" style="margin-bottom:1rem;"><input type="checkbox" id="banActif"> <b>نبين الشريط فالموقع</b></label>
+      <div class="lang3">
+        <div class="form-field"><label for="banFr"><span class="flag">FR</span> بالفرنسية <span class="req">*</span></label><textarea id="banFr" class="ltr" dir="ltr" maxlength="200" placeholder="Ex : Visite et devis gratuits cette semaine"></textarea></div>
+        <div class="form-field"><label for="banAr"><span class="flag">AR</span> بالعربية</label><textarea id="banAr" dir="rtl" maxlength="200" placeholder="مثلا: الزيارة والديفي فابور هاد السيمانة"></textarea></div>
+        <div class="form-field"><label for="banEn"><span class="flag">EN</span> بالإنجليزية</label><textarea id="banEn" class="ltr" dir="ltr" maxlength="200" placeholder="Ex: Free visit and quote this week"></textarea></div>
+      </div>
+      <div class="form-field" style="margin-top:0.8rem;">
+        <label for="banLien">رابط (اختياري)</label>
+        <select id="banLienSel">
+          <option value="">بلا رابط</option>
+          <option value="devis.html">صفحة طلب الديفي</option>
+          <option value="estimation.html">التقدير أونلاين (الكاميرات)</option>
+          <option value="contact.html">اتصل بنا</option>
+          <option value="services.html">الخدمات</option>
+          <option value="realisations.html">الإنجازات</option>
+          <option value="faq.html">الأسئلة الشائعة</option>
+          <option value="custom">رابط آخر (https://…)</option>
+        </select>
+        <input type="url" id="banLien" class="ltr" dir="ltr" placeholder="https://…" style="margin-top:0.5rem;" hidden>
+      </div>
+      <div class="preview-label">المعاينة:</div>
+      <div class="ban-prev off" id="banPrev">الشريط مطفي</div>
+    </div>
+  </section>
+
+  <!-- ============ CARTE ============ -->
+  <section class="panel" data-panel="carte" hidden>
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-map"></i> خريطة Google Maps</h2>
+        <p>كتبان تحت «مناطق الخدمة» فصفحة «اتصل بنا». إلا خليتيها خاوية ما كتبانش.</p>
+      </div>
+      <ol class="steps">
+        <li>حل <b>Google Maps</b> وقلب على البلاصة ديالك.</li>
+        <li>ضغط <b>Partager / مشاركة</b> ← <b>Intégrer une carte / تضمين خريطة</b>.</li>
+        <li>ضغط <b>Copier le HTML</b> ولصقو هنا (ولا غير الرابط اللي كيبدا بـ https://www.google.com/maps/embed).</li>
+      </ol>
+      <div class="form-field" style="margin-top:0.8rem;">
+        <label for="mapUrl">الكود ولا الرابط</label>
+        <textarea id="mapUrl" class="ltr" dir="ltr" maxlength="3000" placeholder='<iframe src="https://www.google.com/maps/embed?pb=..."></iframe>'></textarea>
+        <div class="hint" id="mapHint"></div>
+      </div>
+      <div class="preview-label">المعاينة:</div>
+      <div class="map-prev" id="mapPrev"><div class="empty">ما كايناش خريطة</div></div>
+    </div>
+  </section>
+
+  <!-- ============ LEGAL ============ -->
+  <section class="panel" data-panel="legal" hidden>
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-balance-scale"></i> المعلومات القانونية</h2>
+        <p>كيبانو فصفحة «Mentions légales» و«Politique de confidentialité». الخانة الخاوية كتبان «À compléter». كتب كيفما هي فالوراق (RC، ICE…).</p>
+      </div>
+      <div class="form-grid" id="legalGrid"></div>
+      <div class="info-box" style="margin-top:1rem;">الموقع مستضاف عند <b>GitHub Pages</b>: الاسم <span class="ltr" dir="ltr">GitHub, Inc.</span>، العنوان <span class="ltr" dir="ltr">88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA</span>، الموقع <span class="ltr" dir="ltr">https://pages.github.com</span>.
+        <button type="button" class="btn btn-secondary btn-sm" id="legalGh" style="margin-top:0.5rem;"><i class="fas fa-paste"></i> عمر معلومات الاستضافة</button></div>
+    </div>
+  </section>
+
+  <div class="panel-save" id="saveBar" hidden>
+    <div class="state" id="saveState">كلشي محفوظ</div>
+    <button type="button" class="btn btn-secondary" id="undoBtn"><i class="fas fa-undo"></i> <span>رجع كيف كان</span></button>
+    <button type="button" class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> <span>حفظ</span></button>
+  </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="admin-contenu.js"></script>
+<script src="admin-menu.js"></script>
+</body>
+</html>

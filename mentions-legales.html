@@ -647,15 +647,15 @@
           <table class="info-table">
             <tr>
               <td>Raison sociale</td>
-              <td><strong data-brand-name>GARK</strong></td>
+              <td data-c="legal.raison_sociale"><strong data-brand-name>GARK</strong></td>
             </tr>
             <tr>
               <td>Forme juridique</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.forme_juridique" data-c-required><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Siège social</td>
-              <td><em>À compléter</em> (adresse complète, ville, Maroc)</td>
+              <td data-c="legal.siege" data-c-required><em>À compléter</em> (adresse complète, ville, Maroc)</td>
             </tr>
             <tr>
               <td>Téléphone</td>
@@ -667,26 +667,26 @@
             </tr>
             <tr>
               <td>Registre du Commerce (RC)</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.rc" data-c-required><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Identifiant Commun de l'Entreprise (ICE)</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.ice" data-c-required><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Identifiant Fiscal (IF)</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.if_fiscal" data-c-required><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Taxe professionnelle (Patente)</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.patente" data-c-required><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Responsable de la publication</td>
-              <td><em>À compléter</em> (nom du gérant)</td>
+              <td data-c="legal.responsable" data-c-required><em>À compléter</em> (nom du gérant)</td>
             </tr>
           </table>
-          <div class="info-callout">
+          <div class="info-callout" data-c-todo>
             <i class="fas fa-info-circle"></i>
             <div><strong>À compléter :</strong> la forme juridique, l'adresse du siège, le RC, l'ICE, l'IF et la taxe professionnelle doivent être renseignés avant la mise en ligne définitive du site.</div>
           </div>
@@ -704,15 +704,15 @@
           <table class="info-table">
             <tr>
               <td>Nom de l'hébergeur</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.hebergeur_nom"><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Adresse</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.hebergeur_adresse"><em>À compléter</em></td>
             </tr>
             <tr>
               <td>Site web</td>
-              <td><em>À compléter</em></td>
+              <td data-c="legal.hebergeur_site" data-c-link><em>À compléter</em></td>
             </tr>
           </table>
           <p>
@@ -857,7 +857,7 @@
             </tr>
             <tr>
               <td>Par courrier</td>
-              <td><span data-brand-name>GARK</span> — <em>À compléter</em></td>
+              <td><span data-brand-name>GARK</span> — <span data-c="legal.siege"><em>À compléter</em></span></td>
             </tr>
           </table>
 
@@ -1100,5 +1100,6 @@
   <!-- SDK Supabase + config (coordonnées du header/footer, statistiques) -->
   <script src="vendor/supabase/supabase.js"></script>
   <script src="config.js"></script>
+  <script src="site-contenu.js"></script>
 </body>
 </html>

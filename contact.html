@@ -36,6 +36,7 @@
   <!-- Supabase SDK + Config -->
   <script src="vendor/supabase/supabase.js"></script>
   <script src="config.js"></script>
+  <script src="site-contenu.js"></script>
 
   <script>
     // Appliquer le thème AVANT rendu (évite flash)
@@ -915,7 +916,7 @@
       </p>
     </div>
 
-    <div class="zone-grid">
+    <div class="zone-grid" data-c-zones>
       <div class="zone-card"><i class="fas fa-location-dot"></i><span>Fès</span></div>
       <div class="zone-card"><i class="fas fa-location-dot"></i><span>Saïss</span></div>
       <div class="zone-card"><i class="fas fa-location-dot"></i><span>Agdal</span></div>
@@ -923,6 +924,9 @@
       <div class="zone-card"><i class="fas fa-location-dot"></i><span>Zouagha</span></div>
       <div class="zone-card"><i class="fas fa-location-dot"></i><span>Fès-Meknès</span></div>
     </div>
+
+    <!-- Carte Google Maps (réglée dans Admin > محتوى الموقع > الخريطة ; cachée si vide) -->
+    <div class="g-map" data-c-map hidden aria-label="Notre emplacement sur la carte"></div>
   </section>
 
   <!-- FOOTER DYNAMIQUE -->

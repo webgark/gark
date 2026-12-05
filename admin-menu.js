@@ -13,29 +13,31 @@
   const SETTINGS_CACHE_TTL = 5 * 60 * 1000;
 
   const MENU_ITEMS = [
-    { section: 'Général', items: [
-      { key: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie', href: 'admin.html' },
-      { key: 'stats',     label: 'Statistiques', icon: 'fa-chart-bar', href: 'admin-stats.html' }
+    // ar : nom en arabe affiché sous le nom français
+    { section: 'Général · عام', items: [
+      { key: 'dashboard', label: 'Dashboard',    ar: 'لوحة التحكم', icon: 'fa-chart-pie', href: 'admin.html' },
+      { key: 'stats',     label: 'Statistiques', ar: 'الإحصائيات',  icon: 'fa-chart-bar', href: 'admin-stats.html' }
     ]},
-    { section: 'Contenu', items: [
-      { key: 'services',     label: 'Services',      icon: 'fa-tools',  href: 'admin-service.html' },
-      { key: 'realisations', label: 'Réalisations',  icon: 'fa-images', href: 'admin-realisations.html' },
-      { key: 'avant-apres',  label: 'Avant / Après', icon: 'fa-magic',  href: 'admin-avant-apres.html' },
-      { key: 'avis',         label: 'Avis clients',  icon: 'fa-star',   href: 'admin-avis.html' },
-      { key: 'textes',       label: 'Textes du site', icon: 'fa-language', href: 'admin-textes.html' }
+    { section: 'Contenu · محتوى الموقع', items: [
+      { key: 'contenu',      label: 'Contenu du site', ar: 'صور، FAQ، إعلان، قانوني', icon: 'fa-th-large', href: 'admin-contenu.html' },
+      { key: 'textes',       label: 'Textes du site', ar: 'النصوص',        icon: 'fa-language', href: 'admin-textes.html' },
+      { key: 'services',     label: 'Services',       ar: 'الخدمات',       icon: 'fa-tools',  href: 'admin-service.html' },
+      { key: 'realisations', label: 'Réalisations',   ar: 'الإنجازات',     icon: 'fa-images', href: 'admin-realisations.html' },
+      { key: 'avant-apres',  label: 'Avant / Après',  ar: 'قبل / بعد',     icon: 'fa-magic',  href: 'admin-avant-apres.html' },
+      { key: 'avis',         label: 'Avis clients',   ar: 'آراء الكليان',  icon: 'fa-star',   href: 'admin-avis.html' }
     ]},
-    { section: 'Messages', items: [
-      { key: 'devis',    label: 'Demandes de devis', icon: 'fa-file-signature', href: 'admin-devis.html',   badge: 'devis' },
-      { key: 'contacts', label: 'Messages contact',  icon: 'fa-envelope',       href: 'admin-contact.html', badge: 'contacts' },
-      { key: 'agenda',   label: 'Agenda',            icon: 'fa-calendar-alt',   href: 'admin-agenda.html' }
+    { section: 'Messages · الطلبات', items: [
+      { key: 'devis',    label: 'Demandes de devis', ar: 'طلبات الديفي', icon: 'fa-file-signature', href: 'admin-devis.html',   badge: 'devis' },
+      { key: 'contacts', label: 'Messages contact',  ar: 'الرسائل',      icon: 'fa-envelope',       href: 'admin-contact.html', badge: 'contacts' },
+      { key: 'agenda',   label: 'Agenda',            ar: 'المواعيد',     icon: 'fa-calendar-alt',   href: 'admin-agenda.html' }
     ]},
-    { section: 'Chiffrage', items: [
-      { key: 'terrain', label: 'Devis sur place', icon: 'fa-ruler-combined', href: 'admin-terrain.html' },
-      { key: 'tarifs',  label: 'Tarifs',          icon: 'fa-tags',           href: 'admin-tarifs.html' }
+    { section: 'Chiffrage · الحساب', items: [
+      { key: 'terrain', label: 'Devis sur place', ar: 'ديفي فالبلاصة', icon: 'fa-ruler-combined', href: 'admin-terrain.html' },
+      { key: 'tarifs',  label: 'Tarifs',          ar: 'الأثمنة',       icon: 'fa-tags',           href: 'admin-tarifs.html' }
     ]},
-    { section: 'Système', items: [
-      { key: 'settings', label: 'Paramètres',   icon: 'fa-cog',               href: 'admin-parametres.html' },
-      { key: 'site',     label: 'Voir le site', icon: 'fa-external-link-alt', href: 'index.html', external: true }
+    { section: 'Système · النظام', items: [
+      { key: 'settings', label: 'Paramètres',   ar: 'الهاتف، اللوغو، الشبكات', icon: 'fa-cog',               href: 'admin-parametres.html' },
+      { key: 'site',     label: 'Voir le site', ar: 'شوف الموقع',              icon: 'fa-external-link-alt', href: 'index.html', external: true }
     ]}
   ];
 
@@ -447,6 +449,12 @@
         overflow: hidden;
         text-overflow: ellipsis;
         transition: opacity 0.2s ease;
+      }
+
+      .mna-sidebar-link-text .mna-ar {
+        display: block; font-size: 0.72rem; font-weight: 500; opacity: 0.7;
+        font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3;
       }
 
       .mna-admin-wrapper.collapsed .mna-sidebar-link-text {
@@ -882,9 +890,9 @@
                      class="mna-sidebar-link ${isCurrentItem(item) ? 'active' : ''}"
                      data-badge-key="${item.badge || ''}"
                      ${item.external ? 'target="_blank"' : ''}
-                     title="${item.label}">
+                     title="${item.label}${item.ar ? ' · ' + item.ar : ''}">
                     <i class="fas ${item.icon}"></i>
-                    <span class="mna-sidebar-link-text">${item.label}</span>
+                    <span class="mna-sidebar-link-text">${item.label}${item.ar ? `<small class="mna-ar" dir="rtl" lang="ar">${item.ar}</small>` : ''}</span>
                     ${item.badge ? `<span class="mna-sidebar-badge" data-badge="${item.badge}"></span>` : ''}
                   </a>
                 </li>
