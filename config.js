@@ -3,6 +3,22 @@
    Fichier : config.js
    ============================================================ */
 
+// 🛡️ Anti-clickjacking : le site ne s'affiche pas caché dans le cadre
+// (iframe) d'un autre site. GitHub Pages ne permet pas l'en-tête
+// X-Frame-Options, donc on le fait ici.
+(function () {
+  try {
+    if (window.top !== window.self) {
+      var sameSite = false;
+      try { sameSite = window.top.location.origin === window.location.origin; } catch (e) {}
+      if (!sameSite) {
+        document.documentElement.style.display = 'none';
+        window.top.location = window.self.location.href;
+      }
+    }
+  } catch (e) {}
+})();
+
 // 🔑 IDENTIFIANTS SUPABASE
 const SUPABASE_CONFIG = {
   url: 'https://stzydjjbhgyzdtqxvnvj.supabase.co',
