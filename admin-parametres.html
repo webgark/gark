@@ -257,6 +257,31 @@
     }
     .form-field .input-icon-wrap input { padding-left: 2.4rem; }
 
+    /* Villes desservies (Zone d'intervention) */
+    .ville-rows { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.9rem; }
+    .ville-row { display: grid; grid-template-columns: 30px 1fr 1fr 1fr auto; gap: 0.5rem; align-items: center; }
+    .ville-row .num { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--teal); color: #fff; font-weight: 700; font-size: 0.8rem; }
+    .ville-row input, .ville-add select { width: 100%; padding: 0.6rem 0.75rem; min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: rgb(var(--g-k950-rgb, 7 9 12) / 0.5); color: var(--white); font: inherit; font-size: 0.88rem; outline: none; }
+    .ville-row input:focus, .ville-add select:focus { border-color: var(--teal); }
+    .ville-row .acts { display: flex; gap: 0.3rem; }
+    .ville-row .icon-btn { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text-light); display: inline-grid; place-items: center; cursor: pointer; }
+    .ville-row .icon-btn:hover { border-color: var(--teal); color: var(--white); }
+    .ville-row .icon-btn.del:hover { border-color: #eb4046; color: #eb4046; }
+    .ville-row .icon-btn:disabled { opacity: .35; cursor: default; }
+    .ville-empty { padding: 0.8rem 1rem; border-radius: 10px; border: 1px dashed var(--border); color: var(--text-muted); font-size: 0.85rem; }
+    .ville-add { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .ville-add select { flex: 1; min-width: 200px; width: auto; }
+    .ville-check { display: flex; gap: 0.6rem; align-items: center; margin-top: 1rem; font-size: 0.88rem; color: var(--text-light); cursor: pointer; }
+    .ville-check input { width: 20px; height: 20px; accent-color: var(--teal); }
+    .ville-prev-label { font-size: 0.78rem; color: var(--text-muted); margin: 1rem 0 0.4rem; }
+    .ville-prev { display: grid; gap: 0.4rem; }
+    .ville-prev div { padding: 0.55rem 0.8rem; border-radius: 10px; border: 1px dashed var(--border); font-size: 0.86rem; color: var(--text-light); }
+    .ville-prev b { color: var(--white); }
+    @media (max-width: 760px) {
+      .ville-row { grid-template-columns: 30px 1fr auto; }
+      .ville-row input.v-ar, .ville-row input.v-en { grid-column: 2 / 3; }
+    }
+
     /* ============================================================
        LOGO UPLOADER
        ============================================================ */
@@ -604,18 +629,26 @@
     </div>
   </div>
 
-  <!-- ZONE -->
-  <div class="card">
+  <!-- ZONE : villes desservies (table site_contenu, clé « villes ») -->
+  <div class="card" id="zone">
     <div class="card-header">
-      <h2><i class="fas fa-map-marker-alt"></i> Zone d'intervention</h2>
-      <p>Texte affiché dans le header (top-bar)</p>
+      <h2><i class="fas fa-map-marker-alt"></i> Zone d'intervention — المدن اللي كنخدمو فيها</h2>
+      <p dir="rtl" style="text-align:right">زيد ولا حيد المدن. كيتبدلو فكاع الموقع: العناوين، الجمل، الهيدر، الفوتر، صفحة الاتصال وSEO، بـ 3 لغات. الأولى هي المدينة الرئيسية.</p>
     </div>
-    <div class="form-grid">
-      <div class="form-field full">
-        <label>Zone d'intervention</label>
-        <input type="text" data-field="zone" placeholder="Fès et ses environs">
-      </div>
+    <div class="social-warning" id="villesWarning" dir="rtl" hidden>
+      <i class="fas fa-exclamation-triangle"></i>
+      خدم أولا الملف <b>supabase-villes.sql</b> فـ Supabase &gt; SQL Editor، ومن بعد عاود حمّل الصفحة.
     </div>
+    <div class="ville-rows" id="villeRows"></div>
+    <div class="ville-add">
+      <select id="villePick" aria-label="اختار مدينة"></select>
+      <button type="button" class="btn btn-primary" id="villePickAdd"><i class="fas fa-plus"></i> <span>زيد</span></button>
+      <button type="button" class="btn btn-secondary" id="villeAdd"><i class="fas fa-pen"></i> <span>مدينة أخرى</span></button>
+    </div>
+    <label class="ville-check"><input type="checkbox" id="villeEnv"> <span dir="rtl">زيد «ونواحيها»</span> (Fès et ses environs)</label>
+    <div class="ville-prev-label" dir="rtl" style="text-align:right">كيفاش غادي تبان فالموقع:</div>
+    <div class="ville-prev" id="villePrev"></div>
+    <input type="hidden" data-field="zone">
   </div>
 
   <!-- GOOGLE ANALYTICS -->
@@ -700,6 +733,23 @@ const SettingsAdmin = (function () {
     facebook_url: '', instagram_url: '', youtube_url: '', tiktok_url: '',
     whatsapp: '', linkedin_url: '', x_url: '',
     ga_id: ''
+  };
+
+  // Villes proposées (on peut aussi écrire une autre ville)
+  const VILLES_MA = [
+    ['Fès', 'فاس', 'Fès'], ['Meknès', 'مكناس', 'Meknes'], ['Ifrane', 'إفران', 'Ifrane'], ['Sefrou', 'صفرو', 'Sefrou'],
+    ['Taza', 'تازة', 'Taza'], ['Moulay Yacoub', 'مولاي يعقوب', 'Moulay Yacoub'], ['El Hajeb', 'الحاجب', 'El Hajeb'],
+    ['Azrou', 'أزرو', 'Azrou'], ['Taounate', 'تاونات', 'Taounate'], ['Rabat', 'الرباط', 'Rabat'], ['Salé', 'سلا', 'Salé'],
+    ['Kénitra', 'القنيطرة', 'Kenitra'], ['Casablanca', 'الدار البيضاء', 'Casablanca'], ['Mohammedia', 'المحمدية', 'Mohammedia'],
+    ['Tanger', 'طنجة', 'Tangier'], ['Tétouan', 'تطوان', 'Tetouan'], ['Oujda', 'وجدة', 'Oujda'], ['Nador', 'الناظور', 'Nador'],
+    ['Marrakech', 'مراكش', 'Marrakesh'], ['Agadir', 'أكادير', 'Agadir'], ['Béni Mellal', 'بني ملال', 'Beni Mellal'],
+    ['El Jadida', 'الجديدة', 'El Jadida'], ['Khémisset', 'الخميسات', 'Khemisset'], ['Errachidia', 'الرشيدية', 'Errachidia']
+  ];
+  const VILLES_DEF = { items: [{ fr: 'Fès', ar: 'فاس', en: 'Fès' }], environs: true };
+  const villes = {
+    original: JSON.parse(JSON.stringify(VILLES_DEF)),
+    current:  JSON.parse(JSON.stringify(VILLES_DEF)),
+    ok: true          // false = supabase-villes.sql pas encore exécuté
   };
 
   const state = {
@@ -787,6 +837,7 @@ const SettingsAdmin = (function () {
 
       renderForm();
       renderLogoPreview();
+      await loadVilles();
       markDirty();
       updateConnection(true);
     } catch (err) {
@@ -796,6 +847,133 @@ const SettingsAdmin = (function () {
     } finally {
       hideLoader();
     }
+  }
+
+  /* ============================================================
+     VILLES DESSERVIES (site_contenu, clé « villes »)
+     ============================================================ */
+  function vnorm(x) { return String(x || '').replace(/\s+/g, ' ').trim(); }
+  function cleanVilles(v) {
+    const items = ((v && v.items) || [])
+      .map(z => ({ fr: vnorm(z && z.fr), ar: vnorm(z && z.ar), en: vnorm(z && z.en) }))
+      .filter(z => z.fr || z.ar || z.en);
+    return { items, environs: !(v && v.environs === false) };
+  }
+  async function loadVilles() {
+    const r = await supabase.from('site_contenu').select('valeur').eq('cle', 'villes').maybeSingle();
+    villes.ok = !r.error && !!r.data;
+    document.getElementById('villesWarning').hidden = villes.ok;
+    const v = r.data && r.data.valeur && Array.isArray(r.data.valeur.items) && r.data.valeur.items.length
+      ? cleanVilles(r.data.valeur) : JSON.parse(JSON.stringify(VILLES_DEF));
+    villes.original = JSON.parse(JSON.stringify(v));
+    villes.current  = JSON.parse(JSON.stringify(v));
+    renderVilles();
+  }
+  function villeName(z, l) { return vnorm(z[l]) || vnorm(z.fr) || vnorm(z.en) || vnorm(z.ar); }
+  function villesPhrase(items, l, env) {
+    const a = items.map(z => villeName(z, l)).filter(Boolean);
+    if (!a.length) a.push({ fr: 'Fès', ar: 'فاس', en: 'Fès' }[l]);
+    if (env) {
+      if (l === 'ar') return a.join('، ') + ' ونواحيها';
+      if (l === 'en') return a.join(', ') + ' and surrounding areas';
+      return a.join(', ') + (a.length > 1 ? ' et leurs environs' : ' et ses environs');
+    }
+    if (a.length < 2) return a[0];
+    const last = a.pop();
+    return l === 'ar' ? a.join('، ') + ' و' + last : a.join(', ') + (l === 'en' ? ' and ' : ' et ') + last;
+  }
+  function renderVillePrev() {
+    const items = villes.current.items.filter(z => villeName(z, 'fr'));
+    const env = villes.current.environs !== false;
+    document.getElementById('villePrev').innerHTML =
+      '<div dir="rtl">في <b>' + esc(villesPhrase(items, 'ar', env)) + '</b></div>' +
+      '<div dir="ltr">Installation à <b>' + esc(villesPhrase(items, 'fr', env)) + '</b></div>' +
+      '<div dir="ltr">Installation in <b>' + esc(villesPhrase(items, 'en', env)) + '</b></div>';
+  }
+  function renderVillePick() {
+    const have = villes.current.items.map(z => vnorm(z.fr).toLowerCase());
+    document.getElementById('villePick').innerHTML = '<option value="">— اختار مدينة من اللائحة —</option>' +
+      VILLES_MA.map((c, i) => have.includes(c[0].toLowerCase()) ? '' :
+        '<option value="' + i + '">' + esc(c[1] + ' — ' + c[0]) + '</option>').join('');
+  }
+  function renderVilles() {
+    const items = villes.current.items;
+    document.getElementById('villeEnv').checked = villes.current.environs !== false;
+    document.getElementById('villeRows').innerHTML = items.length ? items.map((z, i) =>
+      '<div class="ville-row">' +
+        '<span class="num">' + (i + 1) + '</span>' +
+        '<input data-v="fr" data-i="' + i + '" dir="ltr" maxlength="40" placeholder="FR * (ex : Meknès)" value="' + esc(z.fr) + '">' +
+        '<input class="v-ar" data-v="ar" data-i="' + i + '" dir="rtl" maxlength="40" placeholder="AR (مثلا: مكناس)" value="' + esc(z.ar) + '">' +
+        '<input class="v-en" data-v="en" data-i="' + i + '" dir="ltr" maxlength="40" placeholder="EN (ex: Meknes)" value="' + esc(z.en) + '">' +
+        '<span class="acts">' +
+          '<button type="button" class="icon-btn" data-vmove="' + i + '" title="طلع (تولي هي الرئيسية)"' + (i === 0 ? ' disabled' : '') + '><i class="fas fa-arrow-up"></i></button>' +
+          '<button type="button" class="icon-btn del" data-vdel="' + i + '" title="حيد"><i class="fas fa-trash"></i></button>' +
+        '</span></div>').join('')
+      : '<div class="ville-empty">ما كاينة حتى مدينة. زيد على الأقل وحدة.</div>';
+    renderVillePick();
+    renderVillePrev();
+  }
+  function villesChanged() {
+    return JSON.stringify(cleanVilles(villes.current)) !== JSON.stringify(cleanVilles(villes.original));
+  }
+  function addVille(z) {
+    villes.current.items.push(z);
+    renderVilles(); markDirty();
+  }
+  function initVilles() {
+    const $ = id => document.getElementById(id);
+    $('villePickAdd').addEventListener('click', () => {
+      const i = $('villePick').value;
+      if (i === '') { $('villePick').focus(); return; }
+      const c = VILLES_MA[+i];
+      addVille({ fr: c[0], ar: c[1], en: c[2] });
+    });
+    $('villePick').addEventListener('change', () => { if ($('villePick').value !== '') $('villePickAdd').click(); });
+    $('villeAdd').addEventListener('click', () => {
+      addVille({ fr: '', ar: '', en: '' });
+      const ins = $('villeRows').querySelectorAll('input[data-v="fr"]');
+      if (ins.length) ins[ins.length - 1].focus();
+    });
+    $('villeEnv').addEventListener('change', () => { villes.current.environs = $('villeEnv').checked; renderVillePrev(); markDirty(); });
+    $('villeRows').addEventListener('input', (e) => {
+      const el = e.target; if (!el.dataset.v) return;
+      villes.current.items[+el.dataset.i][el.dataset.v] = el.value;
+      renderVillePrev(); markDirty();
+    });
+    $('villeRows').addEventListener('change', renderVillePick);
+    $('villeRows').addEventListener('click', (e) => {
+      const items = villes.current.items;
+      const m = e.target.closest('[data-vmove]'), d = e.target.closest('[data-vdel]');
+      if (m) { const i = +m.dataset.vmove; if (i < 1) return; [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderVilles(); markDirty(); }
+      if (d) { items.splice(+d.dataset.vdel, 1); renderVilles(); markDirty(); }
+    });
+  }
+  // Vérifie puis enregistre les villes (appelé par saveAll)
+  function checkVilles() {
+    const v = cleanVilles(villes.current);
+    if (!v.items.length) return 'Zone d\'intervention : زيد على الأقل مدينة وحدة.';
+    for (let n = 0; n < v.items.length; n++) {
+      if (!v.items[n].fr) return 'Zone d\'intervention : المدينة رقم ' + (n + 1) + ' خاصها الاسم بالفرنسية.';
+      if (/[<>{}"]/.test(v.items[n].fr + v.items[n].ar + v.items[n].en)) return 'Zone d\'intervention : المدينة رقم ' + (n + 1) + ' فيها رموز ممنوعة (< > { } ").';
+    }
+    return '';
+  }
+  async function saveVilles() {
+    const v = cleanVilles(villes.current);
+    const r = await supabase.from('site_contenu')
+      .upsert({ cle: 'villes', valeur: v, updated_at: new Date().toISOString() }, { onConflict: 'cle' });
+    if (r.error) {
+      if (/site_contenu_cle_ok|check constraint|site_contenu/i.test(String(r.error.message || ''))) {
+        throw new Error('خدم أولا supabase-villes.sql فـ Supabase > SQL Editor.');
+      }
+      throw r.error;
+    }
+    villes.original = JSON.parse(JSON.stringify(v));
+    villes.current  = JSON.parse(JSON.stringify(v));
+    villes.ok = true;
+    document.getElementById('villesWarning').hidden = true;
+    try { localStorage.removeItem('gark-contenu-v1'); } catch (e) {}
+    renderVilles();
   }
 
   /* ============================================================
@@ -996,6 +1174,7 @@ const SettingsAdmin = (function () {
   function hasChanges() {
     if (state.pendingLogoFile) return true;
     if (state.pendingRemove && state.original.logo_url) return true;
+    if (villesChanged()) return true;
 
     for (const k of FIELDS.concat(SOCIAL_FIELDS, ['ga_id'])) {
       const a = String(state.original[k] ?? '');
@@ -1033,6 +1212,15 @@ const SettingsAdmin = (function () {
     showLoader();
 
     try {
+      // 0️⃣ Villes desservies (site_contenu) + texte « zone » gardé à jour dans settings
+      if (villesChanged()) {
+        const msg = checkVilles();
+        if (msg) throw new Error(msg);
+        await saveVilles();
+        const v = cleanVilles(villes.current);
+        state.current.zone = villesPhrase(v.items, 'fr', v.environs);
+      }
+
       // 1️⃣ Upload du nouveau logo si en attente
       let newLogoUrl = state.current.logo_url;
 
@@ -1138,6 +1326,8 @@ const SettingsAdmin = (function () {
     state.current = JSON.parse(JSON.stringify(state.original));
     state.pendingLogoFile = null;
     state.pendingRemove = false;
+    villes.current = JSON.parse(JSON.stringify(villes.original));
+    renderVilles();
 
     renderForm();
     renderLogoPreview();
@@ -1185,6 +1375,9 @@ const SettingsAdmin = (function () {
   function boot() {
     loadAll();
     initDragDrop();
+    initVilles();
+    renderVilles();
+    if (location.hash === '#zone') setTimeout(() => document.getElementById('zone')?.scrollIntoView({ behavior: 'smooth' }), 400);
 
     window.addEventListener('beforeunload', (e) => {
       if (hasChanges()) { e.preventDefault(); e.returnValue = ''; }

@@ -207,21 +207,8 @@
           '<button type="button" class="icon-btn" data-zmove="-1" data-i="' + i + '" title="طلع"' + (i === 0 ? ' disabled' : '') + '><i class="fas fa-arrow-up"></i></button>' +
           '<button type="button" class="icon-btn del" data-zdel="' + i + '" title="حيد"><i class="fas fa-trash"></i></button>' +
         '</span></div>';
-    }).join('') : '<div class="empty">ما كاينة حتى منطقة هنا. الموقع كيبين المناطق الأصلية.</div>';
+    }).join('') : '<div class="empty">ما كاينة حتى منطقة هنا. الموقع كيبين المدن.</div>';
   }
-  async function importZones() {
-    ui.loader(true);
-    try {
-      var doc = await fetchDoc('contact.html');
-      var list = Array.prototype.map.call(doc.querySelectorAll('.zone-grid .zone-card span'), function (s) { return tr3(s.textContent); });
-      draft.zones = draft.zones || {};
-      draft.zones.items = (draft.zones.items || []).concat(list);
-      renderZones(); changed();
-      ui.toast(list.length + ' مناطق تزادو. ضغط «حفظ»', 'info');
-    } catch (err) { ui.toast('ما قدرناش نجيبو المناطق: ' + err.message, 'error'); }
-    finally { ui.loader(false); }
-  }
-
   /* ---------------- Bandeau ---------------- */
   var PAGE_LINKS = ['devis.html', 'estimation.html', 'contact.html', 'services.html', 'realisations.html', 'faq.html'];
   function renderBandeau() {
@@ -413,7 +400,6 @@
       renderZones(); changed();
       var ins = $('zoneRows').querySelectorAll('input[data-z="fr"]'); if (ins.length) ins[ins.length - 1].focus();
     });
-    $('zoneImport').addEventListener('click', importZones);
     $('zoneRows').addEventListener('input', function (e) {
       var el = e.target; if (!el.dataset.z) return;
       draft.zones.items[+el.dataset.i][el.dataset.z] = el.value; changed();

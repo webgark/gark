@@ -487,7 +487,7 @@
     <button class="tab" role="tab" data-tab="guide" aria-selected="true"><i class="fas fa-compass"></i> فين نبدل؟</button>
     <button class="tab" role="tab" data-tab="images"><i class="fas fa-image"></i> صور البانر <span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="faq"><i class="fas fa-question-circle"></i> الأسئلة الشائعة <span class="dot"></span></button>
-    <button class="tab" role="tab" data-tab="zones"><i class="fas fa-map-marker-alt"></i> المناطق <span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="zones"><i class="fas fa-map-marker-alt"></i> الأحياء <span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="bandeau"><i class="fas fa-bullhorn"></i> شريط الإعلان <span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="carte"><i class="fas fa-map"></i> الخريطة <span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="legal"><i class="fas fa-balance-scale"></i> المعلومات القانونية <span class="dot"></span></button>
@@ -510,7 +510,8 @@
         <a class="guide-card" href="admin-avis.html"><i class="fas fa-star"></i><div><b>آراء الكليان</b><small>قبول، تبديل أو حذف الآراء.</small></div></a>
         <button type="button" class="guide-card" data-go="images"><i class="fas fa-image"></i><div><b>صورة البانر ديال كل صفحة</b><small>الصورة اللي كتبان لفوق فكل صفحة.</small></div></button>
         <button type="button" class="guide-card" data-go="faq"><i class="fas fa-question-circle"></i><div><b>الأسئلة الشائعة</b><small>زيد، بدل، حيد أو رتب الأسئلة.</small></div></button>
-        <button type="button" class="guide-card" data-go="zones"><i class="fas fa-map-marker-alt"></i><div><b>مناطق الخدمة</b><small>المدن والأحياء اللي كنخدمو فيها.</small></div></button>
+        <a class="guide-card" href="admin-parametres.html#zone"><i class="fas fa-city"></i><div><b>المدن اللي كنخدمو فيها</b><small>Paramètres &gt; Zone d'intervention. كتبدل فكاع الموقع.</small></div></a>
+        <button type="button" class="guide-card" data-go="zones"><i class="fas fa-map-marker-alt"></i><div><b>الأحياء (اختياري)</b><small>لائحة مفصلة فصفحة «الخدمات» و«اتصل بنا».</small></div></button>
         <button type="button" class="guide-card" data-go="bandeau"><i class="fas fa-bullhorn"></i><div><b>شريط الإعلان</b><small>رسالة قصيرة لفوق فكل الصفحات (عرض، عطلة…).</small></div></button>
         <button type="button" class="guide-card" data-go="carte"><i class="fas fa-map"></i><div><b>الخريطة</b><small>خريطة Google Maps فصفحة الاتصال.</small></div></button>
         <button type="button" class="guide-card" data-go="legal"><i class="fas fa-balance-scale"></i><div><b>المعلومات القانونية</b><small>RC، ICE، IF، العنوان… (صفحة Mentions légales).</small></div></button>
@@ -556,16 +557,15 @@
   <section class="panel" data-panel="zones" hidden>
     <div class="card">
       <div class="card-header">
-        <h2><i class="fas fa-map-marker-alt"></i> مناطق الخدمة</h2>
-        <p>كيبانو فصفحة «الخدمات» وصفحة «اتصل بنا». الأول فاللائحة هو اللي كيتعلم بـ 📍.</p>
+        <h2><i class="fas fa-map-marker-alt"></i> الأحياء (اختياري)</h2>
+        <p>كيبانو فصفحة «الخدمات» وصفحة «اتصل بنا». إلا خليتيها خاوية، كيبانو المدن ديال Paramètres &gt; Zone d'intervention.</p>
       </div>
       <div class="info-box" id="zonesDefaultInfo" hidden>
-        دابا الموقع كيبين المناطق الأصلية. ضغط «جيب المناطق الحالية» باش تبدا منهم.
+        خاوية: الموقع كيبين المدن ديال Paramètres &gt; Zone d'intervention.
       </div>
       <div class="rows" id="zoneRows"></div>
       <div class="form-actions">
         <button type="button" class="btn btn-secondary" id="zoneAdd"><i class="fas fa-plus"></i> زيد منطقة</button>
-        <button type="button" class="btn btn-secondary" id="zoneImport"><i class="fas fa-download"></i> جيب المناطق الحالية</button>
       </div>
     </div>
   </section>
