@@ -2,7 +2,7 @@
      GARK — Footer Component
      Fichier : footer.html
      Usage : À inclure dans toutes les pages du projet
-     Contient : Variables de thème globales + Bouton toggle + Footer
+     Contient : Variables de thème globales + Footer
      ============================================================ -->
 
 <!-- ===== FontAwesome 6 ===== -->
@@ -114,48 +114,6 @@
     margin: 0 auto;
     padding: 0 1.8rem;
   }
-
-  /* ============================================================
-     BOUTON TOGGLE THÈME — FIXE EN BAS À DROITE
-     ============================================================ */
-  .theme-toggle {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9999;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: var(--mna-toggle-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1.5px solid var(--mna-toggle-border);
-    color: var(--mna-toggle-color);
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  .theme-toggle:hover {
-    transform: scale(1.12) rotate(15deg);
-    border-color: var(--mna-teal);
-    background: var(--mna-toggle-hover-bg);
-    box-shadow: 0 0 30px rgb(var(--g-cam-rgb, 59 130 246) / calc(0.55 * var(--g-glow, 1))), 0 10px 30px rgba(0, 0, 0, 0.3);
-  }
-
-  .theme-toggle i {
-    transition: transform 0.4s ease;
-    pointer-events: none;
-  }
-
-  [data-theme="light"] .theme-toggle .fa-moon { display: inline-block; }
-  [data-theme="light"] .theme-toggle .fa-sun  { display: none; }
-  [data-theme="dark"] .theme-toggle .fa-moon  { display: none; }
-  [data-theme="dark"] .theme-toggle .fa-sun   { display: inline-block; }
 
   /* ============================================================
      TOP SECTION — CTA & Description
@@ -494,7 +452,7 @@
   }
 
   .mna-footer-bottom .legal-links .sep {
-    color: rgba(255, 255, 255, 0.15);
+    color: var(--mna-border);
     font-size: 0.7rem;
   }
 
@@ -541,13 +499,6 @@
       font-size: 0.8rem;
       padding: 0.75rem 1.5rem;
     }
-    .theme-toggle {
-      width: 48px;
-      height: 48px;
-      bottom: 18px;
-      right: 18px;
-      font-size: 1.05rem;
-    }
   }
 
   @media (max-width: 420px) {
@@ -556,13 +507,6 @@
     .mna-footer-cta .cta-button {
       width: 100%;
       justify-content: center;
-    }
-    .theme-toggle {
-      width: 44px;
-      height: 44px;
-      bottom: 14px;
-      right: 14px;
-      font-size: 1rem;
     }
   }
 
@@ -717,14 +661,6 @@
 </footer>
 
 <!-- ============================================================
-     BOUTON TOGGLE THÈME — FIXE EN BAS À DROITE
-     ============================================================ -->
-<button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre" title="Changer de thème">
-  <i class="fas fa-moon"></i>
-  <i class="fas fa-sun"></i>
-</button>
-
-<!-- ============================================================
      SCRIPT : TOGGLE THÈME + SETTINGS + SERVICES DYNAMIQUES
      ============================================================ -->
 <script>
@@ -739,18 +675,7 @@
     const savedTheme = localStorage.getItem('mna-theme') || 'light';
     html.setAttribute('data-theme', savedTheme);
 
-    function bindToggle() {
-      const btn = document.getElementById('themeToggle');
-      if (!btn || btn.dataset.bound === '1') return;
-
-      btn.dataset.bound = '1';
-      btn.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('mna-theme', next);
-      });
-    }
+    // Le bouton thème est maintenant dans le header (header.html).
 
     /* ============================================================
        2. CONSTANTES & HELPERS
@@ -963,7 +888,6 @@
        5. INIT
        ============================================================ */
     function init() {
-      bindToggle();
       loadSettings();
       loadServicesFromDB(); // ✅ Charge les services dynamiquement
     }
