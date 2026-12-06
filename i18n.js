@@ -63,6 +63,9 @@
   }
   function known(k) { return !!(DICT[k] || OVR[k]); }
 
+  // ---- Ajouts : page devis (ville choisie dans la liste des villes desservies) ----
+  Object.assign(DICT, {"Ville": ["المدينة", "City"], "Quartier": ["الحي", "Neighbourhood"], "Choisissez votre ville…": ["اختر مدينتك…", "Choose your city…"], "Nous intervenons à {villes}.": ["نشتغل في {villes}.", "We work in {villes}."], "Budget pour l'installation (hors matériel)": ["ميزانية التركيب (بدون المعدات)", "Budget for the installation (equipment not included)"], "Envoi impossible — appelez-nous": ["تعذر الإرسال — اتصل بنا", "Could not send — please call us"], "Moins de 1 500 DH": ["أقل من 1500 درهم", "Less than 1,500 MAD"], "1 500 – 3 000 DH": ["1500 – 3000 درهم", "1,500 – 3,000 MAD"], "Plus de 12 000 DH": ["أكثر من 12000 درهم", "More than 12,000 MAD"]});
+
   // ---- Villes desservies (Admin > Paramètres > Zone d'intervention, table site_contenu « villes ») ----
   // Dans les textes : {villes} = « Fès, Meknès et Ifrane », {ville} = la 1re ville,
   // {zone} = « Fès, Meknès et leurs environs ». Liste vide = Fès.
