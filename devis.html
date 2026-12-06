@@ -677,6 +677,15 @@
     .more-details summary i { margin-inline-end: .4rem; transition: transform .2s; }
     .more-details[open] summary i { transform: rotate(45deg); }
     .more-body { padding: 0 1.1rem 1rem; }
+    .field-hint { margin-top: .4rem; font-size: .78rem; color: var(--mna-text-light); }
+    .field-hint i { color: var(--mna-teal-hover); margin-inline-end: .3rem; }
+
+    /* Arabe (droite à gauche) */
+    .form-step-sub { margin-left: 0; margin-inline-start: 2.2rem; }
+    .faq-trigger { text-align: start; }
+    html[dir="rtl"] .field select { background-position: left 1rem center; padding-right: 1rem; padding-left: 2.5rem; }
+    html[dir="rtl"] .field input[type="tel"] { text-align: right; }
+    html[dir="rtl"] .btn-submit:hover i { transform: scaleX(-1) translateX(5px); }
   </style>
   <!-- Traduction FR / AR / EN -->
   <script src="i18n.js"></script>
@@ -699,7 +708,7 @@
     <div class="hero-devis-inner">
       <div class="hero-meta">
         <span><span data-settings-text="name">GARK</span> / Devis</span>
-        <span class="right">Édition 2026</span>
+        <span class="right">Installation sans acompte</span>
       </div>
 
       <div class="hero-badge-devis">
@@ -776,13 +785,21 @@
             </div>
             <div class="field">
               <label for="telephone">Téléphone <span class="req">*</span></label>
-              <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" placeholder="Ex : 06 12 34 56 78" required>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" placeholder="Ex : 06 12 34 56 78" dir="ltr" required>
             </div>
             <div class="field">
-              <label for="commune">Ville / quartier <span class="req">*</span></label>
-              <input type="text" id="commune" name="commune" placeholder="Ex : {ville}" required>
+              <label for="ville">Ville <span class="req">*</span></label>
+              <!-- Villes réglées dans Admin > Paramètres > Zone d'intervention -->
+              <select id="ville" name="ville" required>
+                <option value="" disabled selected>Choisissez votre ville…</option>
+              </select>
+              <p class="field-hint"><i class="fas fa-map-marker-alt"></i> <span>Nous intervenons à {villes}.</span></p>
             </div>
             <div class="field">
+              <label for="quartier">Quartier <span class="opt">(facultatif)</span></label>
+              <input type="text" id="quartier" name="quartier" autocomplete="address-level3">
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
               <label for="email">Email <span class="opt">(facultatif)</span></label>
               <input type="email" id="email" name="email" autocomplete="email">
             </div>
@@ -843,7 +860,7 @@
                   <input type="number" id="surface" name="surface" placeholder="Ex : 4" min="0">
                 </div>
                 <div class="field" style="grid-column: 1 / -1;">
-                  <label for="budget">Budget envisagé</label>
+                  <label for="budget">Budget pour l'installation (hors matériel)</label>
                   <select id="budget" name="budget">
                     <option value="" selected>Sélectionnez…</option>
                     <option>Moins de 3 000 DH</option>
@@ -1023,6 +1040,18 @@
 
       <div class="faq-item">
         <button class="faq-trigger" type="button">
+          <span>Faut-il payer une avance ?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            Non. Aucune avance n'est demandée. Vous payez à la fin des travaux, une fois que tout est installé et testé.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button">
           <span>Sur quelle base est calculé le devis ?</span>
           <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
         </button>
@@ -1171,20 +1200,6 @@
         if (sideEmailLink && settings.email) {
           sideEmailLink.setAttribute('href', 'mailto:' + settings.email);
         }
-
-        // ✅ Affiche l'email secondaire (email) si différent de email
-        const emailCard = document.getElementById('sideEmail2Card');
-        const emailLink = document.getElementById('sideEmail2Link');
-        const emailText = document.getElementById('sideEmail2Text');
-
-        if (emailCard && emailLink && emailText &&
-            settings.email && settings.email !== settings.email) {
-          emailCard.style.display = 'block';
-          emailText.textContent = settings.email;
-          emailLink.setAttribute('href', 'mailto:' + settings.email);
-        } else if (emailCard) {
-          emailCard.style.display = 'none';
-        }
       }
 
       async function loadSettings() {
@@ -1205,7 +1220,7 @@
             try {
               const { data, error } = await supabase
                 .from('settings')
-                .select('name, siret, phone, email, email, zone')
+                .select('name, phone, email')
                 .eq('id', ROW_ID)
                 .maybeSingle();
 
@@ -1333,6 +1348,30 @@
       })();
 
       /* ============================================================
+         3 bis. VILLES DESSERVIES (Admin > Paramètres > Zone d'intervention)
+         Valeur envoyée = nom français de la ville (même nom dans l'admin).
+         ============================================================ */
+      function buildVilles() {
+        const select = document.getElementById('ville');
+        const I = window.GARK_I18N;
+        if (!select || !I || !I.villes) return;
+        const fr = I.villes('fr');
+        const shown = I.villes();
+        const keep = select.value;
+        const ph = I.t('Choisissez votre ville…');
+        let html = `<option value="" disabled${keep ? '' : ' selected'}>${GARK_SAFE.esc(ph)}</option>`;
+        fr.forEach((v, i) => {
+          html += `<option value="${GARK_SAFE.esc(v)}"${v === keep ? ' selected' : ''}>${GARK_SAFE.esc(shown[i] || v)}</option>`;
+        });
+        select.innerHTML = html;
+        // Une seule ville : déjà choisie
+        if (!select.value && fr.length === 1) select.value = fr[0];
+      }
+      buildVilles();
+      document.addEventListener('gark:villes', buildVilles);
+      document.addEventListener('gark:lang', () => setTimeout(buildVilles, 0));
+
+      /* ============================================================
          4. FAQ ACCORDION
          ============================================================ */
       document.querySelectorAll('.faq-trigger').forEach(trigger => {
@@ -1364,17 +1403,15 @@
         const client = window.MNA ? window.MNA.getClient() : null;
 
         if (!client) {
-          console.warn('⚠️ Supabase indisponible — simulation');
+          console.warn('⚠️ Supabase indisponible');
+          const tr0 = (x) => (window.GARK_I18N ? window.GARK_I18N.t(x) : x);
+          btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + tr0('Envoi impossible — appelez-nous');
+          btn.style.background = 'linear-gradient(135deg, #eb4046, #c5303a)';
           setTimeout(() => {
-            btn.innerHTML = '<i class="fas fa-check"></i> Demande envoyée !';
-            btn.style.background = 'linear-gradient(135deg, #25d366, #1da851)';
-            setTimeout(() => {
-              btn.innerHTML = original;
-              btn.disabled = false;
-              btn.style.background = '';
-              form.reset();
-            }, 3000);
-          }, 1500);
+            btn.innerHTML = original;
+            btn.disabled = false;
+            btn.style.background = '';
+          }, 4000);
           return;
         }
 
@@ -1388,7 +1425,8 @@
             projet: (fd.get('projet') || '').toString().trim(),
             delai: (fd.get('delai') || '').toString().trim(),
             surface: parseInt(fd.get('surface')) || null,
-            commune: (fd.get('commune') || '').toString().trim(),
+            commune: [fd.get('ville'), fd.get('quartier')]
+              .map(v => (v || '').toString().trim()).filter(Boolean).join(' · '),
             type_terrain: (fd.get('type_terrain') || '').toString().trim(),
             budget: (fd.get('budget') || '').toString().trim(),
             message: (fd.get('message') || '').toString().trim(),
