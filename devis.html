@@ -863,11 +863,12 @@
                   <label for="budget">Budget pour l'installation (hors matériel)</label>
                   <select id="budget" name="budget">
                     <option value="" selected>Sélectionnez…</option>
-                    <option>Moins de 3 000 DH</option>
-                    <option>3 000 – 6 000 DH</option>
-                    <option>6 000 – 12 000 DH</option>
-                    <option>12 000 – 25 000 DH</option>
-                    <option>Plus de 25 000 DH</option>
+                    <!-- Main-d'œuvre seule (ex. 4 caméras ≈ 2 000 – 3 000 DH selon les murs et le câble) -->
+                    <option value="Moins de 1 500 DH">Moins de 1 500 DH</option>
+                    <option value="1 500 – 3 000 DH">1 500 – 3 000 DH</option>
+                    <option value="3 000 – 6 000 DH">3 000 – 6 000 DH</option>
+                    <option value="6 000 – 12 000 DH">6 000 – 12 000 DH</option>
+                    <option value="Plus de 12 000 DH">Plus de 12 000 DH</option>
                     <option>Je ne sais pas encore</option>
                   </select>
                 </div>
