@@ -724,9 +724,9 @@
   <nav class="main-nav">
     <a href="index.html" class="brand-logo">
       <!-- ✅ LOGO DYNAMIQUE : image depuis Supabase ou fallback initiales -->
-      <div class="logo-icon" id="headerLogoIcon">
-        <span id="headerLogoFallback">GK</span>
-        <img id="headerLogoImg" src="" alt="GARK" style="display:none;">
+      <div class="logo-icon has-image" id="headerLogoIcon">
+        <span id="headerLogoFallback" style="display:none;">GK</span>
+        <img id="headerLogoImg" src="logo-gark.svg" alt="GARK">
       </div>
       <div class="brand-text">
         <h1 data-settings-text="name">GARK</h1>
@@ -868,6 +868,11 @@
       logoUrl = settings.logo_dark_url;
     }
 
+    // --- Pas de logo envoyé depuis l'admin → logo GARK par défaut ---
+    if (!logoUrl || !String(logoUrl).trim()) {
+      logoUrl = theme === 'dark' ? 'logo-gark-dark.svg' : 'logo-gark.svg';
+    }
+
     // --- CAS 1 : Pas de logo → fallback initiales ---
     if (!logoUrl || !String(logoUrl).trim()) {
       const name = settings.name || 'GARK';
@@ -944,6 +949,8 @@
     const cached = getCachedSettings();
     if (cached) {
       applySettingsToDOM(cached);
+    } else {
+      applyLogo({}); // logo GARK par défaut, version adaptée au thème
     }
 
     // 2️⃣ Fetch depuis Supabase
@@ -1131,8 +1138,7 @@
      ============================================================ */
   function initThemeWatcher() {
     const observer = new MutationObserver(() => {
-      const cached = getCachedSettings();
-      if (cached) applyLogo(cached);
+      applyLogo(getCachedSettings() || {});
     });
     observer.observe(document.documentElement, {
       attributes: true,

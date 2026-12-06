@@ -184,6 +184,14 @@
 
     const initials = getInitials(brandState.name);
 
+    // --- Pas de logo envoyé depuis l'admin → logo GARK par défaut (fond clair du carré) ---
+    if (!logoUrl || !String(logoUrl).trim()) {
+      return {
+        html: `<img src="logo-gark.svg" alt="${escapeHtml(brandState.name)}" style="width:100%;height:100%;object-fit:contain;display:block;" />`,
+        style: 'background: #FFFFFF; box-shadow: none; padding: 5px;'
+      };
+    }
+
     // --- Cas 1 : Pas de logo → initiales ---
     if (!logoUrl || !String(logoUrl).trim()) {
       return {
