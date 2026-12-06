@@ -9,6 +9,9 @@
    - Zones d'intervention  : [data-c-zones] (contact.html, services.html)
    - Bandeau d'annonce     : en haut de toutes les pages
    - Carte Google Maps     : [data-c-map] (contact.html)
+   - Villes desservies     : {villes} / {ville} / {zone} dans les textes
+                             (remplis par i18n.js), liste [data-c-villes]
+                             (footer) et zone de SEO (JSON-LD)
    Un bloc vide dans l'admin = le site garde son contenu d'origine.
    ============================================================ */
 (function () {
@@ -19,7 +22,7 @@
 
   var KEY = 'gark-contenu-v1';
   var TTL = 10 * 60 * 1000;
-  var data = null;   // { settings:{...}, legal:{}, images:{}, faq:{}, zones:{}, bandeau:{}, carte:{} }
+  var data = null;   // { settings:{...}, legal:{}, images:{}, faq:{}, zones:{}, bandeau:{}, carte:{}, villes:{} }
 
   function esc(s) {
     return window.GARK_SAFE ? window.GARK_SAFE.esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -129,8 +132,13 @@
   }
 
   /* ---------- 5. Zones d'intervention ---------- */
+  // Villes dans la langue du visiteur (Admin > Paramètres > Zone d'intervention)
+  function villes(l) { return window.GARK_I18N && window.GARK_I18N.villes ? window.GARK_I18N.villes(l) : []; }
+
   function applyZones(zones) {
     var list = (zones && Array.isArray(zones.items) ? zones.items : []).map(pick).filter(Boolean);
+    // Pas de quartiers réglés : on montre les villes desservies
+    if (!list.length) list = villes();
     document.querySelectorAll('[data-c-zones]').forEach(function (box) {
       if (!box.__garkOrig) box.__garkOrig = box.innerHTML;
       if (!list.length) { if (box.__garkDyn) { box.innerHTML = box.__garkOrig; box.__garkDyn = false; } return; }
@@ -194,8 +202,41 @@
     });
   }
 
+  /* ---------- 8. Villes desservies ---------- */
+  function applyVillesList() {
+    var list = villes();
+    if (!list.length) return;
+    document.querySelectorAll('[data-c-villes]').forEach(function (ul) {
+      var html = list.map(function (v) {
+        return '<li><span class="mna-footer-item"><i class="fas fa-map-marker-alt"></i> ' + esc(v) + '</span></li>';
+      }).join('');
+      if (ul.__garkHtml !== html) { ul.innerHTML = html; ul.__garkHtml = html; }
+    });
+  }
+  function applyVillesLd() {
+    var noms = villes('fr');
+    if (!noms.length) return;
+    var zone = noms.map(function (n) { return { '@type': 'City', name: n }; });
+    document.querySelectorAll('script[type="application/ld+json"][data-villes-ld]').forEach(function (sc) {
+      try {
+        var ld = JSON.parse(sc.textContent);
+        ld.areaServed = zone;
+        var offers = ld.hasOfferCatalog && ld.hasOfferCatalog.itemListElement || [];
+        offers.forEach(function (o) { if (o && o.itemOffered) o.itemOffered.areaServed = zone; });
+        var txt = JSON.stringify(ld, null, 2);
+        if (sc.textContent !== txt) sc.textContent = txt;
+      } catch (e) {}
+    });
+  }
+  function applyVilles(v) {
+    if (window.GARK_I18N && window.GARK_I18N.setVilles) window.GARK_I18N.setVilles(v);
+    applyVillesList();
+    applyVillesLd();
+  }
+
   function applyAll() {
     if (!data) return;
+    try { applyVilles(data.villes); } catch (e) {}
     try { applyContact(data.settings); } catch (e) {}
     try { applyLegal(data.legal); } catch (e) {}
     try { applyImage(data.images); } catch (e) {}
@@ -233,7 +274,7 @@
     var n = 0, timer = null;
     var mo = new MutationObserver(function () {
       if (timer) return;
-      timer = setTimeout(function () { timer = null; if (data) { try { applyContact(data.settings); } catch (e) {} } }, 150);
+      timer = setTimeout(function () { timer = null; if (data) { try { applyContact(data.settings); applyVillesList(); } catch (e) {} } }, 150);
       if (++n > 200) mo.disconnect();
     });
     mo.observe(document.body, { childList: true, subtree: true });
@@ -243,7 +284,7 @@
   // Changement de langue : on réaffiche les textes en 3 langues
   document.addEventListener('gark:lang', function () {
     if (!data) return;
-    try { applyFaq(data.faq); applyZones(data.zones); applyBandeau(data.bandeau); } catch (e) {}
+    try { applyFaq(data.faq); applyZones(data.zones); applyBandeau(data.bandeau); applyVillesList(); } catch (e) {}
   });
 
   // Choix d'une zone (services.html)
