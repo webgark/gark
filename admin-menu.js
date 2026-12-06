@@ -11,6 +11,70 @@
   const NOTIF_SEEN_KEY = 'mna_admin_notif_seen';
   const SETTINGS_CACHE_KEY = 'mna-settings-cache';
   const SETTINGS_CACHE_TTL = 5 * 60 * 1000;
+  /* ============================================================
+     APPARENCE (page admin-apparence.html)
+     Réglages gardés sur cet appareil (localStorage), appliqués
+     tout de suite sur <html> pour éviter un flash de couleurs.
+     ============================================================ */
+  const PREFS_KEY = 'gark_admin_prefs';
+  const OLD_THEME_KEY = 'gark_admin_theme'; // ancien réglage jour/nuit
+  const PREFS_DEFAULT = { mode: 'light', accent: 'bleu', size: 'normal', density: 'confortable' };
+  const PREFS_ALLOWED = {
+    mode: ['light', 'dark', 'auto'],
+    accent: ['bleu', 'vert', 'violet', 'ardoise', 'terracotta'],
+    size: ['normal', 'grand'],
+    density: ['confortable', 'compact']
+  };
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function getPrefs() {
+    const prefs = Object.assign({}, PREFS_DEFAULT);
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) Object.assign(prefs, JSON.parse(raw) || {});
+      else if (localStorage.getItem(OLD_THEME_KEY) === 'dark') prefs.mode = 'dark';
+    } catch (e) {}
+    Object.keys(PREFS_ALLOWED).forEach(k => {
+      if (!PREFS_ALLOWED[k].includes(prefs[k])) prefs[k] = PREFS_DEFAULT[k];
+    });
+    return prefs;
+  }
+  function resolvedMode(prefs) {
+    if (prefs.mode === 'auto') return darkQuery && darkQuery.matches ? 'dark' : 'light';
+    return prefs.mode;
+  }
+  function applyPrefs(prefs) {
+    const root = document.documentElement;
+    if (resolvedMode(prefs) === 'dark') root.setAttribute('data-admin-theme', 'dark');
+    else root.removeAttribute('data-admin-theme');
+    root.setAttribute('data-admin-accent', prefs.accent);
+    root.setAttribute('data-admin-size', prefs.size);
+    root.setAttribute('data-admin-density', prefs.density);
+    document.dispatchEvent(new CustomEvent('gark-prefs-change', { detail: Object.assign({}, prefs) }));
+  }
+  function savePrefs(partial) {
+    const prefs = Object.assign(getPrefs(), partial || {});
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      localStorage.removeItem(OLD_THEME_KEY);
+    } catch (e) {}
+    applyPrefs(getPrefs());
+    return getPrefs();
+  }
+  function resetPrefs() {
+    try { localStorage.removeItem(PREFS_KEY); localStorage.removeItem(OLD_THEME_KEY); } catch (e) {}
+    applyPrefs(getPrefs());
+    return getPrefs();
+  }
+  function getAdminTheme() { return resolvedMode(getPrefs()); }
+
+  applyPrefs(getPrefs());
+  if (darkQuery) {
+    const onSystemChange = () => { if (getPrefs().mode === 'auto') applyPrefs(getPrefs()); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
+  }
+  window.GarkAdminPrefs = { get: getPrefs, save: savePrefs, reset: resetPrefs, defaults: PREFS_DEFAULT, allowed: PREFS_ALLOWED };
 
   const MENU_ITEMS = [
     // ar : nom en arabe affiché sous le nom français
@@ -37,6 +101,7 @@
     ]},
     { section: 'Système · النظام', items: [
       { key: 'settings', label: 'Paramètres',   ar: 'الهاتف، اللوغو، الشبكات', icon: 'fa-cog',               href: 'admin-parametres.html' },
+      { key: 'apparence', label: 'Apparence',   ar: 'الثيم والألوان',          icon: 'fa-palette',           href: 'admin-apparence.html' },
       { key: 'site',     label: 'Voir le site', ar: 'شوف الموقع',              icon: 'fa-external-link-alt', href: 'index.html', external: true }
     ]}
   ];
@@ -903,6 +968,10 @@
       </nav>
 
       <div class="mna-sidebar-foot">
+        <button type="button" class="mna-sidebar-link mna-theme-toggle" id="mna-theme-toggle" aria-pressed="false">
+          <i class="fas fa-moon"></i>
+          <span class="mna-sidebar-link-text"><span class="mna-theme-label">Mode nuit</span><small class="mna-ar" dir="rtl" lang="ar">الوضع الليلي</small></span>
+        </button>
         <button class="mna-sidebar-logout" id="mna-admin-logout">
           <i class="fas fa-sign-out-alt"></i>
           <span class="mna-sidebar-link-text">Déconnexion</span>
@@ -954,6 +1023,54 @@
         document.body.appendChild(node);
       }
     });
+  }
+
+
+  /* ============================================================
+     EN-TÊTE DE PAGE UNIFIÉ
+     Même en-tête sur toutes les pages : icône + rubrique + titre
+     (FR + arabe), tirés de MENU_ITEMS. L'ancien bloc logo/nom reste
+     dans le DOM (les scripts des pages l'utilisent) mais est masqué
+     par admin-theme.css.
+     ============================================================ */
+  function buildPageHead() {
+    let item = null, section = '';
+    MENU_ITEMS.forEach(group => group.items.forEach(it => {
+      if (!item && isCurrentItem(it)) { item = it; section = group.section; }
+    }));
+    if (!item) return;
+
+    // Dashboard (admin.html) : son titre change selon l'onglet, on ajoute juste l'icône
+    const topbarTitle = document.querySelector('.topbar .topbar-title');
+    if (topbarTitle && !topbarTitle.closest('.g-head')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'g-head';
+      wrap.innerHTML = `<span class="g-head-icon" aria-hidden="true"><i class="fas ${escapeHtml(item.icon)}"></i></span>`;
+      topbarTitle.parentNode.insertBefore(wrap, topbarTitle);
+      wrap.appendChild(topbarTitle);
+      return;
+    }
+
+    const brand = document.querySelector('.top-header .brand');
+    if (!brand || brand.querySelector('.g-head')) return;
+
+    const rtl = !!brand.closest('[dir="rtl"]');
+    const parts = String(section).split(' · ');
+    const eyebrow = rtl ? (parts[1] || parts[0]) : parts[0];
+    // Libellé arabe court (avant la virgule) pour le titre RTL
+    const arShort = String(item.ar || '').split('،')[0].trim();
+    const title = rtl && arShort ? arShort : item.label;
+    const sub = rtl ? item.label : (item.ar || '');
+
+    const head = document.createElement('div');
+    head.className = 'g-head';
+    head.innerHTML = `
+      <span class="g-head-icon" aria-hidden="true"><i class="fas ${escapeHtml(item.icon)}"></i></span>
+      <div class="g-head-text">
+        <span class="g-head-eyebrow">${escapeHtml(eyebrow)}</span>
+        <h1 class="g-head-title">${escapeHtml(title)}${sub ? ` <span class="g-head-sub" ${rtl ? 'dir="ltr" lang="fr"' : 'dir="rtl" lang="ar"'}>${escapeHtml(sub)}</span>` : ''}</h1>
+      </div>`;
+    brand.prepend(head);
   }
 
   /* ============================================================
@@ -1132,6 +1249,26 @@
     document.body.style.margin = '0';
 
     wrapExistingContent(wrapper);
+    buildPageHead();
+
+    // Mode jour / nuit
+    const themeBtn = wrapper.querySelector('#mna-theme-toggle');
+    function syncThemeBtn() {
+      if (!themeBtn) return;
+      const dark = getAdminTheme() === 'dark';
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      themeBtn.title = dark ? 'Mode jour · الوضع النهاري' : 'Mode nuit · الوضع الليلي';
+      themeBtn.querySelector('i').className = 'fas ' + (dark ? 'fa-sun' : 'fa-moon');
+      themeBtn.querySelector('.mna-theme-label').textContent = dark ? 'Mode jour' : 'Mode nuit';
+      themeBtn.querySelector('.mna-ar').textContent = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+    if (themeBtn) {
+      syncThemeBtn();
+      themeBtn.addEventListener('click', () => {
+        savePrefs({ mode: getAdminTheme() === 'dark' ? 'light' : 'dark' });
+      });
+      document.addEventListener('gark-prefs-change', syncThemeBtn);
+    }
 
     // Toggle collapse
     const toggleBtn = wrapper.querySelector('.mna-sidebar-toggle');
