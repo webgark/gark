@@ -443,7 +443,7 @@ html[data-theme] body :is(input[type="checkbox"], input[type="radio"], input[typ
 html[data-theme] body label { color: var(--g-ink); }
 
 /* ------------------------------------------------------------
-   10. PIED DE PAGE (toujours en encre, quel que soit le thème)
+   10. PIED DE PAGE (encre en mode nuit ; clair en mode jour, voir section 21)
    ------------------------------------------------------------ */
 html[data-theme] .mna-footer {
   --mna-white: #E9EEF1;
@@ -1268,6 +1268,24 @@ html[data-theme] .mna-footer::before {
 }
 html[data-theme] .mna-footer .cta-button { background: var(--g-grad-cam); border-color: transparent; }
 html[data-theme] .mna-footer a { transition: color .2s; }
+
+/* Thème clair : le pied de page suit le thème (fond clair, texte encre) */
+html[data-theme="light"] .mna-footer {
+  --mna-white: var(--g-ink);
+  --mna-text-light: var(--g-ink-2);
+  --mna-text-lighter: var(--g-ink);
+  --mna-border: var(--g-line);
+  --mna-border-teal: var(--g-line-2);
+  --mna-teal: var(--g-cam);
+  --mna-gold: var(--g-net);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--g-surface-2) 100%);
+  color: var(--g-ink-2);
+  border-top: 1px solid var(--g-line);
+}
+html[data-theme="light"] .mna-footer :is(h2, h3, h4, .mna-footer-brand h3) { color: var(--g-ink); }
+html[data-theme="light"] .mna-footer a:hover { color: var(--g-cam); }
+html[data-theme="light"] .mna-footer .accent-dot { color: var(--g-net); }
+html[data-theme="light"] .mna-footer .cta-button { color: #fff; }
 
 /* ------------------------------------------------------------
    22. APPARITION AU DÉFILEMENT (classes posées par config.js)

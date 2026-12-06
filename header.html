@@ -686,6 +686,57 @@
     .top-bar { display: none; }
   }
 
+  /* ============================================================
+     BOUTON THÈME CLAIR / SOMBRE (dans la barre du haut)
+     ============================================================ */
+  .theme-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--hdr-border);
+    background: var(--hdr-bg);
+    color: var(--hdr-text-strong);
+    font-size: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color .2s, background-color .2s, color .2s;
+  }
+  .theme-toggle:hover {
+    border-color: var(--hdr-teal);
+    background: var(--hdr-teal-soft-2);
+    color: var(--hdr-teal);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--g-focus, var(--hdr-teal));
+    outline-offset: 2px;
+  }
+  .theme-toggle i {
+    position: absolute;
+    transition: transform .35s ease, opacity .25s ease;
+    pointer-events: none;
+  }
+  /* Jour : on propose la lune · Nuit : on propose le soleil */
+  .theme-toggle .fa-sun  { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  .theme-toggle .fa-moon { opacity: 1; transform: none; }
+  [data-theme="dark"] .theme-toggle .fa-sun  { opacity: 1; transform: none; color: #F5C451; }
+  [data-theme="dark"] .theme-toggle .fa-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle i { transition: none; }
+  }
+  @media (max-width: 900px) {
+    /* Mobile : à côté du bouton menu */
+    .theme-toggle { order: 2; margin-inline-start: auto; }
+  }
+  @media (max-width: 480px) {
+    .theme-toggle { width: 38px; height: 38px; font-size: 15px; }
+  }
+
   /* ===== Réseaux sociaux (top-bar) ===== */
   [data-social-block][hidden], [data-social-list][hidden] { display: none !important; }
   .top-social-icons { display: inline-flex; align-items: center; gap: 12px; }
@@ -770,6 +821,12 @@
         <span>Connexion</span>
       </a>
     </div>
+
+    <!-- Bouton thème clair / sombre (toujours visible, même sur mobile) -->
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre" title="Changer de thème" aria-pressed="false">
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      <i class="fa-solid fa-sun" aria-hidden="true"></i>
+    </button>
   </nav>
 
   <button class="menu-close" id="menuClose" aria-label="Fermer le menu">
@@ -1147,6 +1204,36 @@
   }
 
   /* ============================================================
+     8 bis. ✅ BOUTON THÈME CLAIR / SOMBRE
+     ============================================================ */
+  function syncThemeButton() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+  }
+
+  function initThemeToggle() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn || btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    syncThemeButton();
+    btn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem('mna-theme', next); } catch (e) { /* ignore */ }
+      syncThemeButton();
+    });
+    // Thème changé dans un autre onglet
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'mna-theme' && e.newValue) {
+        document.documentElement.setAttribute('data-theme', e.newValue);
+        syncThemeButton();
+      }
+    });
+  }
+
+  /* ============================================================
      9. ✅ ÉCOUTE DES MISES À JOUR DEPUIS UN AUTRE ONGLET
      ============================================================ */
   function initStorageSync() {
@@ -1168,6 +1255,7 @@
     loadServicesFromDB();    // ✅ Charge les services dans le dropdown
     initMobileMenu();        // ✅ Menu mobile
     initThemeWatcher();      // ✅ Re-applique le logo au changement de thème
+    initThemeToggle();       // ✅ Bouton thème clair / sombre
     initStorageSync();       // ✅ Sync entre onglets
   }
 
