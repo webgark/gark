@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://stzydjjbhgyzdtqxvnvj.supabase.co wss://stzydjjbhgyzdtqxvnvj.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Apparence · GARK</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preload" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap">
+
+  <script src="vendor/supabase/supabase.js"></script>
+  <script src="config.js"></script>
+
+  <!-- 🔒 GARDE D'AUTHENTIFICATION -->
+  <script>
+    (function () {
+      'use strict';
+      const LOGIN_PAGE = 'login.html';
+      document.documentElement.style.visibility = 'hidden';
+
+      async function checkAuth() {
+        const client = window.MNA && window.MNA.getClient();
+        if (!client) { window.location.replace(LOGIN_PAGE); return; }
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+          if (error || !session || !session.user) {
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          const { data: profile } = await client
+            .from('profiles').select('role, is_active')
+            .eq('id', session.user.id).maybeSingle();
+
+          if (profile && profile.is_active === false) {
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+          if (!profile || profile.role !== 'admin') {   // seul un profil admin entre
+            await client.auth.signOut();
+            window.location.replace(LOGIN_PAGE); return;
+          }
+
+          document.documentElement.style.visibility = '';
+          window.__MNA_AUTH_OK__ = true;
+          window.__MNA_USER__ = session.user;
+          document.dispatchEvent(new Event('mna-auth-ok'));
+        } catch (err) {
+          window.location.replace(LOGIN_PAGE);
+        }
+      }
+      checkAuth();
+    })();
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .top-header .brand { display: flex; align-items: center; }
+    .header-actions { display: flex; flex-wrap: wrap; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+    .card-header > div { display: flex; flex-direction: column; gap: .3rem; }
+    .card-header .ar-sub { font-size: .85rem; color: var(--g-ink-3); }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 1.25rem; align-items: start; }
+    .preview-col { position: sticky; top: 1.5rem; }
+
+    fieldset { border: 0; min-width: 0; }
+    legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Choix (radio en carte) */
+    .choices { display: grid; gap: .75rem; }
+    .choices.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choices.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice { position: relative; display: block; cursor: pointer; }
+    .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .choice-box {
+      display: flex; flex-direction: column; gap: .6rem; height: 100%;
+      padding: .8rem; border-radius: var(--g-r-lg);
+      background: var(--g-surface); border: 1.5px solid var(--g-line-2);
+      transition: border-color .15s var(--g-ease), background-color .15s var(--g-ease);
+    }
+    .choice:hover .choice-box { border-color: var(--g-line-3); }
+    .choice input:checked + .choice-box { border-color: var(--g-cam); background: rgb(var(--g-acc-rgb) / .06); box-shadow: 0 0 0 3px rgb(var(--g-acc-rgb) / .14); }
+    .choice input:focus-visible + .choice-box { outline: 2px solid var(--g-cam-2); outline-offset: 2px; }
+    .choice-title { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--g-ink); font-size: .92rem; }
+    .choice-title i { color: var(--g-ink-3); width: 16px; text-align: center; }
+    .choice input:checked + .choice-box .choice-title i { color: var(--g-cam-2); }
+    .choice-check { margin-inline-start: auto; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--g-line-3); display: inline-flex; align-items: center; justify-content: center; font-size: .6rem; color: transparent; flex-shrink: 0; }
+    .choice input:checked + .choice-box .choice-check { background: var(--g-cam); border-color: var(--g-cam); color: #fff; }
+    .choice-desc { font-size: .8rem; color: var(--g-ink-3); line-height: 1.45; }
+    .choice-desc [lang="ar"] { display: block; }
+    .choice-desc [lang="ar"], .page-intro [lang="ar"], .note [lang="ar"], .card-header .ar-sub { text-align: left; }
+    .card-header > div { align-items: flex-start; }
+    .choice-title .choice-check i { color: transparent; }
+    .choice input:checked + .choice-box .choice-title .choice-check i { color: #fff; }
+
+    /* Mini aperçus jour / nuit / auto */
+    .mini { height: 74px; border-radius: 8px; overflow: hidden; display: flex; border: 1px solid rgb(var(--g-tint-rgb) / .1); }
+    .mini .m-side { width: 26%; padding: 8px 6px; display: flex; flex-direction: column; gap: 5px; }
+    .mini .m-main { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .mini i.l { display: block; height: 5px; border-radius: 3px; }
+    .mini .m-card { flex: 1; border-radius: 5px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .mini.day { background: #F2F4F7; } .mini.day .m-side { background: #FAFBFC; border-inline-end: 1px solid #E4E8ED; }
+    .mini.day i.l { background: #D2D9E1; } .mini.day .m-card { background: #fff; border: 1px solid #E3E7EC; }
+    .mini.night { background: #12181F; } .mini.night .m-side { background: #0F151B; border-inline-end: 1px solid #212B35; }
+    .mini.night i.l { background: #34404D; } .mini.night .m-card { background: #19212A; border: 1px solid #26303B; }
+    .mini i.acc { background: var(--g-cam) !important; width: 40%; }
+    .mini.auto { position: relative; }
+    .mini.auto > .half { position: absolute; inset: 0; display: flex; }
+    .mini.auto > .half.n { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+    /* Couleurs */
+    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+    .swatch-dot { width: 100%; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .85rem; }
+    .sw-bleu { background: #3D62D6; } html[data-admin-theme="dark"] .sw-bleu { background: #4766D6; }
+    .sw-vert { background: #1E7A5B; } html[data-admin-theme="dark"] .sw-vert { background: #22805F; }
+    .sw-violet { background: #5A4FC8; } html[data-admin-theme="dark"] .sw-violet { background: #6A5ED6; }
+    .sw-ardoise { background: #3E5467; } html[data-admin-theme="dark"] .sw-ardoise { background: #4F6578; }
+    .sw-terracotta { background: #B04F35; } html[data-admin-theme="dark"] .sw-terracotta { background: #B9583D; }
+    .swatch-dot i { opacity: 0; transition: opacity .15s; }
+    .choice input:checked + .choice-box .swatch-dot i { opacity: 1; }
+    .swatch-name { font-size: .82rem; font-weight: 600; color: var(--g-ink); text-align: center; }
+    .swatch-name small { display: block; font-weight: 500; color: var(--g-ink-3); font-size: .74rem; }
+
+    .size-sample { font-weight: 600; color: var(--g-ink); line-height: 1; }
+
+    /* Aperçu */
+    .pv-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+    .pv-label { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--g-ink-3); margin-bottom: .5rem; }
+    .pv-table { width: 100%; }
+    .pv-field { margin-bottom: 1rem; }
+    .pv-field label { display: block; margin-bottom: .35rem; }
+    .pv-field input { width: 100%; padding: .55rem .8rem; }
+
+    .note { display: flex; gap: .6rem; align-items: flex-start; font-size: .84rem; color: var(--g-ink-2); padding: .85rem 1rem; }
+    .note i { color: var(--g-cam-2); margin-top: .2rem; }
+
+    .toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 10000; display: flex; flex-direction: column; gap: .5rem; }
+    .toast { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; font-size: .88rem; animation: tIn .25s ease; }
+    @keyframes tIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .preview-col { position: static; }
+    }
+    @media (max-width: 640px) {
+      .choices.c3 { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .toast-container { left: .8rem; right: .8rem; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="admin-theme.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-header">
+    <div class="brand">
+      <div class="logo-icon"><span>GK</span></div>
+      <div>
+        <h1>GARK</h1>
+        <span>Admin · Apparence</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">
+        <i class="fas fa-undo"></i> Par défaut · الأصل
+      </button>
+    </div>
+  </div>
+
+  <p class="page-intro">
+    Choisissez des couleurs reposantes pour travailler. Les changements s'appliquent tout de suite à toutes les pages admin.
+    <span lang="ar" dir="rtl" style="display:block">اختار الألوان لي مرتاح فيها. التبديل كيتطبق دغيا على جميع صفحات الأدمين.</span>
+  </p>
+
+  <div class="layout">
+    <div>
+
+      <!-- MODE -->
+      <section class="card" aria-labelledby="hMode">
+        <div class="card-header">
+          <div>
+            <h2 id="hMode"><i class="fas fa-circle-half-stroke"></i> Mode d'affichage</h2>
+            <span class="ar-sub" lang="ar" dir="rtl">الوضع: نهار ولا ليل</span>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Mode d'affichage</legend>
+          <div class="choices c3">
+            <label class="choice">
+              <input type="radio" name="mode" value="light">
+              <span class="choice-box">
+                <span class="mini day" aria-hidden="true">
+                  <span class="m-side"><i class="l acc"></i><i class="l"></i><i class="l"></i></span>
+                  <span class="m-main"><i class="l" style="width:50%"></i><span class="m-card"><i class="l"></i><i class="l" style="width:70%"></i></span></span>
+                </span>
+                <span class="choice-title"><i class="fas fa-sun"></i> Jour <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">Fond clair et doux, pour la journée. <span lang="ar" dir="rtl">فاتح، مزيان بالنهار.</span></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="dark">
+              <span class="choice-box">
+                <span class="mini night" aria-hidden="true">
+                  <span class="m-side"><i class="l acc"></i><i class="l"></i><i class="l"></i></span>
+                  <span class="m-main"><i class="l" style="width:50%"></i><span class="m-card"><i class="l"></i><i class="l" style="width:70%"></i></span></span>
+                </span>
+                <span class="choice-title"><i class="fas fa-moon"></i> Nuit <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">Fond sombre, moins de lumière le soir. <span lang="ar" dir="rtl">غامق، مريح فالليل.</span></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="auto">
+              <span class="choice-box">
+                <span class="mini auto" aria-hidden="true">
+                  <span class="half mini day" style="border:0;border-radius:0"><span class="m-side"><i class="l acc"></i><i class="l"></i></span><span class="m-main"><span class="m-card"><i class="l"></i></span></span></span>
+                  <span class="half n mini night" style="border:0;border-radius:0"><span class="m-side"><i class="l acc"></i><i class="l"></i></span><span class="m-main"><span class="m-card"><i class="l"></i></span></span></span>
+                </span>
+                <span class="choice-title"><i class="fas fa-desktop"></i> Automatique <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">Suit le réglage de l'appareil. <span lang="ar" dir="rtl">كيتبع الجهاز ديالك.</span></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- COULEUR -->
+      <section class="card" aria-labelledby="hAccent">
+        <div class="card-header">
+          <div>
+            <h2 id="hAccent"><i class="fas fa-palette"></i> Couleur principale</h2>
+            <span class="ar-sub" lang="ar" dir="rtl">لون الأزرار والأيقونات</span>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Couleur principale</legend>
+          <div class="swatches" id="swatches">
+            <label class="choice">
+              <input type="radio" name="accent" value="bleu">
+              <span class="choice-box">
+                <span class="swatch-dot sw-bleu"><i class="fas fa-check"></i></span>
+                <span class="swatch-name">Bleu<small lang="ar" dir="rtl">زرق</small></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="accent" value="vert">
+              <span class="choice-box">
+                <span class="swatch-dot sw-vert"><i class="fas fa-check"></i></span>
+                <span class="swatch-name">Vert<small lang="ar" dir="rtl">خضر</small></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="accent" value="violet">
+              <span class="choice-box">
+                <span class="swatch-dot sw-violet"><i class="fas fa-check"></i></span>
+                <span class="swatch-name">Violet<small lang="ar" dir="rtl">بنفسجي</small></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="accent" value="ardoise">
+              <span class="choice-box">
+                <span class="swatch-dot sw-ardoise"><i class="fas fa-check"></i></span>
+                <span class="swatch-name">Ardoise<small lang="ar" dir="rtl">رمادي</small></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="accent" value="terracotta">
+              <span class="choice-box">
+                <span class="swatch-dot sw-terracotta"><i class="fas fa-check"></i></span>
+                <span class="swatch-name">Terracotta<small lang="ar" dir="rtl">طوبي</small></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- TAILLE + DENSITÉ -->
+      <section class="card" aria-labelledby="hSize">
+        <div class="card-header">
+          <div>
+            <h2 id="hSize"><i class="fas fa-text-height"></i> Taille du texte</h2>
+            <span class="ar-sub" lang="ar" dir="rtl">حجم الكتابة</span>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Taille du texte</legend>
+          <div class="choices c2">
+            <label class="choice">
+              <input type="radio" name="size" value="normal">
+              <span class="choice-box">
+                <span class="choice-title"><span class="size-sample" style="font-size:1rem">Aa</span> Normale <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">Taille standard. <span lang="ar" dir="rtl">الحجم العادي.</span></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="size" value="grand">
+              <span class="choice-box">
+                <span class="choice-title"><span class="size-sample" style="font-size:1.3rem">Aa</span> Grande <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">Plus facile à lire. <span lang="ar" dir="rtl">كبيرة، كتتقرا بالساهل.</span></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="card" aria-labelledby="hDensity">
+        <div class="card-header">
+          <div>
+            <h2 id="hDensity"><i class="fas fa-grip-lines"></i> Espacement</h2>
+            <span class="ar-sub" lang="ar" dir="rtl">المسافات بين العناصر</span>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Espacement</legend>
+          <div class="choices c2">
+            <label class="choice">
+              <input type="radio" name="density" value="confortable">
+              <span class="choice-box">
+                <span class="choice-title"><i class="fas fa-expand"></i> Confortable <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">De l'air entre les éléments. <span lang="ar" dir="rtl">مسافات واسعة.</span></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="density" value="compact">
+              <span class="choice-box">
+                <span class="choice-title"><i class="fas fa-compress"></i> Compact <span class="choice-check"><i class="fas fa-check"></i></span></span>
+                <span class="choice-desc">Plus de lignes à l'écran. <span lang="ar" dir="rtl">كتبان معلومات كثر فالشاشة.</span></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+
+    <!-- APERÇU -->
+    <aside class="preview-col" aria-labelledby="hPreview">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="hPreview"><i class="fas fa-eye"></i> Aperçu</h2>
+            <span class="ar-sub" lang="ar" dir="rtl">معاينة</span>
+          </div>
+        </div>
+
+        <div class="pv-label">Boutons</div>
+        <div class="pv-row">
+          <span class="btn btn-primary btn-sm" aria-hidden="true"><i class="fas fa-save"></i> Enregistrer</span>
+          <span class="btn btn-secondary btn-sm" aria-hidden="true">Annuler</span>
+        </div>
+
+        <div class="pv-label">Statuts</div>
+        <div class="pv-row">
+          <span class="badge new">Nouveau</span>
+          <span class="badge read">Lu</span>
+          <span class="badge done">Traité</span>
+          <span class="badge rejected">Refusé</span>
+        </div>
+
+        <div class="form-field pv-field">
+          <label for="pvInput">Nom du client</label>
+          <input id="pvInput" type="text" placeholder="Ex : Youssef B." tabindex="-1">
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table pv-table">
+            <thead><tr><th>Client</th><th>Ville</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Salma I.</strong></td><td>Rabat</td><td><span class="badge new">Nouveau</span></td></tr>
+              <tr><td><strong>Karim A.</strong></td><td>Fès</td><td><span class="badge done">Traité</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="info-box note">
+        <i class="fas fa-mobile-alt"></i>
+        <span>Ces réglages sont gardés sur cet appareil. Sur un autre téléphone ou ordinateur, choisissez-les à nouveau.
+          <span lang="ar" dir="rtl" style="display:block;margin-top:.3rem">هاد الاختيارات كتبقى غير فهاد الجهاز.</span></span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="admin-menu.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  function toast(msg) {
+    const box = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = 'toast success';
+    t.innerHTML = '<i class="fas fa-check-circle"></i><span>' + esc(msg) + '</span>';
+    box.appendChild(t);
+    setTimeout(() => t.remove(), 2200);
+  }
+
+  function boot() {
+    const P = window.GarkAdminPrefs;
+    if (!P) return;
+
+    function sync() {
+      const prefs = P.get();
+      ['mode', 'accent', 'size', 'density'].forEach(k => {
+        const input = document.querySelector(`input[name="${k}"][value="${prefs[k]}"]`);
+        if (input) input.checked = true;
+      });
+    }
+
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        P.save({ [input.name]: input.value });
+        toast('Enregistré · تسجل');
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      P.reset();
+      toast('Réglages par défaut · رجعنا للأصل');
+    });
+
+    document.addEventListener('gark-prefs-change', sync);
+    sync();
+  }
+
+  function bootWhenReady() {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  }
+  if (window.__MNA_AUTH_OK__) bootWhenReady();
+  else document.addEventListener('mna-auth-ok', bootWhenReady);
+})();
+</script>
+</body>
+</html>
