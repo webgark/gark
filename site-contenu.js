@@ -132,7 +132,7 @@
   }
 
   /* ---------- 5. Zones d'intervention ---------- */
-  // Villes dans la langue du visiteur (Admin > محتوى الموقع > المدن)
+  // Villes dans la langue du visiteur (Admin > Paramètres > Zone d'intervention)
   function villes(l) { return window.GARK_I18N && window.GARK_I18N.villes ? window.GARK_I18N.villes(l) : []; }
 
   function applyZones(zones) {

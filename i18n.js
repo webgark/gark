@@ -63,7 +63,7 @@
   }
   function known(k) { return !!(DICT[k] || OVR[k]); }
 
-  // ---- Villes desservies (Admin > محتوى الموقع > المدن, table site_contenu « villes ») ----
+  // ---- Villes desservies (Admin > Paramètres > Zone d'intervention, table site_contenu « villes ») ----
   // Dans les textes : {villes} = « Fès, Meknès et Ifrane », {ville} = la 1re ville,
   // {zone} = « Fès, Meknès et leurs environs ». Liste vide = Fès.
   var VILLES_DEF = [{ fr: 'Fès', ar: 'فاس', en: 'Fès' }];

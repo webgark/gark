@@ -1,5 +1,5 @@
 -- ============================================================
---  GARK — Villes desservies (Admin > محتوى الموقع > المدن)
+--  GARK — Villes desservies (Admin > Paramètres > Zone d'intervention)
 --  Ajoute le bloc « villes » dans la table site_contenu.
 --  À exécuter UNE FOIS dans Supabase > SQL Editor > New query > Run
 --  (après supabase-contenu.sql). Peut être relancé sans risque.
