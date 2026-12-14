@@ -930,7 +930,7 @@ const Tarifs = (function () {
     const r = await T.load(supabase, true);
     rows = r.list.map(x => Object.assign({}, x));
     $('connectionBadge').classList.toggle('offline', !r.fromDb);
-    if (!r.fromDb) toast('جدول الأثمنة ما كاينش. دير Run لـ supabase-estimation.sql ف Supabase.', 'warning');
+    if (!r.fromDb) toast('جدول الأثمنة ما كاينش. دير Run لـ supabase/gark-complet.sql ف Supabase.', 'warning');
     rows.filter(x => x.missing).forEach(x => changed.add(x.code));
     render();
     loader(false);
@@ -949,7 +949,7 @@ const Tarifs = (function () {
     if (error && /label_ar/.test(error.message || '')) {
       payload.forEach(p => delete p.label_ar);
       ({ error } = await supabase.from('tarifs').upsert(payload, { onConflict: 'code' }));
-      if (!error) toast('الأثمنة تسجلو، ولكن الأسماء بالعربية لا: دير Run لـ supabase-estimation.sql الجديد', 'warning');
+      if (!error) toast('الأثمنة تسجلو، ولكن الأسماء بالعربية لا: دير Run لـ supabase/gark-complet.sql الجديد', 'warning');
     }
     loader(false);
     if (error) return toast('وقع مشكل: ' + error.message, 'error');

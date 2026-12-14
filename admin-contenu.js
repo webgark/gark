@@ -1,6 +1,6 @@
 /* ============================================================
    GARK — Admin « محتوى الموقع » (admin-contenu.html)
-   Enregistre dans la table site_contenu (voir supabase-contenu.sql) :
+   Enregistre dans la table site_contenu (voir supabase/gark-complet.sql) :
    images, faq, zones, bandeau, carte, legal.
    Le site public lit ces valeurs avec site-contenu.js.
    ============================================================ */
@@ -316,7 +316,7 @@
       ui.toast('تحفظ ✓ غادي يبان فالموقع فأقل من 10 دقايق');
     } catch (err) {
       console.error(err);
-      ui.toast(ui.missingSql(err) ? 'خدم أولا supabase-contenu.sql فـ Supabase' : ui.errMsg(err), 'error');
+      ui.toast(ui.missingSql(err) ? 'خدم أولا supabase/gark-complet.sql فـ Supabase' : ui.errMsg(err), 'error');
     } finally { ui.loader(false); }
   }
 

@@ -574,7 +574,7 @@
     </div>
     <div class="social-warning" id="socialWarning" hidden>
       <i class="fas fa-exclamation-triangle"></i>
-      Exécutez d'abord le fichier <b>supabase-reseaux-sociaux.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+      Exécutez d'abord le fichier <b>supabase/gark-complet.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
     </div>
     <div class="form-grid">
       <div class="form-field full">
@@ -637,7 +637,7 @@
     </div>
     <div class="social-warning" id="villesWarning" dir="rtl" hidden>
       <i class="fas fa-exclamation-triangle"></i>
-      خدم أولا الملف <b>supabase-villes.sql</b> فـ Supabase &gt; SQL Editor، ومن بعد عاود حمّل الصفحة.
+      خدم أولا الملف <b>supabase/gark-complet.sql</b> فـ Supabase &gt; SQL Editor، ومن بعد عاود حمّل الصفحة.
     </div>
     <div class="ville-rows" id="villeRows"></div>
     <div class="ville-add">
@@ -659,7 +659,7 @@
     </div>
     <div class="social-warning" id="gaWarning" hidden>
       <i class="fas fa-exclamation-triangle"></i>
-      Exécutez d'abord le fichier <b>supabase-avis-analytics.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+      Exécutez d'abord le fichier <b>supabase/gark-complet.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
     </div>
     <div class="form-grid">
       <div class="form-field full">
@@ -714,10 +714,10 @@ const SettingsAdmin = (function () {
 
   // ✅ Champs texte
   const FIELDS = ['name', 'siret', 'phone', 'email', 'zone'];
-  // ✅ Réseaux sociaux (colonnes ajoutées par supabase-reseaux-sociaux.sql)
+  // ✅ Réseaux sociaux (colonnes ajoutées par supabase/gark-complet.sql)
   const SOCIAL_FIELDS = ['facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'whatsapp', 'linkedin_url', 'x_url'];
   let hasSocialColumns = true;
-  // ✅ Google Analytics (colonne ajoutée par supabase-avis-analytics.sql)
+  // ✅ Google Analytics (colonne ajoutée par supabase/gark-complet.sql)
   let hasGaColumn = true;
 
   const DEFAULTS = {
@@ -749,7 +749,7 @@ const SettingsAdmin = (function () {
   const villes = {
     original: JSON.parse(JSON.stringify(VILLES_DEF)),
     current:  JSON.parse(JSON.stringify(VILLES_DEF)),
-    ok: true          // false = supabase-villes.sql pas encore exécuté
+    ok: true          // false = supabase/gark-complet.sql pas encore exécuté
   };
 
   const state = {
@@ -964,7 +964,7 @@ const SettingsAdmin = (function () {
       .upsert({ cle: 'villes', valeur: v, updated_at: new Date().toISOString() }, { onConflict: 'cle' });
     if (r.error) {
       if (/site_contenu_cle_ok|check constraint|site_contenu/i.test(String(r.error.message || ''))) {
-        throw new Error('خدم أولا supabase-villes.sql فـ Supabase > SQL Editor.');
+        throw new Error('خدم أولا supabase/gark-complet.sql فـ Supabase > SQL Editor.');
       }
       throw r.error;
     }
@@ -1249,7 +1249,7 @@ const SettingsAdmin = (function () {
       // Réseaux sociaux : lien nettoyé (https) ou vide
       const socialChanged = SOCIAL_FIELDS.some(k => String(state.original[k] ?? '') !== String(state.current[k] ?? ''));
       if (socialChanged && !hasSocialColumns) {
-        throw new Error('Colonnes réseaux sociaux absentes : exécutez supabase-reseaux-sociaux.sql dans SQL Editor.');
+        throw new Error('Colonnes réseaux sociaux absentes : exécutez supabase/gark-complet.sql dans SQL Editor.');
       }
       if (hasSocialColumns) {
         for (const k of SOCIAL_FIELDS) {
@@ -1270,7 +1270,7 @@ const SettingsAdmin = (function () {
       // Google Analytics : ID G-XXXX ou vide
       const gaRaw = String(state.current.ga_id ?? '').trim().toUpperCase();
       if (gaRaw !== String(state.original.ga_id ?? '')) {
-        if (!hasGaColumn) throw new Error('Colonne ga_id absente : exécutez supabase-avis-analytics.sql dans SQL Editor.');
+        if (!hasGaColumn) throw new Error('Colonne ga_id absente : exécutez supabase/gark-complet.sql dans SQL Editor.');
         if (gaRaw && !/^G-[A-Z0-9]{4,20}$/.test(gaRaw)) throw new Error('ID Google Analytics invalide (format attendu : G-XXXXXXXXXX).');
       }
       if (hasGaColumn) { updateData.ga_id = gaRaw; state.current.ga_id = gaRaw; }

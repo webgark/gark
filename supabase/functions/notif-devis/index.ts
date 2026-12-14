@@ -6,15 +6,11 @@
 //  AUCUNE clé dans ce fichier : tout est dans
 //  Supabase > Edge Functions > Secrets :
 //    GARK_WEBHOOK_SECRET  mot de passe long inventé par vous (obligatoire)
-//    -- WhatsApp (CallMeBot, gratuit) --
-//    CALLMEBOT_PHONE      votre numéro, ex : 212612345678
-//    CALLMEBOT_APIKEY     clé reçue de CallMeBot sur WhatsApp
-//    -- Email (Resend) --
+//    -- Email (Resend, gratuit jusqu'à 100 emails/jour) --
 //    RESEND_API_KEY       clé API Resend
 //    NOTIF_EMAIL          adresse qui reçoit l'alerte
 //    NOTIF_FROM           (facultatif) expéditeur, défaut onboarding@resend.dev
 //    SITE_URL             (facultatif) ex : https://webgark.github.io/gark
-//  Seuls les canaux configurés sont utilisés.
 // ============================================================
 
 const env = (k: string) => (Deno.env.get(k) || "").trim();
@@ -57,15 +53,6 @@ function buildMessage(table: string, r: Record<string, unknown>) {
   return { subject: `Nouvelle demande de devis : ${nom}`, text };
 }
 
-async function sendWhatsApp(text: string) {
-  const phone = env("CALLMEBOT_PHONE"), key = env("CALLMEBOT_APIKEY");
-  if (!phone || !key) return "whatsapp: non configuré";
-  const url = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(phone) +
-    "&text=" + encodeURIComponent(text) + "&apikey=" + encodeURIComponent(key);
-  const res = await fetch(url);
-  return `whatsapp: ${res.status}`;
-}
-
 async function sendEmail(subject: string, text: string) {
   const key = env("RESEND_API_KEY"), to = env("NOTIF_EMAIL");
   if (!key || !to) return "email: non configuré";
@@ -92,8 +79,8 @@ Deno.serve(async (req) => {
   if (body.table === "devis" && body.record.source === "terrain") return new Response("ignored", { status: 200 });
 
   const { subject, text } = buildMessage(body.table!, body.record);
-  const results = await Promise.allSettled([sendWhatsApp(text), sendEmail(subject, text)]);
-  const out = results.map((r) => r.status === "fulfilled" ? r.value : "erreur: " + String(r.reason));
-  console.log(out.join(" | "));
-  return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
+  let out: string;
+  try { out = await sendEmail(subject, text); } catch (e) { out = "erreur: " + String(e); }
+  console.log(out);
+  return new Response(JSON.stringify([out]), { headers: { "Content-Type": "application/json" } });
 });
