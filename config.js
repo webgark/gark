@@ -305,7 +305,7 @@ window.GARK_SOCIAL = (function () {
 /* ============================================================
    📊 Google Analytics (GA4) — avec accord du visiteur
    - L'ID se règle dans Admin > Paramètres (colonne settings.ga_id,
-     voir supabase-avis-analytics.sql) ou dans SITE_CONFIG.gaId.
+     voir supabase/gark-complet.sql) ou dans SITE_CONFIG.gaId.
    - Pas d'ID = rien ne se charge, aucun bandeau.
    - Jamais sur les pages admin / login.
    - Le script Google se charge seulement si le visiteur accepte.
@@ -490,7 +490,7 @@ window.GARK_ORIGINE = (function () {
   return {
     get: get,
     // Envoie la ligne avec l'origine ; si la base n'a pas encore ces colonnes
-    // (script supabase-admin-suivi.sql pas encore lancé), renvoie sans elles.
+    // (script supabase/gark-complet.sql pas encore lancé), renvoie sans elles.
     insert: async function (client, table, row, connuPar) {
       var extra = { origine: get() };
       if (connuPar) extra.connu_par = connuPar;

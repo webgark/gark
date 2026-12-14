@@ -408,7 +408,7 @@
 
   <div class="social-warning" id="tableWarning" hidden>
     <i class="fas fa-exclamation-triangle"></i>
-    La table <b>site_textes</b> n'existe pas encore : exécutez <b>supabase-admin-suivi.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
+    La table <b>site_textes</b> n'existe pas encore : exécutez <b>supabase/gark-complet.sql</b> dans Supabase &gt; SQL Editor, puis rechargez la page.
   </div>
 
   <!-- ÉDITEUR -->
@@ -560,7 +560,7 @@ const TextesAdmin = (function () {
       renderList();
     } catch (err) {
       console.error(err);
-      ui.toast(ui.missingSql(err) ? 'Exécutez d\'abord supabase-admin-suivi.sql dans Supabase.' : ui.errMsg(err), 'error');
+      ui.toast(ui.missingSql(err) ? 'Exécutez d\'abord supabase/gark-complet.sql dans Supabase.' : ui.errMsg(err), 'error');
     } finally { ui.loader(false); }
   }
 

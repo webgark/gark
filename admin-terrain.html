@@ -1589,7 +1589,7 @@ const Terrain = (function () {
       if (error && (error.code === 'PGRST204' || /column/i.test(error.message || ''))) {
         delete payload.devis_terrain; delete payload.source;
         ({ data, error } = await run(payload));
-        if (!error) toast('Enregistré, mais lancez supabase-estimation.sql pour garder le relevé détaillé', 'warning');
+        if (!error) toast('Enregistré, mais lancez supabase/gark-complet.sql pour garder le relevé détaillé', 'warning');
       }
       if (error) throw error;
 
@@ -1749,7 +1749,7 @@ const Terrain = (function () {
     loader(true);
     const r = await T.load(supabase, false);
     TL = r.list; TM = T.index(TL);
-    if (!r.fromDb) toast('Table "tarifs" introuvable : prix par défaut utilisés. Lancez supabase-estimation.sql.', 'warning');
+    if (!r.fromDb) toast('Table "tarifs" introuvable : prix par défaut utilisés. Lancez supabase/gark-complet.sql.', 'warning');
     fillSelects();
     await loadDemandes();
     const id = new URLSearchParams(location.search).get('id');

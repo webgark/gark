@@ -1991,7 +1991,7 @@ webgark@gmail.com`;
         .eq('id', id);
       if (error) {
         if (error.code === 'PGRST204' || /etape/i.test(error.message || '')) {
-          throw new Error('Exécutez d\'abord supabase-admin-suivi.sql dans Supabase > SQL Editor.');
+          throw new Error('Exécutez d\'abord supabase/gark-complet.sql dans Supabase > SQL Editor.');
         }
         throw error;
       }
